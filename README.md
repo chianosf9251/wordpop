@@ -1,14 +1,22 @@
 # Wordpop
 
-A local-first English practice app. React and strict TypeScript run under Vite at `/wordpop/`. Hash routes work on static hosting. The desktop study card pairs a large visual with a response panel. Phones stack the panels. No account, API key or server database is required.
+A local-first English practice app. React and strict TypeScript run under Vite at `/wordpop/`. Hash routes work on static hosting. The desktop study card pairs a large visual with a response panel. Phones stack the panels. Local practice works without an account. Optional Supabase cloud sync requires email sign-in.
 
 ## Study
 
-Start with a ten-card diagnostic. Open Session to choose Daily, Review, Saved or Custom, a situation and a type. Starting another round closes the old queue and preserves its grades. Enter checks and then advances. Use Hint for meaning and spelling, or opt into separate Traditional Chinese hints. Speech is supplied by the browser. Flagged clues stay local.
+Start with a ten-card diagnostic. Open Session to choose Daily, Review, Saved or Custom, a situation and a type. Starting another round closes the old queue and preserves its grades. Enter checks and then advances. Use Hint for meaning and spelling, or opt into separate Traditional Chinese hints. Speech is supplied by the browser. Flagged clues are saved in the notebook.
 
-The Notebook opens with all 287 entries. Everyday selects the original 100. House of Cards selects 187 additional entries, including contrasts and a Top 20 subset. The two senses of curb and drizzle have separate IDs. New series words enter practice through explicit selection. Studied ones can return for review. Search with Cmd/Ctrl+K. Select rows or practice the matching set. Tags in Filters support multiple selections. Add word accepts comma-separated tags and a sentence with a single triple underscore. Open a word to edit, remove, take notes or toggle challenge. Restore removed words in Settings. Edits are browser-local. Renaming a target keeps its history but switches to a contextual prompt.
+The Notebook opens with all 287 entries. Everyday selects the original 100. House of Cards selects 187 additional entries, including contrasts and a Top 20 subset. The two senses of curb and drizzle have separate IDs. New series words enter practice through explicit selection. Studied ones can return for review. Search with Cmd/Ctrl+K. Select rows or practice the matching set. Tags in Filters support multiple selections. Add word accepts comma-separated tags and a sentence with a single triple underscore. Open a word to edit, remove, take notes or toggle challenge. Restore removed words in Settings. Edits are browser-local until cloud sync is enabled. Renaming a target keeps its history but switches to a contextual prompt.
 
 Dexie stores attempts, card projections, sessions, preferences (including local catalog overrides) and notebook records in IndexedDB. Successful eligible recalls schedule 1, 3, 7, 14 and 30 local calendar days. Help or an alternative schedules tomorrow. Misses and skips retry after ten minutes. Early, Saved and Retry rounds don't advance the schedule. The first eligible attempt per word and study day counts toward independent recall.
+
+## Cloud sync and GPT import
+
+Sign in under Settings → Cloud sync using the same email on each device. Existing browser data is merged into the account's private snapshot. Word edits, tags, notes, saves, preferences and completed attempts sync automatically after changes, when returning online, and periodically while the page is visible. Active practice rounds stay on the device where they began. Concurrent independent edits merge, while concurrent changes to the same vocabulary field or note use the most recent or locally changed value. A JSON backup remains available.
+
+Supabase row-level security permits browser access to its own account only. The migration in `supabase/migrations` creates the versioned snapshot table and an administrator-only `wordpop_add_vocabulary` batch function. In Settings → Connect GPT to Wordpop, copy the personalized plugin setup prompt. Connect the Supabase and Plugin Creator connectors to create a personal Wordpop plugin. The function adds vocabulary to the signed-in account without exposing the server key to the frontend. The browser will pick up GPT-added entries during its next sync.
+
+The frontend includes only the project's public publishable API key. The free Supabase plan may pause the project after inactivity. The local cache remains available and sync can resume when the project is active. Sign-out retains offline data in the browser; a different account must use a different browser profile.
 
 ## Backups
 

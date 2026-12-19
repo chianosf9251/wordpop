@@ -1,0 +1,5 @@
+project_id = "wordpop"
+
+[auth]
+site_url = "https://chianosf9251.github.io/wordpop/"
+additional_redirect_urls = ["https://chianosf9251.github.io/wordpop/", "http://127.0.0.1:4173/wordpop/"]
