@@ -146,3 +146,29 @@ test("long series rounds and custom backup previews", async ({ page: p }) => {
   await p.getByLabel("Restore JSON").setInputFiles(await (await wait).path());
   await expect(p.getByText("Restore backup", { exact: true })).toBeVisible();
 });
+test("bulk imports GPT vocabulary into a shared category", async ({
+  page: p,
+}) => {
+  await p.goto("./#/notebook");
+  await p.getByRole("button", { name: "Bulk import" }).click();
+  await p.getByLabel("Category for all words").fill("TV test");
+  await p.getByLabel("Shared tags (optional)").fill("Politics, TV");
+  await p
+    .getByLabel("Vocabulary list")
+    .fill(
+      "| Word | 中文 | Meaning | Example |\n| --- | --- | --- | --- |\n| leverage | 籌碼 | an advantage | We have leverage. |\n| caucus | 黨團 | a group of legislators | |",
+    );
+  await p.getByText("Preview import").click();
+  await expect(p.getByText("2 vocabulary entries")).toBeVisible();
+  await p.getByRole("button", { name: "Import 2 words" }).click();
+  await expect(p.getByRole("status")).toContainText("2 imported");
+  await p.getByText("View category").click();
+  await expect(p.getByText("2 words", { exact: true })).toBeVisible();
+  await p.reload();
+  await expect(p.getByText("2 words", { exact: true })).toBeVisible();
+  await p.getByText("leverage", { exact: true }).click();
+  await expect(
+    p.getByRole("paragraph").filter({ hasText: "an advantage" }),
+  ).toBeVisible();
+  await expect(p.getByText("We have leverage.")).toBeVisible();
+});

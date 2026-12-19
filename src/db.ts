@@ -1,6 +1,7 @@
 import Dexie, { type Table } from "dexie";
 import {
   type Attempt,
+  type Change,
   type Card,
   type Entry,
   type Session,
@@ -200,5 +201,31 @@ export function replace(raw?: unknown) {
       if (b) await t.bulkAdd(b[t.name as "cards"]);
     }
     if (!b) await db.settings.put(defaults);
+  });
+}
+
+export async function importWords(entries: Change[]) {
+  const { editable, norm, words } = await import("./core");
+  const validated = entries.map((entry) => editable.parse(entry));
+  return db.transaction("rw", db.settings, async () => {
+    const prefs = (await db.settings.get("prefs"))!;
+    refresh(prefs.changes || []);
+    const key = (entry: Pick<Change, "topic" | "target" | "definition">) =>
+      JSON.stringify([
+        norm(entry.topic),
+        norm(entry.target),
+        norm(entry.definition),
+      ]);
+    const existing = new Set(words.map(key));
+    const added = validated.filter((entry) => {
+      const signature = key(entry);
+      if (existing.has(signature)) return false;
+      existing.add(signature);
+      return true;
+    });
+    await db.settings.update("prefs", {
+      changes: [...(prefs.changes || []), ...added],
+    });
+    return { added: added.length, duplicates: validated.length - added.length };
   });
 }
