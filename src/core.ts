@@ -262,10 +262,21 @@ export const snapshot = z
   })
   .refine((b) => {
     const sessions = new Map(b.sessions.map((s) => [s.id, s]));
+    const graded = new Set(
+      b.attempts.map((a) => a.sessionId + "-" + a.position),
+    );
     const changes = b.settings[0].changes,
       valid = new Set([...seed, ...series, ...changes].map((w) => w.id));
     return (
       unique(changes.map((c) => c.id)) &&
+      b.sessions.every((s) =>
+        s.ids.every(
+          (_, i) =>
+            graded.has(s.id + "-" + i) ===
+            (i < s.position || (i === s.position && s.phase !== "question")),
+        ),
+      ) &&
+      b.cards.every((c) => c.correctCount <= c.firstCount) &&
       b.sessions.every((s) => s.ids.every((x) => valid.has(x))) &&
       [...b.cards, ...b.notebook].every((c) => valid.has(c.wordId)) &&
       sessions.size === b.sessions.length &&
