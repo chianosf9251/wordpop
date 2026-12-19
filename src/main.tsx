@@ -72,6 +72,7 @@ import {
 } from "./db";
 import { parseVocabulary, type ImportRow } from "./bulk";
 import css from "./ui.module.css";
+import { CloudSync } from "./CloudSync";
 const useState = stateHook;
 const base = import.meta.env.BASE_URL;
 type Data = Awaited<ReturnType<typeof load>>;
@@ -734,6 +735,10 @@ function App() {
           </div>
         </header>
         <main>
+          {route === "settings" && (
+            <h1 className="detail settings-heading">Settings</h1>
+          )}
+          <CloudSync expanded={route === "settings"} />
           {temporary && (
             <p role="alert">
               Temporary mode · Browser storage is unavailable. Export before
@@ -1767,7 +1772,6 @@ function Preferences() {
   }
   return (
     <section className="detail">
-      <h1>Settings</h1>
       <article className="editor">
         <label>
           Daily goal

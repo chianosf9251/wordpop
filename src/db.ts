@@ -17,12 +17,14 @@ import {
   find,
   snapshot,
 } from "./core";
+export type SyncMetadata = { id: string; owner: string; baseline?: Backup };
 class Store extends Dexie {
   attempts!: Table<Attempt, string>;
   cards!: Table<Card, string>;
   sessions!: Table<Session, string>;
   settings!: Table<Prefs, string>;
   notebook!: Table<Entry, string>;
+  syncMeta!: Table<SyncMetadata, string>;
   constructor() {
     super("wordpop-project-v1");
     this.version(1).stores({
@@ -33,6 +35,7 @@ class Store extends Dexie {
       sessions: "id,startedAt,status",
       settings: "key",
     });
+    this.version(2).stores({ syncMeta: "id" });
   }
 }
 export let db = new Store();
@@ -196,7 +199,7 @@ export const backup = () =>
 export function replace(raw?: unknown) {
   const b = raw === undefined ? null : snapshot.parse(raw);
   return db.transaction("rw", db.tables, async () => {
-    for (const t of db.tables) {
+    for (const t of db.tables.filter((t) => t.name !== "syncMeta")) {
       await t.clear();
       if (b) await t.bulkAdd(b[t.name as "cards"]);
     }

@@ -14,6 +14,8 @@ import {
   diagnostic,
   words,
   type Attempt,
+  type Backup,
+  defaults,
 } from "../src/core";
 import { init, act, begin, load, backup, replace, edit, db } from "../src/db";
 const timezone = "America/New_York",
@@ -144,4 +146,91 @@ it("imports atomically, skips repeated entries and keeps separate categories", a
   expect(words.filter((w) => w.target === row.target)).toHaveLength(2);
   const saved = await backup();
   expect(saved.settings[0].changes?.some((c) => c.id === first.id)).toBe(true);
+});
+
+import { cloudSnapshot, mergeSnapshots } from "../src/sync-merge";
+it("merges cloud changes and offline attempts without overwriting independent device edits", async () => {
+  const make = (): Backup => ({
+    schemaVersion: 1 as const,
+    catalogVersion: 1 as const,
+    exportedAt: 0,
+    settings: [{ ...defaults, changes: [] }],
+    sessions: [],
+    attempts: [],
+    cards: [],
+    notebook: [],
+  });
+  const base = make();
+  const l = structuredClone(base) as Backup;
+  const r = structuredClone(base) as Backup;
+  const note = {
+    wordId: "wp001",
+    saved: false,
+    note: "",
+    ambiguous: false,
+    updatedAt: 1,
+  };
+  const baseline = { ...base, notebook: [note] };
+  l.notebook = [{ ...note, saved: true, updatedAt: 2 }];
+  r.notebook = [{ ...note, note: "From another device", updatedAt: 3 }];
+  const change = (target: string) => ({
+    id: crypto.randomUUID(),
+    target,
+    definition: "definition",
+    type: "Other" as const,
+    topic: "Cloud",
+    tags: [],
+    aliases: [],
+    zhHint: null,
+    exampleTemplate: "___",
+    removed: false,
+  });
+  l.settings[0].changes = [change("local")];
+  r.settings[0].changes = [change("remote")];
+  const attemptFor = (wordId: string, timestamp: number) => {
+    const sessionId = crypto.randomUUID();
+    const event = {
+      ...a,
+      id: crypto.randomUUID(),
+      wordId,
+      sessionId,
+      position: 0,
+      tryNo: 1,
+      at: timestamp,
+      studyDay: day(timestamp, timezone),
+      hintKinds: [],
+      elapsedActiveMs: 100,
+      mode: "Daily" as const,
+      catalogVersion: 1 as const,
+      gradingVersion: 1 as const,
+    };
+    const session = {
+      id: sessionId,
+      ids: [wordId],
+      position: 0,
+      mode: "Daily" as const,
+      phase: "feedback" as const,
+      status: "closed" as const,
+      hints: [],
+      startedAt: timestamp,
+      updatedAt: timestamp,
+      diagnostic: false,
+    };
+    return { event, session };
+  };
+  const first = attemptFor("wp001", at),
+    second = attemptFor("wp002", at + 1000);
+  l.attempts = [first.event];
+  l.sessions = [first.session];
+  r.attempts = [second.event];
+  r.sessions = [second.session];
+  const merged = mergeSnapshots(cloudSnapshot(l), cloudSnapshot(r), baseline);
+  expect(merged.settings[0].changes).toHaveLength(2);
+  expect(merged.notebook[0]).toMatchObject({
+    saved: true,
+    note: "From another device",
+  });
+  expect(merged.attempts).toHaveLength(2);
+  expect(merged.cards).toHaveLength(2);
+  expect(merged.sessions.every((s) => s.status === "closed")).toBe(true);
 });
