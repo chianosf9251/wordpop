@@ -849,3 +849,41 @@ article > a {
     width: 100%;
   }
 }
+.context {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 76px 32px 32px;
+  line-height: 1.45;
+  font-weight: 540;
+  letter-spacing: -0.35px;
+  max-height: 100%;
+  overflow: auto;
+}
+.context svg {
+  width: 30px;
+  height: 30px;
+  color: #5142de;
+}
+.cloze {
+  font-size: 18px;
+  margin-top: 6px;
+  line-height: 1.55;
+}
+@media (max-width: 719px) {
+  .media:has(.context) {
+    aspect-ratio: auto;
+    min-height: 210px;
+  }
+  .context {
+    font-size: 18px;
+    gap: 10px;
+    padding: 64px 20px 22px;
+  }
+  .context svg {
+    display: none;
+  }
+  .quiz .cloze {
+    font-size: 16px;
+  }
+}

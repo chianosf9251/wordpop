@@ -122,7 +122,7 @@ function Media({ w, hideText = false }: { w: Word; hideText?: boolean }) {
       </div>
       {failed || !m.path ? (
         <div className="context">
-          <BookOpen />
+          <BookOpen aria-hidden="true" />
           {hideText ? "Recall the missing expression" : w.definition}
         </div>
       ) : (
@@ -250,7 +250,7 @@ function Question({ s }: { s: Session }) {
     w = find(s.ids[s.position]),
     [answer, set] = useState(""),
     [busy, lock] = useState(false),
-    [error, err] = useState(false);
+    [error, err] = useState<Parameters<typeof act>[1] | null>(null);
   const input = useRef<HTMLInputElement>(null),
     next = useRef<HTMLButtonElement>(null),
     timer = useRef(performance.now()),
@@ -259,10 +259,13 @@ function Question({ s }: { s: Session }) {
       (a) => a.sessionId === s.id && a.position === s.position,
     );
   useEffect(() => {
-    let hidden = 0;
+    let hidden = document.hidden ? performance.now() : 0;
     function change() {
       if (document.hidden) hidden = performance.now();
-      else if (hidden) timer.current += performance.now() - hidden;
+      else if (hidden) {
+        timer.current += performance.now() - hidden;
+        hidden = 0;
+      }
     }
     document.addEventListener("visibilitychange", change);
     const m = find(s.ids[s.position + 1])?.media;
@@ -280,7 +283,7 @@ function Question({ s }: { s: Session }) {
   async function run(a: Parameters<typeof act>[1]) {
     if (busy) return;
     lock(true);
-    err(false);
+    err(null);
     try {
       await act(s, a);
       if (a.kind === "next") {
@@ -288,7 +291,7 @@ function Question({ s }: { s: Session }) {
         scrollTo(0, 0);
       }
     } catch {
-      err(true);
+      err(a);
     } finally {
       lock(false);
     }
@@ -307,7 +310,8 @@ function Question({ s }: { s: Session }) {
         : null,
     });
   }
-  const hint = s.hints.includes("Definition"),
+  const context = !w.media.path,
+    hint = context || s.hints.includes("Definition"),
     action = w.promptKind === "action",
     label = w.promptKind === "label";
   return (
@@ -329,11 +333,13 @@ function Question({ s }: { s: Session }) {
           <div className="eyebrow">{w.topic}</div>
           <div className="between">
             <h1>
-              {label
-                ? "What is this?"
-                : action
-                  ? "What are they doing?"
-                  : "What would you say?"}
+              {context
+                ? "Fill in the blank"
+                : label
+                  ? "What is this?"
+                  : action
+                    ? "What are they doing?"
+                    : "What would you say?"}
             </h1>
             <small>
               {eligible(s.mode, Date.now(), cards.get(w.id))
@@ -342,15 +348,32 @@ function Question({ s }: { s: Session }) {
             </small>
           </div>
           {(!label ||
-            ["wp004", "wp062", "wp074", "wp081", "wp091"].includes(w.id)) && (
-            <p>{w.exampleTemplate}</p>
-          )}
+            [
+              "wp004",
+              "wp011",
+              "wp021",
+              "wp023",
+              "wp034",
+              "wp041",
+              "wp042",
+              "wp052",
+              "wp055",
+              "wp062",
+              "wp071",
+              "wp072",
+              "wp074",
+              "wp075",
+              "wp081",
+              "wp084",
+              "wp091",
+              "wp093",
+            ].includes(w.id)) && <p className="cloze">{w.exampleTemplate}</p>}
           {action && (
             <small>
               Use the base verb{w.type === "Phrase" ? " + particle" : ""}
             </small>
           )}
-          {hint && <p>{w.definition}</p>}
+          {hint && !context && <p>{w.definition}</p>}
           {s.hints.includes("Letters") && (
             <p>
               {w.target
@@ -441,7 +464,12 @@ function Question({ s }: { s: Session }) {
           </div>
         )
       )}
-      {error && <p role="alert">Save failed. Retry the action to save.</p>}
+      {error && (
+        <div role="alert">
+          Save failed. Your answer is still here.
+          <button onClick={() => run(error)}>Retry save</button>
+        </div>
+      )}
     </article>
   );
 }
@@ -510,14 +538,25 @@ function Practice() {
         </div>
       </div>
       <div className="segments">
-        {s?.ids.slice(0, 50).map((id, i) => (
+        {s && s.ids.length > 20 ? (
           <span
-            key={id}
-            className={
-              i < round.length ? "done" : s.position === i ? "current" : ""
-            }
+            style={{
+              background:
+                "linear-gradient(90deg,var(--primary) " +
+                (100 * round.length) / s.ids.length +
+                "%,var(--line) 0)",
+            }}
           />
-        ))}
+        ) : (
+          s?.ids.map((id, i) => (
+            <span
+              key={id}
+              className={
+                i < round.length ? "done" : s.position === i ? "current" : ""
+              }
+            />
+          ))
+        )}
       </div>
       {(show || !s) && (
         <article className="row">
@@ -579,7 +618,10 @@ function Practice() {
             <small>
               Card {s.position + 1} of {s.ids.length}
             </small>
-            <small>{accuracy(round)} first try</small>
+            <small>
+              {accuracy(round)}{" "}
+              {s.mode === "Retry" ? "correct this retry" : "first try"}
+            </small>
           </div>
         </>
       ) : s ? (
@@ -632,6 +674,7 @@ function Practice() {
   );
 }
 function openList(ids: string[]) {
+  sessionStorage.removeItem("scroll");
   sessionStorage.removeItem("filters");
   sessionStorage.setItem("subset", JSON.stringify(ids));
   go("notebook");

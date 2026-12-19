@@ -130,3 +130,19 @@ test("temporary mode if IndexedDB is disabled", async ({ page: p }) => {
   await p.getByText("Check", { exact: true }).click();
   await expect(p.getByRole("status")).toContainText("Correct!");
 });
+test("long series rounds and custom backup previews", async ({ page: p }) => {
+  await p.goto("./#/notebook");
+  await p.getByRole("button", { name: "House of Cards", exact: true }).click();
+  await p.getByText("Practice results").click();
+  await expect(p.getByText("Card 1 of 187")).toBeVisible();
+  await expect(p.getByText("Fill in the blank")).toBeVisible();
+  await p.getByRole("button", { name: "Letters" }).click();
+  await p.getByLabel("Your answer").fill("abrasive");
+  await p.getByText("Check", { exact: true }).click();
+  await expect(p.getByRole("status")).toContainText("Correct with help");
+  await p.goto("./#/settings");
+  const wait = p.waitForEvent("download");
+  await p.getByText("Export backup").click();
+  await p.getByLabel("Restore JSON").setInputFiles(await (await wait).path());
+  await expect(p.getByText("Restore backup", { exact: true })).toBeVisible();
+});
