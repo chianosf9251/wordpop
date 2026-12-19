@@ -1,0 +1,393 @@
+import seed from "./catalog.v1.json";
+import { DateTime } from "luxon";
+import { z } from "zod";
+import series from "./series.json";
+const editable = z.object({
+  id: z
+    .string()
+    .refine(
+      (x) =>
+        seed.some((w) => w.id === x) ||
+        series.some((w) => w.id === x) ||
+        z.uuid().safeParse(x).success,
+    ),
+  target: z.string().trim().min(1).max(120),
+  topic: z.string().trim().min(1).max(120),
+  type: z.enum(["Noun", "Verb", "Phrase", "Adjective", "Adverb", "Other"]),
+  definition: z.string().trim().min(1).max(1000),
+  zhHint: z.string().max(300).nullable(),
+  aliases: z.array(z.string().min(1).max(120)),
+  tags: z.array(z.string().min(1).max(120)),
+  exampleTemplate: z
+    .string()
+    .max(500)
+    .refine((x) => x.split("___").length === 2),
+  removed: z.boolean(),
+});
+export type Change = z.infer<typeof editable>;
+export type Word = Omit<(typeof seed)[number], "zhHint"> & {
+  zhHint: string | null;
+};
+export const words: Word[] = [];
+export const topics: string[] = [];
+const index = new Map<string, Word>();
+export function refresh(changes: Change[]) {
+  index.clear();
+  for (const w of seed) index.set(w.id, { ...w, tags: ["Everyday"] });
+  const add = (
+    w: Omit<Change, "removed" | "type"> & { type: string },
+    second = "",
+    contrast = "",
+  ) =>
+    index.set(w.id, {
+      ...w,
+      second,
+      contrast,
+      collocation: "",
+      acceptedForms: [w.target],
+      promptKind: "cloze",
+      media: {
+        ...seed[0].media,
+        description: w.definition,
+        path: "",
+        poster: "",
+        kind: "Context",
+      },
+    });
+  for (const w of series) add({ ...w, aliases: [] }, w.second, w.contrast);
+  for (const c of changes) {
+    const w = index.get(c.id);
+    if (w && w.target === c.target) index.set(c.id, { ...w, ...c });
+    else add(c);
+  }
+  const removed = new Set(changes.filter((c) => c.removed).map((c) => c.id));
+  words.splice(
+    0,
+    words.length,
+    ...[...index.values()].filter((w) => !removed.has(w.id)),
+  );
+  topics.splice(0, topics.length, ...new Set(words.map((w) => w.topic)));
+}
+refresh([]);
+
+export const find = (id: string) => index.get(id)!;
+export const diagnostic = [1, 15, 11, 60, 66, 39, 94, 58, 77, 89].map(
+  (i) => words[i - 1].id,
+);
+export const day = (at: number, zone: string) =>
+  DateTime.fromMillis(at, { zone }).toISODate()!;
+export const norm = (s: string) =>
+  s
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[-‐‑–]/g, " ")
+    .trim()
+    .replace(/[.!?,;:。！？]+$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+export function grade(w: Word, input: string, hints: string[], skip = false) {
+  if (skip) return "Skip";
+  const a = norm(input).replace(
+    w.promptKind === "label"
+      ? /^(a|an|the) /
+      : w.promptKind === "action"
+        ? /^to /
+        : /^$/,
+    "",
+  );
+  const exact = w.acceptedForms.map(norm).includes(a);
+  if (!exact && !w.aliases.map(norm).includes(a)) return "Miss";
+  return hints.length ? "Assisted" : exact ? "Target" : "Alternative";
+}
+export function almost(a: string, b: string) {
+  a = norm(a);
+  b = norm(b);
+  if (
+    b.length < 5 ||
+    /\s/.test(a + b) ||
+    Math.abs(a.length - b.length) > 1 ||
+    a === b
+  )
+    return false;
+  let i = 0;
+  while (a[i] === b[i]) i++;
+  return (
+    a.slice(i + Number(a.length >= b.length)) ===
+    b.slice(i + Number(b.length >= a.length))
+  );
+}
+export function rank(w: Word, q: string, note = "") {
+  const k = norm(q),
+    t = norm(w.target),
+    a = w.aliases.map(norm);
+  const all = norm(
+    [
+      t,
+      ...a,
+      w.definition,
+      w.second,
+      w.exampleTemplate,
+      w.zhHint,
+      w.collocation,
+      w.topic,
+      ...w.tags,
+      note,
+    ].join(" "),
+  );
+  return t === k
+    ? 0
+    : t.startsWith(k)
+      ? 1
+      : a.includes(k)
+        ? 2
+        : k.split(" ").every((x) => all.includes(x))
+          ? 3
+          : 4;
+}
+const id = editable.shape.id,
+  num = z.number().int().nonnegative(),
+  uuid = z.uuid(),
+  date = z.iso.date(),
+  zone = z.string().refine((x) => DateTime.now().setZone(x).isValid);
+export const results = [
+  "Target",
+  "Alternative",
+  "Assisted",
+  "Miss",
+  "Skip",
+] as const;
+const result = z.enum(results),
+  mode = z.enum(["Daily", "Saved", "Custom", "Review", "Retry"]),
+  hints = z.array(z.enum(["Definition", "Letters", "中文"])),
+  version = z.literal(1);
+export type Mode = z.infer<typeof mode>;
+const attempt = z.object({
+  id: uuid,
+  wordId: id,
+  sessionId: uuid,
+  position: num,
+  tryNo: num,
+  at: num,
+  studyDay: date,
+  timezone: zone,
+  result,
+  hintKinds: hints,
+  elapsedActiveMs: num.nullable(),
+  mode,
+  schedulerEligible: z.boolean(),
+  catalogVersion: version,
+  gradingVersion: version,
+});
+const card = z.object({
+  wordId: id,
+  stage: num.max(5),
+  lastAt: num,
+  dueAt: num,
+  lastScheduledDay: date.nullable(),
+  correctCount: num,
+  firstCount: num,
+  lapses: num,
+  lastResult: result,
+});
+const entry = z.object({
+  wordId: id,
+  saved: z.boolean(),
+  note: z.string().max(4000),
+  challenge: z.boolean().optional(),
+  ambiguous: z.boolean(),
+  updatedAt: num,
+});
+const unique = (xs: string[]) => new Set(xs).size === xs.length;
+const session = z
+  .object({
+    id: uuid,
+    ids: z.array(id).min(1).refine(unique),
+    position: num,
+    mode,
+    phase: z.enum(["question", "feedback", "summary"]),
+    status: z.enum(["active", "closed"]),
+    hints,
+    feedback: z.string().max(300).optional(),
+    startedAt: num,
+    updatedAt: num,
+    diagnostic: z.boolean(),
+  })
+  .refine((s) => s.position < s.ids.length);
+const settings = z.object({
+  changes: z.array(editable).default([]),
+  key: z.literal("prefs"),
+  goal: num.refine((n) => [5, 10, 15, 20].includes(n)),
+  theme: z.enum(["light", "dark", "system"]),
+  timezone: zone,
+  mandarin: z.boolean(),
+  motion: z.boolean(),
+  voice: z.string(),
+  rate: z.number().min(0.5).max(2),
+  diagnosed: z.boolean(),
+  schemaVersion: version,
+  catalogVersion: version,
+  exportedAt: num,
+});
+export type Attempt = z.infer<typeof attempt>;
+export type Card = z.infer<typeof card>;
+export type Entry = z.infer<typeof entry>;
+export type Session = z.infer<typeof session>;
+export type Prefs = z.infer<typeof settings>;
+export const defaults: Prefs = {
+  changes: [],
+  key: "prefs",
+  goal: 10,
+  theme: "system",
+  timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  mandarin: true,
+  motion: true,
+  voice: "",
+  rate: 1,
+  diagnosed: false,
+  schemaVersion: 1,
+  catalogVersion: 1,
+  exportedAt: 0,
+};
+export const snapshot = z
+  .object({
+    schemaVersion: version,
+    catalogVersion: version,
+    exportedAt: num,
+    settings: z.array(settings).length(1),
+    sessions: z.array(session),
+    attempts: z.array(attempt),
+    cards: z.array(card),
+    notebook: z.array(entry),
+  })
+  .refine((b) => {
+    const sessions = new Map(b.sessions.map((s) => [s.id, s]));
+    const changes = b.settings[0].changes,
+      valid = new Set([...seed, ...series, ...changes].map((w) => w.id));
+    return (
+      unique(changes.map((c) => c.id)) &&
+      b.sessions.every((s) => s.ids.every((x) => valid.has(x))) &&
+      [...b.cards, ...b.notebook].every((c) => valid.has(c.wordId)) &&
+      sessions.size === b.sessions.length &&
+      b.sessions.filter((s) => s.status === "active").length <= 1 &&
+      unique(b.cards.map((c) => c.wordId)) &&
+      unique(b.notebook.map((n) => n.wordId)) &&
+      unique(b.attempts.map((a) => a.id)) &&
+      unique(
+        b.attempts.map((a) => [a.sessionId, a.position, a.tryNo].join()),
+      ) &&
+      b.attempts.every(
+        (a) =>
+          sessions.get(a.sessionId)?.ids[a.position] === a.wordId &&
+          day(a.at, a.timezone) === a.studyDay,
+      )
+    );
+  });
+export type Backup = z.infer<typeof snapshot>;
+export const state = (c?: Card) =>
+  !c ? "Unseen" : !c.stage ? "Learning" : c.stage < 4 ? "Review" : "Mastered";
+export const eligible = (mode: Mode, now: number, c?: Card) =>
+  !["Retry", "Saved"].includes(mode) && (!c || c.dueAt <= now);
+export function schedule(
+  c: Card | undefined,
+  a: Attempt,
+  first: boolean,
+): Card {
+  let {
+    stage = 0,
+    lapses = 0,
+    lastScheduledDay = null,
+    firstCount = 0,
+    correctCount = 0,
+  } = c || {};
+  const ok = a.result === "Target",
+    fail = ["Skip", "Miss"].includes(a.result);
+  let days = 1;
+  if (fail) {
+    if (stage) lapses++;
+    stage = 0;
+  } else if (ok && lastScheduledDay !== a.studyDay) {
+    stage = Math.min(5, stage + 1);
+    days = [0, 1, 3, 7, 14, 30][stage];
+    lastScheduledDay = a.studyDay;
+  }
+  const dueAt = fail
+    ? a.at + 600000
+    : DateTime.fromMillis(a.at, { zone: a.timezone }).plus({ days }).toMillis();
+  return {
+    wordId: a.wordId,
+    stage,
+    dueAt,
+    lastAt: a.at,
+    lastScheduledDay,
+    lapses,
+    firstCount: firstCount + Number(first),
+    correctCount: correctCount + Number(first && ok),
+    lastResult: a.result,
+  };
+}
+export function metrics(attempts: Attempt[], today: string) {
+  const activity = new Map<string, Set<string>>(),
+    seen = new Set<string>();
+  const first = attempts.filter((a) => {
+    if (a.result !== "Skip") {
+      if (!activity.has(a.studyDay)) activity.set(a.studyDay, new Set());
+      activity.get(a.studyDay)!.add(a.wordId);
+    }
+    const key = a.studyDay + a.wordId;
+    if (!a.schedulerEligible || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  let streak = 0,
+    d = DateTime.fromISO(today, { zone: "UTC" });
+  if (!activity.has(today)) d = d.minus({ days: 1 });
+  while (activity.has(d.toISODate()!)) {
+    streak++;
+    d = d.minus({ days: 1 });
+  }
+  return { first, activity, streak, count: activity.get(today)?.size || 0 };
+}
+export const accuracy = (a: Attempt[], comm = false) =>
+  a.filter((x) => x.result === "Target" || (comm && x.result === "Alternative"))
+    .length;
+export function select(
+  pool: Word[],
+  cards: Map<string, Card>,
+  first: Attempt[],
+  now: number,
+  goal: number,
+  mode: Mode,
+) {
+  const c = (w: Word) => cards.get(w.id)!;
+  const due = pool
+    .filter((w) => c(w)?.dueAt <= now)
+    .sort(
+      (a, b) =>
+        c(a).dueAt - c(b).dueAt ||
+        c(b).lapses - c(a).lapses ||
+        a.id.localeCompare(b.id),
+    );
+  if (mode !== "Daily")
+    return (mode === "Review" ? due : pool).map((w) => w.id);
+  const weight = (t: string) => {
+    const rows = first.filter((a) => find(a.wordId).topic === t);
+    return rows.length >= 5 ? accuracy(rows) / rows.length : 1;
+  };
+  const groups = topics
+    .map((topic, i) => ({
+      weight: weight(topic),
+      i: (i + topics.length - (first.length % topics.length)) % topics.length,
+      items: pool.filter((w) => !c(w) && w.topic === topic),
+    }))
+    .sort((a, b) => a.weight - b.weight || a.i - b.i);
+  const fresh = Array.from(
+    { length: Math.max(0, ...groups.map((g) => g.items.length)) },
+    (_, i) => groups.map((g) => g.items[i]),
+  )
+    .flat()
+    .filter(Boolean);
+  return [...due.splice(0, Math.ceil(goal * 0.6)), ...fresh, ...due]
+    .slice(0, goal)
+    .map((w) => w.id);
+}

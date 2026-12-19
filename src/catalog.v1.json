@@ -1,0 +1,3537 @@
+[
+  {
+    "id": "wp001",
+    "target": "colander",
+    "type": "Noun",
+    "topic": "Kitchen",
+    "aliases": [],
+    "exampleTemplate": "Drain the pasta in a ___.",
+    "zhHint": "濾水籃",
+    "definition": "A bowl with holes that lets cooking water drain away",
+    "collocation": "drain pasta in a colander",
+    "second": "Rinse the beans in a colander.",
+    "contrast": "A fine-mesh strainer catches smaller particles.",
+    "tags": [
+      "kitchen"
+    ],
+    "acceptedForms": [
+      "colander"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp001.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp001.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp001.svg",
+      "description": "A bowl with holes that lets cooking water drain away"
+    }
+  },
+  {
+    "id": "wp002",
+    "target": "ladle",
+    "type": "Noun",
+    "topic": "Kitchen",
+    "aliases": [],
+    "exampleTemplate": "Use the ___ to serve the soup.",
+    "zhHint": "湯勺",
+    "definition": "A deep spoon with a long handle for serving liquids",
+    "collocation": "a soup ladle",
+    "second": "There's a ladle in the chili pot.",
+    "contrast": "",
+    "tags": [
+      "kitchen"
+    ],
+    "acceptedForms": [
+      "ladle"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp002.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp002.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp002.svg",
+      "description": "A deep spoon with a long handle for serving liquids"
+    }
+  },
+  {
+    "id": "wp003",
+    "target": "tongs",
+    "type": "Noun",
+    "topic": "Kitchen",
+    "aliases": [],
+    "exampleTemplate": "Flip the chicken with a pair of ___.",
+    "zhHint": "料理夾",
+    "definition": "A tool with two arms for gripping food",
+    "collocation": "a pair of tongs",
+    "second": "Use tongs to lift the hot corn.",
+    "contrast": "",
+    "tags": [
+      "kitchen"
+    ],
+    "acceptedForms": [
+      "tongs"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp003.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp003.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp003.svg",
+      "description": "A tool with two arms for gripping food"
+    }
+  },
+  {
+    "id": "wp004",
+    "target": "cutting board",
+    "type": "Noun",
+    "topic": "Kitchen",
+    "aliases": [
+      "chopping board"
+    ],
+    "exampleTemplate": "Put the onion on the ___ before you slice it.",
+    "zhHint": null,
+    "definition": "A flat kitchen surface for chopping food",
+    "collocation": "a wooden cutting board",
+    "second": "Wash the cutting board after slicing chicken.",
+    "contrast": "",
+    "tags": [
+      "kitchen"
+    ],
+    "acceptedForms": [
+      "cutting board"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp004.jpg",
+      "kind": "Photo",
+      "author": "Donovan Govan.",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopping_Board.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Scaled JPEG",
+      "width": 900,
+      "height": 630,
+      "poster": "media/wp004.jpg",
+      "description": "A flat kitchen surface for chopping food"
+    }
+  },
+  {
+    "id": "wp005",
+    "target": "mince",
+    "type": "Verb",
+    "topic": "Kitchen",
+    "aliases": [],
+    "exampleTemplate": "Can you ___ the garlic as finely as possible?",
+    "zhHint": "切成細末",
+    "definition": "Cut into very tiny pieces",
+    "collocation": "mince garlic",
+    "second": "I mince the ginger by hand.",
+    "contrast": "Chopped pieces can be larger.",
+    "tags": [
+      "kitchen"
+    ],
+    "acceptedForms": [
+      "mince",
+      "mincing"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp005.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp005.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp005-0.svg",
+      "description": "Cut into very tiny pieces",
+      "after": "media/wp005-2.svg"
+    }
+  },
+  {
+    "id": "wp006",
+    "target": "grate",
+    "type": "Verb",
+    "topic": "Kitchen",
+    "aliases": [],
+    "exampleTemplate": "I'll ___ some Parmesan over the pasta.",
+    "zhHint": "刨成絲",
+    "definition": "Rub food against sharp holes to make small shreds",
+    "collocation": "grate cheese",
+    "second": "Grate a carrot into the bowl.",
+    "contrast": "",
+    "tags": [
+      "kitchen"
+    ],
+    "acceptedForms": [
+      "grate",
+      "grating"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp006.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp006.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp006-0.svg",
+      "description": "Rub food against sharp holes to make small shreds",
+      "after": "media/wp006-2.svg"
+    }
+  },
+  {
+    "id": "wp007",
+    "target": "simmer",
+    "type": "Verb",
+    "topic": "Kitchen",
+    "aliases": [],
+    "exampleTemplate": "Let the soup ___ gently for ten minutes.",
+    "zhHint": "用小火慢煮",
+    "definition": "Cook just below a full boil",
+    "collocation": "simmer gently",
+    "second": "Let the sauce simmer until thick.",
+    "contrast": "A rolling boil produces much larger bubbles.",
+    "tags": [
+      "kitchen"
+    ],
+    "acceptedForms": [
+      "simmer",
+      "simmering"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp007.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp007.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp007-0.svg",
+      "description": "Cook just below a full boil",
+      "after": "media/wp007-2.svg"
+    }
+  },
+  {
+    "id": "wp008",
+    "target": "drizzle",
+    "type": "Verb",
+    "topic": "Kitchen",
+    "aliases": [],
+    "exampleTemplate": "Could you ___ a little olive oil over the salad?",
+    "zhHint": "淋上少量",
+    "definition": "Pour in a thin moving stream",
+    "collocation": "drizzle with oil",
+    "second": "Drizzle honey over the toast.",
+    "contrast": "Pour can suggest a heavier stream.",
+    "tags": [
+      "kitchen"
+    ],
+    "acceptedForms": [
+      "drizzle",
+      "drizzling"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp008.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp008.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp008-0.svg",
+      "description": "Pour in a thin moving stream",
+      "after": "media/wp008-2.svg"
+    }
+  },
+  {
+    "id": "wp009",
+    "target": "thaw out",
+    "type": "Phrase",
+    "topic": "Kitchen",
+    "aliases": [
+      "thaw",
+      "defrost"
+    ],
+    "exampleTemplate": "Let the frozen dough ___ in the fridge.",
+    "zhHint": "解凍",
+    "definition": "Become soft again after freezing",
+    "collocation": "thaw out overnight",
+    "second": "Give the berries time to thaw out.",
+    "contrast": "",
+    "tags": [
+      "kitchen"
+    ],
+    "acceptedForms": [
+      "thaw out"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp009.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp009.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp009-0.svg",
+      "description": "Become soft again after freezing",
+      "after": "media/wp009-2.svg"
+    }
+  },
+  {
+    "id": "wp010",
+    "target": "wipe down",
+    "type": "Phrase",
+    "topic": "Kitchen",
+    "aliases": [
+      "wipe off"
+    ],
+    "exampleTemplate": "Please ___ the counter after cooking.",
+    "zhHint": null,
+    "definition": "Clean a surface with a damp cloth",
+    "collocation": "wipe down a table",
+    "second": "I'll wipe down the stove.",
+    "contrast": "",
+    "tags": [
+      "kitchen"
+    ],
+    "acceptedForms": [
+      "wipe down",
+      "wiping down"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp010.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp010.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp010-0.svg",
+      "description": "Clean a surface with a damp cloth",
+      "after": "media/wp010-2.svg"
+    }
+  },
+  {
+    "id": "wp011",
+    "target": "lint trap",
+    "type": "Noun",
+    "topic": "Laundry and cleaning",
+    "aliases": [
+      "lint filter",
+      "lint screen"
+    ],
+    "exampleTemplate": "Clean the dryer's ___ before the next load.",
+    "zhHint": "棉絮濾網",
+    "definition": "A dryer screen that catches loose fabric fibers",
+    "collocation": "empty the lint trap",
+    "second": "The lint trap is inside the door.",
+    "contrast": "",
+    "tags": [
+      "laundry",
+      "and",
+      "cleaning"
+    ],
+    "acceptedForms": [
+      "lint trap"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp011.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp011.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp011.svg",
+      "description": "A dryer screen that catches loose fabric fibers"
+    }
+  },
+  {
+    "id": "wp012",
+    "target": "hamper",
+    "type": "Noun",
+    "topic": "Laundry and cleaning",
+    "aliases": [
+      "laundry hamper",
+      "laundry basket"
+    ],
+    "exampleTemplate": "Toss your dirty clothes in the ___ by the closet.",
+    "zhHint": "待洗衣物籃",
+    "definition": "A tall container for dirty clothes",
+    "collocation": "a full hamper",
+    "second": "Leave your socks in the hamper.",
+    "contrast": "",
+    "tags": [
+      "laundry",
+      "and",
+      "cleaning"
+    ],
+    "acceptedForms": [
+      "hamper"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp012.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp012.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp012.svg",
+      "description": "A tall container for dirty clothes"
+    }
+  },
+  {
+    "id": "wp013",
+    "target": "dustpan",
+    "type": "Noun",
+    "topic": "Laundry and cleaning",
+    "aliases": [],
+    "exampleTemplate": "Sweep the crumbs into the ___.",
+    "zhHint": "畚箕",
+    "definition": "A shallow scoop for collecting sweepings",
+    "collocation": "a broom and dustpan",
+    "second": "Hold the dustpan against the floor.",
+    "contrast": "",
+    "tags": [
+      "laundry",
+      "and",
+      "cleaning"
+    ],
+    "acceptedForms": [
+      "dustpan"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp013.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp013.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp013.svg",
+      "description": "A shallow scoop for collecting sweepings"
+    }
+  },
+  {
+    "id": "wp014",
+    "target": "drying rack",
+    "type": "Noun",
+    "topic": "Laundry and cleaning",
+    "aliases": [],
+    "exampleTemplate": "Lay the sweater flat on the ___.",
+    "zhHint": "晾衣架",
+    "definition": "A frame for airing wet clothes",
+    "collocation": "a folding drying rack",
+    "second": "Set the drying rack near the window.",
+    "contrast": "",
+    "tags": [
+      "laundry",
+      "and",
+      "cleaning"
+    ],
+    "acceptedForms": [
+      "drying rack"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp014.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp014.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp014.svg",
+      "description": "A frame for airing wet clothes"
+    }
+  },
+  {
+    "id": "wp015",
+    "target": "wring out",
+    "type": "Phrase",
+    "topic": "Laundry and cleaning",
+    "aliases": [],
+    "exampleTemplate": "Before you wipe the table, ___ the wet cloth over the sink.",
+    "zhHint": "擰乾",
+    "definition": "Twist wet fabric to force water from it",
+    "collocation": "wring out a towel",
+    "second": "I had to wring out my socks.",
+    "contrast": "Squeezing presses inward. Wringing adds a twist.",
+    "tags": [
+      "laundry",
+      "and",
+      "cleaning"
+    ],
+    "acceptedForms": [
+      "wring out",
+      "wringing out"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp015.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp015.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp015-0.svg",
+      "description": "Twist wet fabric to force water from it",
+      "after": "media/wp015-2.svg"
+    }
+  },
+  {
+    "id": "wp016",
+    "target": "scrub off",
+    "type": "Phrase",
+    "topic": "Laundry and cleaning",
+    "aliases": [],
+    "exampleTemplate": "Use a stiff brush to ___ the burnt food.",
+    "zhHint": null,
+    "definition": "Remove dirt by rubbing hard",
+    "collocation": "scrub off grease",
+    "second": "Can you scrub off the mud?",
+    "contrast": "",
+    "tags": [
+      "laundry",
+      "and",
+      "cleaning"
+    ],
+    "acceptedForms": [
+      "scrub off",
+      "scrubbing off"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp016.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp016.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp016-0.svg",
+      "description": "Remove dirt by rubbing hard",
+      "after": "media/wp016-2.svg"
+    }
+  },
+  {
+    "id": "wp017",
+    "target": "soak up",
+    "type": "Phrase",
+    "topic": "Laundry and cleaning",
+    "aliases": [
+      "absorb"
+    ],
+    "exampleTemplate": "Use a paper towel to ___ the spill.",
+    "zhHint": null,
+    "definition": "Take liquid into an absorbent material",
+    "collocation": "soak up water",
+    "second": "These towels should soak up the juice.",
+    "contrast": "",
+    "tags": [
+      "laundry",
+      "and",
+      "cleaning"
+    ],
+    "acceptedForms": [
+      "soak up",
+      "soaking up"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp017.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp017.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp017-0.svg",
+      "description": "Take liquid into an absorbent material",
+      "after": "media/wp017-2.svg"
+    }
+  },
+  {
+    "id": "wp018",
+    "target": "hang up",
+    "type": "Phrase",
+    "topic": "Laundry and cleaning",
+    "aliases": [],
+    "exampleTemplate": "Can you ___ these shirts so they don't wrinkle?",
+    "zhHint": null,
+    "definition": "Put clothing on a hook or hanger",
+    "collocation": "hang up a coat",
+    "second": "I'll hang up your jacket.",
+    "contrast": "",
+    "tags": [
+      "laundry",
+      "and",
+      "cleaning"
+    ],
+    "acceptedForms": [
+      "hang up",
+      "hanging up"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp018.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp018.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp018-0.svg",
+      "description": "Put clothing on a hook or hanger",
+      "after": "media/wp018-2.svg"
+    }
+  },
+  {
+    "id": "wp019",
+    "target": "shrink",
+    "type": "Verb",
+    "topic": "Laundry and cleaning",
+    "aliases": [],
+    "exampleTemplate": "Will this sweater ___ in the dryer?",
+    "zhHint": null,
+    "definition": "Become smaller after washing or heating",
+    "collocation": "shrink in the wash",
+    "second": "Cotton can shrink in hot water.",
+    "contrast": "",
+    "tags": [
+      "laundry",
+      "and",
+      "cleaning"
+    ],
+    "acceptedForms": [
+      "shrink",
+      "shrinking"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp019.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp019.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp019-0.svg",
+      "description": "Become smaller after washing or heating",
+      "after": "media/wp019-2.svg"
+    }
+  },
+  {
+    "id": "wp020",
+    "target": "clog",
+    "type": "Verb",
+    "topic": "Laundry and cleaning",
+    "aliases": [
+      "block"
+    ],
+    "exampleTemplate": "Hair can ___ the shower drain.",
+    "zhHint": "堵塞",
+    "definition": "Stop liquid flowing through a pipe",
+    "collocation": "clog the sink",
+    "second": "Grease can clog the pipes.",
+    "contrast": "",
+    "tags": [
+      "laundry",
+      "and",
+      "cleaning"
+    ],
+    "acceptedForms": [
+      "clog",
+      "clogging"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp020.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp020.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp020-0.svg",
+      "description": "Stop liquid flowing through a pipe",
+      "after": "media/wp020-2.svg"
+    }
+  },
+  {
+    "id": "wp021",
+    "target": "outlet",
+    "type": "Noun",
+    "topic": "Apartment repairs",
+    "aliases": [
+      "socket"
+    ],
+    "exampleTemplate": "Is there an electrical ___ near the desk?",
+    "zhHint": null,
+    "definition": "A wall fitting that supplies electricity",
+    "collocation": "a wall outlet",
+    "second": "The outlet is behind the couch.",
+    "contrast": "",
+    "tags": [
+      "apartment",
+      "repairs"
+    ],
+    "acceptedForms": [
+      "outlet"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp021.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp021.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp021.svg",
+      "description": "A wall fitting that supplies electricity"
+    }
+  },
+  {
+    "id": "wp022",
+    "target": "power strip",
+    "type": "Noun",
+    "topic": "Apartment repairs",
+    "aliases": [],
+    "exampleTemplate": "Plug both monitors into the same ___.",
+    "zhHint": "延長線插座",
+    "definition": "A row of electrical sockets on one cord",
+    "collocation": "a surge-protected power strip",
+    "second": "I switched off the power strip.",
+    "contrast": "",
+    "tags": [
+      "apartment",
+      "repairs"
+    ],
+    "acceptedForms": [
+      "power strip"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp022.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp022.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp022.svg",
+      "description": "A row of electrical sockets on one cord"
+    }
+  },
+  {
+    "id": "wp023",
+    "target": "breaker",
+    "type": "Noun",
+    "topic": "Apartment repairs",
+    "aliases": [
+      "circuit breaker"
+    ],
+    "exampleTemplate": "The lights went out. Did we trip a ___?",
+    "zhHint": "斷路器",
+    "definition": "A safety switch that cuts power during an overload",
+    "collocation": "reset the breaker",
+    "second": "The microwave tripped the breaker.",
+    "contrast": "",
+    "tags": [
+      "apartment",
+      "repairs"
+    ],
+    "acceptedForms": [
+      "breaker"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp023.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp023.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp023.svg",
+      "description": "A safety switch that cuts power during an overload"
+    }
+  },
+  {
+    "id": "wp024",
+    "target": "hinge",
+    "type": "Noun",
+    "topic": "Apartment repairs",
+    "aliases": [],
+    "exampleTemplate": "Oil the squeaky ___ on the cabinet door.",
+    "zhHint": "鉸鏈",
+    "definition": "A joint that lets a door swing",
+    "collocation": "a rusty hinge",
+    "second": "The bottom hinge is loose.",
+    "contrast": "",
+    "tags": [
+      "apartment",
+      "repairs"
+    ],
+    "acceptedForms": [
+      "hinge"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp024.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp024.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp024.svg",
+      "description": "A joint that lets a door swing"
+    }
+  },
+  {
+    "id": "wp025",
+    "target": "plunger",
+    "type": "Noun",
+    "topic": "Apartment repairs",
+    "aliases": [],
+    "exampleTemplate": "Try using a ___ to unclog the toilet.",
+    "zhHint": "馬桶吸把",
+    "definition": "A rubber cup on a handle for clearing drains",
+    "collocation": "a toilet plunger",
+    "second": "Keep a plunger near the toilet.",
+    "contrast": "",
+    "tags": [
+      "apartment",
+      "repairs"
+    ],
+    "acceptedForms": [
+      "plunger"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp025.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp025.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp025.svg",
+      "description": "A rubber cup on a handle for clearing drains"
+    }
+  },
+  {
+    "id": "wp026",
+    "target": "Allen wrench",
+    "type": "Noun",
+    "topic": "Apartment repairs",
+    "aliases": [
+      "hex key",
+      "Allen key",
+      "hex wrench"
+    ],
+    "exampleTemplate": "The desk came with an L-shaped ___ for the hex screws.",
+    "zhHint": "六角扳手",
+    "definition": "An angled six-sided tool for turning recessed screws",
+    "collocation": "a metric Allen wrench",
+    "second": "I need a smaller Allen wrench.",
+    "contrast": "",
+    "tags": [
+      "apartment",
+      "repairs"
+    ],
+    "acceptedForms": [
+      "Allen wrench"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp026.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp026.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp026.svg",
+      "description": "An angled six-sided tool for turning recessed screws"
+    }
+  },
+  {
+    "id": "wp027",
+    "target": "tighten",
+    "type": "Verb",
+    "topic": "Apartment repairs",
+    "aliases": [],
+    "exampleTemplate": "Turn the screw clockwise to ___ it.",
+    "zhHint": null,
+    "definition": "Turn a fastener so it holds more firmly",
+    "collocation": "tighten a bolt",
+    "second": "Tighten both screws evenly.",
+    "contrast": "",
+    "tags": [
+      "apartment",
+      "repairs"
+    ],
+    "acceptedForms": [
+      "tighten",
+      "tightening"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp027.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp027.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp027-0.svg",
+      "description": "Turn a fastener so it holds more firmly",
+      "after": "media/wp027-2.svg"
+    }
+  },
+  {
+    "id": "wp028",
+    "target": "strip",
+    "type": "Verb",
+    "topic": "Apartment repairs",
+    "aliases": [],
+    "exampleTemplate": "The wrong screwdriver can ___ the screw head.",
+    "zhHint": "使螺絲滑牙",
+    "definition": "Damage the grooves so the tool slips",
+    "collocation": "strip a screw",
+    "second": "Be careful not to strip the threads.",
+    "contrast": "A loose screw can still turn normally.",
+    "tags": [
+      "apartment",
+      "repairs"
+    ],
+    "acceptedForms": [
+      "strip",
+      "stripping"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp028.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp028.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp028-0.svg",
+      "description": "Damage the grooves so the tool slips",
+      "after": "media/wp028-2.svg"
+    }
+  },
+  {
+    "id": "wp029",
+    "target": "patch up",
+    "type": "Phrase",
+    "topic": "Apartment repairs",
+    "aliases": [
+      "patch"
+    ],
+    "exampleTemplate": "We need to ___ the small hole in the wall.",
+    "zhHint": "修補",
+    "definition": "Cover a damaged spot with new material",
+    "collocation": "patch up a wall",
+    "second": "Let's patch up that crack.",
+    "contrast": "",
+    "tags": [
+      "apartment",
+      "repairs"
+    ],
+    "acceptedForms": [
+      "patch up",
+      "patching up"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp029.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp029.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp029-0.svg",
+      "description": "Cover a damaged spot with new material",
+      "after": "media/wp029-2.svg"
+    }
+  },
+  {
+    "id": "wp030",
+    "target": "burn out",
+    "type": "Phrase",
+    "topic": "Apartment repairs",
+    "aliases": [],
+    "exampleTemplate": "Light bulbs eventually ___ and need replacing.",
+    "zhHint": null,
+    "definition": "Stop producing light after prolonged use",
+    "collocation": "burn out quickly",
+    "second": "Cheap bulbs can burn out fast.",
+    "contrast": "",
+    "tags": [
+      "apartment",
+      "repairs"
+    ],
+    "acceptedForms": [
+      "burn out",
+      "burning out"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp030.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp030.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp030-0.svg",
+      "description": "Stop producing light after prolonged use",
+      "after": "media/wp030-2.svg"
+    }
+  },
+  {
+    "id": "wp031",
+    "target": "whiteboard marker",
+    "type": "Noun",
+    "topic": "Campus and study",
+    "aliases": [
+      "dry erase marker"
+    ],
+    "exampleTemplate": "Does anyone have a ___ that still writes?",
+    "zhHint": null,
+    "definition": "A pen with ink that wipes off a glossy writing surface",
+    "collocation": "a dry whiteboard marker",
+    "second": "Pass me the blue whiteboard marker.",
+    "contrast": "",
+    "tags": [
+      "campus",
+      "and",
+      "study"
+    ],
+    "acceptedForms": [
+      "whiteboard marker"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp031.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp031.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp031.svg",
+      "description": "A pen with ink that wipes off a glossy writing surface"
+    }
+  },
+  {
+    "id": "wp032",
+    "target": "binder clip",
+    "type": "Noun",
+    "topic": "Campus and study",
+    "aliases": [],
+    "exampleTemplate": "Pinch the two metal handles to open the ___.",
+    "zhHint": "長尾夾",
+    "definition": "A spring clamp with folding wire handles for papers",
+    "collocation": "a large binder clip",
+    "second": "Use a binder clip to hold the stack.",
+    "contrast": "",
+    "tags": [
+      "campus",
+      "and",
+      "study"
+    ],
+    "acceptedForms": [
+      "binder clip"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp032.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp032.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp032.svg",
+      "description": "A spring clamp with folding wire handles for papers"
+    }
+  },
+  {
+    "id": "wp033",
+    "target": "stapler",
+    "type": "Noun",
+    "topic": "Campus and study",
+    "aliases": [],
+    "exampleTemplate": "Can I borrow your ___ to fasten these pages together?",
+    "zhHint": null,
+    "definition": "A device that drives small metal fasteners through paper",
+    "collocation": "refill a stapler",
+    "second": "The stapler is jammed.",
+    "contrast": "",
+    "tags": [
+      "campus",
+      "and",
+      "study"
+    ],
+    "acceptedForms": [
+      "stapler"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp033.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp033.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp033.svg",
+      "description": "A device that drives small metal fasteners through paper"
+    }
+  },
+  {
+    "id": "wp034",
+    "target": "outlet adapter",
+    "type": "Noun",
+    "topic": "Campus and study",
+    "aliases": [
+      "adapter"
+    ],
+    "exampleTemplate": "My plug doesn't fit. Do you have an ___?",
+    "zhHint": "插頭轉接器",
+    "definition": "A fitting that connects a plug to a differently shaped socket",
+    "collocation": "a travel outlet adapter",
+    "second": "Pack an outlet adapter for the trip.",
+    "contrast": "A voltage converter changes the electrical voltage.",
+    "tags": [
+      "campus",
+      "and",
+      "study"
+    ],
+    "acceptedForms": [
+      "outlet adapter"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp034.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp034.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp034.svg",
+      "description": "A fitting that connects a plug to a differently shaped socket"
+    }
+  },
+  {
+    "id": "wp035",
+    "target": "hand in",
+    "type": "Phrase",
+    "topic": "Campus and study",
+    "aliases": [
+      "turn in",
+      "submit"
+    ],
+    "exampleTemplate": "Where do I ___ the signed form?",
+    "zhHint": null,
+    "definition": "Give completed work to the person collecting it",
+    "collocation": "hand in an assignment",
+    "second": "Please hand in your tests now.",
+    "contrast": "",
+    "tags": [
+      "campus",
+      "and",
+      "study"
+    ],
+    "acceptedForms": [
+      "hand in"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp035.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp035.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp035-0.svg",
+      "description": "Give completed work to the person collecting it",
+      "after": "media/wp035-2.svg"
+    }
+  },
+  {
+    "id": "wp036",
+    "target": "go over",
+    "type": "Phrase",
+    "topic": "Campus and study",
+    "aliases": [
+      "review"
+    ],
+    "exampleTemplate": "Could we ___ the last example again?",
+    "zhHint": null,
+    "definition": "Look at something again to check or explain it",
+    "collocation": "go over the details",
+    "second": "Let's go over your draft.",
+    "contrast": "",
+    "tags": [
+      "campus",
+      "and",
+      "study"
+    ],
+    "acceptedForms": [
+      "go over"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp036.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp036.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp036.svg",
+      "description": "Look at something again to check or explain it"
+    }
+  },
+  {
+    "id": "wp037",
+    "target": "catch up on",
+    "type": "Phrase",
+    "topic": "Campus and study",
+    "aliases": [],
+    "exampleTemplate": "I missed two classes and need to ___ the lectures.",
+    "zhHint": null,
+    "definition": "Do work you missed earlier",
+    "collocation": "catch up on reading",
+    "second": "I'll catch up on emails tonight.",
+    "contrast": "",
+    "tags": [
+      "campus",
+      "and",
+      "study"
+    ],
+    "acceptedForms": [
+      "catch up on"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp037.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp037.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp037.svg",
+      "description": "Do work you missed earlier"
+    }
+  },
+  {
+    "id": "wp038",
+    "target": "jot down",
+    "type": "Phrase",
+    "topic": "Campus and study",
+    "aliases": [
+      "write down",
+      "note down"
+    ],
+    "exampleTemplate": "Let me ___ the room number before I forget.",
+    "zhHint": "快速記下",
+    "definition": "Write something quickly as a reminder",
+    "collocation": "jot down a number",
+    "second": "I'll jot down the address.",
+    "contrast": "",
+    "tags": [
+      "campus",
+      "and",
+      "study"
+    ],
+    "acceptedForms": [
+      "jot down",
+      "jotting down"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp038.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp038.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp038-0.svg",
+      "description": "Write something quickly as a reminder",
+      "after": "media/wp038-2.svg"
+    }
+  },
+  {
+    "id": "wp039",
+    "target": "walk me through",
+    "type": "Phrase",
+    "topic": "Campus and study",
+    "aliases": [],
+    "exampleTemplate": "Could you ___ how you got that result?",
+    "zhHint": "逐步帶我了解",
+    "definition": "Explain each step to me in order",
+    "collocation": "walk me through the process",
+    "second": "Can you walk me through the setup?",
+    "contrast": "A summary can skip steps.",
+    "tags": [
+      "campus",
+      "and",
+      "study"
+    ],
+    "acceptedForms": [
+      "walk me through"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp039.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp039.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp039.svg",
+      "description": "Explain each step to me in order"
+    }
+  },
+  {
+    "id": "wp040",
+    "target": "wrap up",
+    "type": "Phrase",
+    "topic": "Campus and study",
+    "aliases": [
+      "finish",
+      "end"
+    ],
+    "exampleTemplate": "Let's ___ the meeting five minutes early.",
+    "zhHint": null,
+    "definition": "Bring an activity to an end",
+    "collocation": "wrap up a meeting",
+    "second": "We should wrap up by noon.",
+    "contrast": "",
+    "tags": [
+      "campus",
+      "and",
+      "study"
+    ],
+    "acceptedForms": [
+      "wrap up"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp040.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp040.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp040.svg",
+      "description": "Bring an activity to an end"
+    }
+  },
+  {
+    "id": "wp041",
+    "target": "produce aisle",
+    "type": "Noun",
+    "topic": "Groceries and errands",
+    "aliases": [
+      "produce section"
+    ],
+    "exampleTemplate": "You can find cilantro in the ___ near the lettuce.",
+    "zhHint": "生鮮蔬果走道",
+    "definition": "The part of a store with fresh fruits and vegetables",
+    "collocation": "in the produce aisle",
+    "second": "The apples are in the produce aisle.",
+    "contrast": "",
+    "tags": [
+      "groceries",
+      "and",
+      "errands"
+    ],
+    "acceptedForms": [
+      "produce aisle"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp041.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp041.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp041.svg",
+      "description": "The part of a store with fresh fruits and vegetables"
+    }
+  },
+  {
+    "id": "wp042",
+    "target": "checkout lane",
+    "type": "Noun",
+    "topic": "Groceries and errands",
+    "aliases": [],
+    "exampleTemplate": "The cashier just opened another ___.",
+    "zhHint": null,
+    "definition": "A line where shoppers pay for goods",
+    "collocation": "an express checkout lane",
+    "second": "This checkout lane is closed.",
+    "contrast": "",
+    "tags": [
+      "groceries",
+      "and",
+      "errands"
+    ],
+    "acceptedForms": [
+      "checkout lane"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp042.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp042.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp042.svg",
+      "description": "A line where shoppers pay for goods"
+    }
+  },
+  {
+    "id": "wp043",
+    "target": "price tag",
+    "type": "Noun",
+    "topic": "Groceries and errands",
+    "aliases": [],
+    "exampleTemplate": "The jacket doesn't have a ___. How much is it?",
+    "zhHint": null,
+    "definition": "A label showing how much an item sells for",
+    "collocation": "remove the price tag",
+    "second": "The price tag says twenty dollars.",
+    "contrast": "",
+    "tags": [
+      "groceries",
+      "and",
+      "errands"
+    ],
+    "acceptedForms": [
+      "price tag"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp043.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp043.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp043.svg",
+      "description": "A label showing how much an item sells for"
+    }
+  },
+  {
+    "id": "wp044",
+    "target": "store credit",
+    "type": "Noun",
+    "topic": "Groceries and errands",
+    "aliases": [],
+    "exampleTemplate": "Without a receipt, I can only offer you ___.",
+    "zhHint": "店內購物金",
+    "definition": "Value you can spend only at the business issuing it",
+    "collocation": "issue store credit",
+    "second": "They gave me store credit.",
+    "contrast": "A refund can return money to your card.",
+    "tags": [
+      "groceries",
+      "and",
+      "errands"
+    ],
+    "acceptedForms": [
+      "store credit"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp044.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp044.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp044.svg",
+      "description": "Value you can spend only at the business issuing it"
+    }
+  },
+  {
+    "id": "wp045",
+    "target": "fitting room",
+    "type": "Noun",
+    "topic": "Groceries and errands",
+    "aliases": [
+      "dressing room"
+    ],
+    "exampleTemplate": "Can I try these on in the ___?",
+    "zhHint": null,
+    "definition": "A private space to try clothes before buying",
+    "collocation": "a fitting room attendant",
+    "second": "Is the fitting room open?",
+    "contrast": "",
+    "tags": [
+      "groceries",
+      "and",
+      "errands"
+    ],
+    "acceptedForms": [
+      "fitting room"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp045.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp045.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp045.svg",
+      "description": "A private space to try clothes before buying"
+    }
+  },
+  {
+    "id": "wp046",
+    "target": "ring up",
+    "type": "Phrase",
+    "topic": "Groceries and errands",
+    "aliases": [],
+    "exampleTemplate": "Could you ___ these items separately?",
+    "zhHint": "刷條碼結帳",
+    "definition": "Enter a purchase into a cash register",
+    "collocation": "ring up a sale",
+    "second": "Can you ring up the drinks first?",
+    "contrast": "",
+    "tags": [
+      "groceries",
+      "and",
+      "errands"
+    ],
+    "acceptedForms": [
+      "ring up",
+      "ringing up"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp046.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp046.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp046-0.svg",
+      "description": "Enter a purchase into a cash register",
+      "after": "media/wp046-2.svg"
+    }
+  },
+  {
+    "id": "wp047",
+    "target": "stock up on",
+    "type": "Phrase",
+    "topic": "Groceries and errands",
+    "aliases": [],
+    "exampleTemplate": "Let's ___ rice while it's on sale.",
+    "zhHint": null,
+    "definition": "Buy a large supply for later",
+    "collocation": "stock up on supplies",
+    "second": "We should stock up on batteries.",
+    "contrast": "",
+    "tags": [
+      "groceries",
+      "and",
+      "errands"
+    ],
+    "acceptedForms": [
+      "stock up on"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp047.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp047.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp047.svg",
+      "description": "Buy a large supply for later"
+    }
+  },
+  {
+    "id": "wp048",
+    "target": "pick up",
+    "type": "Phrase",
+    "topic": "Groceries and errands",
+    "aliases": [
+      "collect"
+    ],
+    "exampleTemplate": "Can you ___ my package on your way home?",
+    "zhHint": null,
+    "definition": "Collect something from a location",
+    "collocation": "pick up an order",
+    "second": "I'll pick up the tickets tomorrow.",
+    "contrast": "",
+    "tags": [
+      "groceries",
+      "and",
+      "errands"
+    ],
+    "acceptedForms": [
+      "pick up"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp048.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp048.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp048.svg",
+      "description": "Collect something from a location"
+    }
+  },
+  {
+    "id": "wp049",
+    "target": "exchange",
+    "type": "Verb",
+    "topic": "Groceries and errands",
+    "aliases": [
+      "swap"
+    ],
+    "exampleTemplate": "Can I ___ this shirt for a larger size?",
+    "zhHint": null,
+    "definition": "Trade one purchase for another",
+    "collocation": "exchange a gift",
+    "second": "I'd like to exchange these shoes.",
+    "contrast": "",
+    "tags": [
+      "groceries",
+      "and",
+      "errands"
+    ],
+    "acceptedForms": [
+      "exchange"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp049.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp049.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp049-0.svg",
+      "description": "Trade one purchase for another",
+      "after": "media/wp049-2.svg"
+    }
+  },
+  {
+    "id": "wp050",
+    "target": "run out of",
+    "type": "Phrase",
+    "topic": "Groceries and errands",
+    "aliases": [],
+    "exampleTemplate": "We’re about to ___ dish soap. Can you buy some?",
+    "zhHint": null,
+    "definition": "Use the last of a supply",
+    "collocation": "run out of milk",
+    "second": "Don't let us run out of coffee.",
+    "contrast": "",
+    "tags": [
+      "groceries",
+      "and",
+      "errands"
+    ],
+    "acceptedForms": [
+      "run out of"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp050.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp050.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp050.svg",
+      "description": "Use the last of a supply"
+    }
+  },
+  {
+    "id": "wp051",
+    "target": "utensils",
+    "type": "Noun",
+    "topic": "Restaurants and coffee",
+    "aliases": [
+      "cutlery",
+      "silverware"
+    ],
+    "exampleTemplate": "Could I get some plastic ___ with my takeout?",
+    "zhHint": null,
+    "definition": "Tools for eating, such as forks and spoons",
+    "collocation": "disposable utensils",
+    "second": "The utensils are in the bag.",
+    "contrast": "",
+    "tags": [
+      "restaurants",
+      "and",
+      "coffee"
+    ],
+    "acceptedForms": [
+      "utensils"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp051.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp051.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp051.svg",
+      "description": "Tools for eating, such as forks and spoons"
+    }
+  },
+  {
+    "id": "wp052",
+    "target": "sleeve",
+    "type": "Noun",
+    "topic": "Restaurants and coffee",
+    "aliases": [
+      "cup sleeve",
+      "coffee sleeve"
+    ],
+    "exampleTemplate": "This cup is hot. Could I get a ___?",
+    "zhHint": "隔熱杯套",
+    "definition": "A band that protects your hand from a hot cup",
+    "collocation": "a cardboard sleeve",
+    "second": "Slide the sleeve onto the cup.",
+    "contrast": "",
+    "tags": [
+      "restaurants",
+      "and",
+      "coffee"
+    ],
+    "acceptedForms": [
+      "sleeve"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp052.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp052.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp052.svg",
+      "description": "A band that protects your hand from a hot cup"
+    }
+  },
+  {
+    "id": "wp053",
+    "target": "drink carrier",
+    "type": "Noun",
+    "topic": "Restaurants and coffee",
+    "aliases": [
+      "cup carrier",
+      "drink tray"
+    ],
+    "exampleTemplate": "Could I get a ___ for these four coffees?",
+    "zhHint": "外帶飲料提架",
+    "definition": "A tray with slots to hold multiple cups",
+    "collocation": "a cardboard drink carrier",
+    "second": "The drink carrier holds four cups.",
+    "contrast": "",
+    "tags": [
+      "restaurants",
+      "and",
+      "coffee"
+    ],
+    "acceptedForms": [
+      "drink carrier"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp053.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp053.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp053.svg",
+      "description": "A tray with slots to hold multiple cups"
+    }
+  },
+  {
+    "id": "wp054",
+    "target": "refill",
+    "type": "Noun",
+    "topic": "Restaurants and coffee",
+    "aliases": [],
+    "exampleTemplate": "Can I get a ___ on my iced tea?",
+    "zhHint": null,
+    "definition": "Another serving in the same cup",
+    "collocation": "a free refill",
+    "second": "Would you like a refill?",
+    "contrast": "",
+    "tags": [
+      "restaurants",
+      "and",
+      "coffee"
+    ],
+    "acceptedForms": [
+      "refill"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp054.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp054.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp054.svg",
+      "description": "Another serving in the same cup"
+    }
+  },
+  {
+    "id": "wp055",
+    "target": "side dish",
+    "type": "Noun",
+    "topic": "Restaurants and coffee",
+    "aliases": [
+      "side"
+    ],
+    "exampleTemplate": "Does the sandwich come with a ___ like fries?",
+    "zhHint": null,
+    "definition": "Food served alongside the main course",
+    "collocation": "a small side dish",
+    "second": "We ordered rice as a side dish.",
+    "contrast": "",
+    "tags": [
+      "restaurants",
+      "and",
+      "coffee"
+    ],
+    "acceptedForms": [
+      "side dish"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp055.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp055.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp055.svg",
+      "description": "Food served alongside the main course"
+    }
+  },
+  {
+    "id": "wp056",
+    "target": "on the side",
+    "type": "Phrase",
+    "topic": "Restaurants and coffee",
+    "aliases": [],
+    "exampleTemplate": "Could I get the dressing ___ so I can add it myself?",
+    "zhHint": null,
+    "definition": "Served separately from the main food",
+    "collocation": "sauce on the side",
+    "second": "I'd like the mayo on the side.",
+    "contrast": "",
+    "tags": [
+      "restaurants",
+      "and",
+      "coffee"
+    ],
+    "acceptedForms": [
+      "on the side"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp056.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp056.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp056.svg",
+      "description": "Served separately from the main food"
+    }
+  },
+  {
+    "id": "wp057",
+    "target": "split the check",
+    "type": "Phrase",
+    "topic": "Restaurants and coffee",
+    "aliases": [
+      "split the bill"
+    ],
+    "exampleTemplate": "Could we ___ evenly between the three of us?",
+    "zhHint": null,
+    "definition": "Divide a restaurant bill among diners",
+    "collocation": "split the check evenly",
+    "second": "Can we split the check two ways?",
+    "contrast": "",
+    "tags": [
+      "restaurants",
+      "and",
+      "coffee"
+    ],
+    "acceptedForms": [
+      "split the check"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp057.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp057.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp057.svg",
+      "description": "Divide a restaurant bill among diners"
+    }
+  },
+  {
+    "id": "wp058",
+    "target": "box up",
+    "type": "Phrase",
+    "topic": "Restaurants and coffee",
+    "aliases": [
+      "pack up"
+    ],
+    "exampleTemplate": "Could you ___ the rest of my pasta?",
+    "zhHint": "打包餐點",
+    "definition": "Put leftover food in a container to take home",
+    "collocation": "box up leftovers",
+    "second": "Could you box up my sandwich?",
+    "contrast": "",
+    "tags": [
+      "restaurants",
+      "and",
+      "coffee"
+    ],
+    "acceptedForms": [
+      "box up",
+      "boxing up"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp058.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp058.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp058-0.svg",
+      "description": "Put leftover food in a container to take home",
+      "after": "media/wp058-2.svg"
+    }
+  },
+  {
+    "id": "wp059",
+    "target": "to go",
+    "type": "Phrase",
+    "topic": "Restaurants and coffee",
+    "aliases": [
+      "for takeout"
+    ],
+    "exampleTemplate": "I'll have a small latte ___, please.",
+    "zhHint": null,
+    "definition": "For eating or drinking elsewhere",
+    "collocation": "coffee to go",
+    "second": "Can I get that to go?",
+    "contrast": "For here means staying to eat.",
+    "tags": [
+      "restaurants",
+      "and",
+      "coffee"
+    ],
+    "acceptedForms": [
+      "to go"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp059.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp059.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp059.svg",
+      "description": "For eating or drinking elsewhere"
+    }
+  },
+  {
+    "id": "wp060",
+    "target": "cost extra",
+    "type": "Phrase",
+    "topic": "Restaurants and coffee",
+    "aliases": [
+      "cost more"
+    ],
+    "exampleTemplate": "Does oat milk ___?",
+    "zhHint": null,
+    "definition": "Increase the amount you pay",
+    "collocation": "cost extra per person",
+    "second": "Does delivery cost extra?",
+    "contrast": "Ask this before agreeing to an add-on.",
+    "tags": [
+      "restaurants",
+      "and",
+      "coffee"
+    ],
+    "acceptedForms": [
+      "cost extra"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp060.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp060.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp060.svg",
+      "description": "Increase the amount you pay"
+    }
+  },
+  {
+    "id": "wp061",
+    "target": "curb",
+    "type": "Noun",
+    "topic": "Transit and streets",
+    "aliases": [],
+    "exampleTemplate": "The driver pulled up next to the ___.",
+    "zhHint": "路緣",
+    "definition": "The raised edge between sidewalk and street",
+    "collocation": "pull up to the curb",
+    "second": "Watch your step at the curb.",
+    "contrast": "",
+    "tags": [
+      "transit",
+      "and",
+      "streets"
+    ],
+    "acceptedForms": [
+      "curb"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp061.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp061.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp061.svg",
+      "description": "The raised edge between sidewalk and street"
+    }
+  },
+  {
+    "id": "wp062",
+    "target": "crosswalk",
+    "type": "Noun",
+    "topic": "Transit and streets",
+    "aliases": [],
+    "exampleTemplate": "Use the marked ___ to get across the street.",
+    "zhHint": null,
+    "definition": "A marked place to walk across a road",
+    "collocation": "a painted crosswalk",
+    "second": "A cyclist stopped at the crosswalk.",
+    "contrast": "",
+    "tags": [
+      "transit",
+      "and",
+      "streets"
+    ],
+    "acceptedForms": [
+      "crosswalk"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp062.jpg",
+      "kind": "Photo",
+      "author": "Matias Garabedian from Montreal, Canada",
+      "source": "https://commons.wikimedia.org/wiki/File:Broadway_%289075158922%29.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modifications": "Scaled JPEG",
+      "width": 770,
+      "height": 514,
+      "poster": "media/wp062.jpg",
+      "description": "A marked place to walk across a road"
+    }
+  },
+  {
+    "id": "wp063",
+    "target": "detour",
+    "type": "Noun",
+    "topic": "Transit and streets",
+    "aliases": [],
+    "exampleTemplate": "The bridge is closed, so we have to take a ___.",
+    "zhHint": "繞道路線",
+    "definition": "A different route around a blocked road",
+    "collocation": "take a detour",
+    "second": "The detour added ten minutes.",
+    "contrast": "",
+    "tags": [
+      "transit",
+      "and",
+      "streets"
+    ],
+    "acceptedForms": [
+      "detour"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp063.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp063.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp063.svg",
+      "description": "A different route around a blocked road"
+    }
+  },
+  {
+    "id": "wp064",
+    "target": "fare",
+    "type": "Noun",
+    "topic": "Transit and streets",
+    "aliases": [],
+    "exampleTemplate": "How much is the bus ___?",
+    "zhHint": null,
+    "definition": "The amount paid for a ride",
+    "collocation": "pay the fare",
+    "second": "The fare includes a return trip.",
+    "contrast": "",
+    "tags": [
+      "transit",
+      "and",
+      "streets"
+    ],
+    "acceptedForms": [
+      "fare"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp064.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp064.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp064.svg",
+      "description": "The amount paid for a ride"
+    }
+  },
+  {
+    "id": "wp065",
+    "target": "transfer",
+    "type": "Noun",
+    "topic": "Transit and streets",
+    "aliases": [],
+    "exampleTemplate": "Can I get a free ___ to the next bus?",
+    "zhHint": null,
+    "definition": "Permission to continue a trip on another bus or train",
+    "collocation": "a bus transfer",
+    "second": "Ask the driver for a transfer.",
+    "contrast": "",
+    "tags": [
+      "transit",
+      "and",
+      "streets"
+    ],
+    "acceptedForms": [
+      "transfer"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp065.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp065.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp065.svg",
+      "description": "Permission to continue a trip on another bus or train"
+    }
+  },
+  {
+    "id": "wp066",
+    "target": "pull over",
+    "type": "Phrase",
+    "topic": "Transit and streets",
+    "aliases": [],
+    "exampleTemplate": "Could you ___ somewhere safe so I can get out?",
+    "zhHint": null,
+    "definition": "Move to the edge of the road and stop",
+    "collocation": "pull over safely",
+    "second": "Please pull over by the sign.",
+    "contrast": "Parking usually implies leaving the car longer.",
+    "tags": [
+      "transit",
+      "and",
+      "streets"
+    ],
+    "acceptedForms": [
+      "pull over",
+      "pulling over"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp066.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp066.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp066-0.svg",
+      "description": "Move to the edge of the road and stop",
+      "after": "media/wp066-2.svg"
+    }
+  },
+  {
+    "id": "wp067",
+    "target": "drop me off",
+    "type": "Phrase",
+    "topic": "Transit and streets",
+    "aliases": [],
+    "exampleTemplate": "Can you ___ at the library entrance?",
+    "zhHint": null,
+    "definition": "Take me somewhere and let me out",
+    "collocation": "drop me off at home",
+    "second": "Could you drop me off here?",
+    "contrast": "",
+    "tags": [
+      "transit",
+      "and",
+      "streets"
+    ],
+    "acceptedForms": [
+      "drop me off"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp067.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp067.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp067.svg",
+      "description": "Take me somewhere and let me out"
+    }
+  },
+  {
+    "id": "wp068",
+    "target": "get off",
+    "type": "Phrase",
+    "topic": "Transit and streets",
+    "aliases": [],
+    "exampleTemplate": "We need to ___ at the next stop.",
+    "zhHint": null,
+    "definition": "Leave a bus or train",
+    "collocation": "get off the bus",
+    "second": "We get off at Main Street.",
+    "contrast": "Use get out of for a car.",
+    "tags": [
+      "transit",
+      "and",
+      "streets"
+    ],
+    "acceptedForms": [
+      "get off"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp068.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp068.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp068-0.svg",
+      "description": "Leave a bus or train",
+      "after": "media/wp068-2.svg"
+    }
+  },
+  {
+    "id": "wp069",
+    "target": "merge",
+    "type": "Verb",
+    "topic": "Transit and streets",
+    "aliases": [],
+    "exampleTemplate": "Signal before you ___ into traffic.",
+    "zhHint": "併入車道",
+    "definition": "Join another stream of traffic",
+    "collocation": "merge left",
+    "second": "Wait for a gap before you merge.",
+    "contrast": "",
+    "tags": [
+      "transit",
+      "and",
+      "streets"
+    ],
+    "acceptedForms": [
+      "merge",
+      "merging"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp069.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp069.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp069-0.svg",
+      "description": "Join another stream of traffic",
+      "after": "media/wp069-2.svg"
+    }
+  },
+  {
+    "id": "wp070",
+    "target": "yield",
+    "type": "Verb",
+    "topic": "Transit and streets",
+    "aliases": [],
+    "exampleTemplate": "Drivers must ___ to pedestrians in the crosswalk.",
+    "zhHint": "讓行",
+    "definition": "Let another road user go first",
+    "collocation": "yield to traffic",
+    "second": "Cars must yield here.",
+    "contrast": "Merging means joining traffic.",
+    "tags": [
+      "transit",
+      "and",
+      "streets"
+    ],
+    "acceptedForms": [
+      "yield",
+      "yielding"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp070.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp070.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp070-0.svg",
+      "description": "Let another road user go first",
+      "after": "media/wp070-2.svg"
+    }
+  },
+  {
+    "id": "wp071",
+    "target": "overhead bin",
+    "type": "Noun",
+    "topic": "Travel and luggage",
+    "aliases": [
+      "overhead compartment"
+    ],
+    "exampleTemplate": "My carry-on won't fit in the ___.",
+    "zhHint": "機艙上方置物櫃",
+    "definition": "A storage compartment above aircraft seats",
+    "collocation": "close the overhead bin",
+    "second": "My backpack is in the overhead bin.",
+    "contrast": "",
+    "tags": [
+      "travel",
+      "and",
+      "luggage"
+    ],
+    "acceptedForms": [
+      "overhead bin"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp071.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp071.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp071.svg",
+      "description": "A storage compartment above aircraft seats"
+    }
+  },
+  {
+    "id": "wp072",
+    "target": "baggage claim",
+    "type": "Noun",
+    "topic": "Travel and luggage",
+    "aliases": [
+      "luggage claim"
+    ],
+    "exampleTemplate": "I'll meet you at ___ after we land.",
+    "zhHint": null,
+    "definition": "The airport area for collecting checked bags",
+    "collocation": "at baggage claim",
+    "second": "Follow the signs to baggage claim.",
+    "contrast": "",
+    "tags": [
+      "travel",
+      "and",
+      "luggage"
+    ],
+    "acceptedForms": [
+      "baggage claim"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp072.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp072.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp072.svg",
+      "description": "The airport area for collecting checked bags"
+    }
+  },
+  {
+    "id": "wp073",
+    "target": "layover",
+    "type": "Noun",
+    "topic": "Travel and luggage",
+    "aliases": [],
+    "exampleTemplate": "I have a three-hour ___ in Chicago.",
+    "zhHint": "轉機停留",
+    "definition": "A wait between flights",
+    "collocation": "a long layover",
+    "second": "Our layover lasted two hours.",
+    "contrast": "",
+    "tags": [
+      "travel",
+      "and",
+      "luggage"
+    ],
+    "acceptedForms": [
+      "layover"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp073.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp073.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp073.svg",
+      "description": "A wait between flights"
+    }
+  },
+  {
+    "id": "wp074",
+    "target": "aisle seat",
+    "type": "Noun",
+    "topic": "Travel and luggage",
+    "aliases": [],
+    "exampleTemplate": "I'd like an ___ so I can get up easily.",
+    "zhHint": null,
+    "definition": "A place to sit next to the passage between rows",
+    "collocation": "reserve an aisle seat",
+    "second": "Can I switch to an aisle seat?",
+    "contrast": "",
+    "tags": [
+      "travel",
+      "and",
+      "luggage"
+    ],
+    "acceptedForms": [
+      "aisle seat"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp074.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp074.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp074.svg",
+      "description": "A place to sit next to the passage between rows"
+    }
+  },
+  {
+    "id": "wp075",
+    "target": "claim tag",
+    "type": "Noun",
+    "topic": "Travel and luggage",
+    "aliases": [
+      "claim ticket"
+    ],
+    "exampleTemplate": "Keep your baggage ___ in case your suitcase goes missing.",
+    "zhHint": "行李領取憑證",
+    "definition": "A receipt that identifies your checked bag",
+    "collocation": "a baggage claim tag",
+    "second": "I saved my claim tag.",
+    "contrast": "",
+    "tags": [
+      "travel",
+      "and",
+      "luggage"
+    ],
+    "acceptedForms": [
+      "claim tag"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp075.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp075.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp075.svg",
+      "description": "A receipt that identifies your checked bag"
+    }
+  },
+  {
+    "id": "wp076",
+    "target": "check",
+    "type": "Verb",
+    "topic": "Travel and luggage",
+    "aliases": [],
+    "exampleTemplate": "This bag is too big to carry on. Where can I ___ it?",
+    "zhHint": null,
+    "definition": "Give luggage to the airline for transport in the hold",
+    "collocation": "check a bag",
+    "second": "We need to check this suitcase.",
+    "contrast": "",
+    "tags": [
+      "travel",
+      "and",
+      "luggage"
+    ],
+    "acceptedForms": [
+      "check",
+      "checking"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp076.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp076.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp076-0.svg",
+      "description": "Give luggage to the airline for transport in the hold",
+      "after": "media/wp076-2.svg"
+    }
+  },
+  {
+    "id": "wp077",
+    "target": "recheck",
+    "type": "Verb",
+    "topic": "Travel and luggage",
+    "aliases": [],
+    "exampleTemplate": "Do I need to ___ my bag after customs?",
+    "zhHint": "重新托運",
+    "definition": "Give luggage back to the airline after collecting it",
+    "collocation": "recheck luggage",
+    "second": "Where do I recheck my suitcase?",
+    "contrast": "This is a second handoff after you get your bag back.",
+    "tags": [
+      "travel",
+      "and",
+      "luggage"
+    ],
+    "acceptedForms": [
+      "recheck",
+      "rechecking"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp077.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp077.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp077-0.svg",
+      "description": "Give luggage back to the airline after collecting it",
+      "after": "media/wp077-2.svg"
+    }
+  },
+  {
+    "id": "wp078",
+    "target": "go through",
+    "type": "Phrase",
+    "topic": "Travel and luggage",
+    "aliases": [
+      "pass through"
+    ],
+    "exampleTemplate": "Do we have to ___ security again?",
+    "zhHint": null,
+    "definition": "Pass from one side of a checkpoint to the other",
+    "collocation": "go through customs",
+    "second": "We still have to go through the gate.",
+    "contrast": "",
+    "tags": [
+      "travel",
+      "and",
+      "luggage"
+    ],
+    "acceptedForms": [
+      "go through"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp078.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp078.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp078.svg",
+      "description": "Pass from one side of a checkpoint to the other"
+    }
+  },
+  {
+    "id": "wp079",
+    "target": "fill out",
+    "type": "Phrase",
+    "topic": "Travel and luggage",
+    "aliases": [
+      "fill in",
+      "complete"
+    ],
+    "exampleTemplate": "Please ___ this arrival form.",
+    "zhHint": null,
+    "definition": "Enter the requested information on a document",
+    "collocation": "fill out a form",
+    "second": "Can you fill out this survey?",
+    "contrast": "",
+    "tags": [
+      "travel",
+      "and",
+      "luggage"
+    ],
+    "acceptedForms": [
+      "fill out",
+      "filling out"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp079.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp079.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp079-0.svg",
+      "description": "Enter the requested information on a document",
+      "after": "media/wp079-2.svg"
+    }
+  },
+  {
+    "id": "wp080",
+    "target": "make my connection",
+    "type": "Phrase",
+    "topic": "Travel and luggage",
+    "aliases": [
+      "catch my connecting flight"
+    ],
+    "exampleTemplate": "If we land late, I might not ___ in time.",
+    "zhHint": null,
+    "definition": "Reach my next flight before it leaves",
+    "collocation": "make my connection in time",
+    "second": "I ran to make my connection.",
+    "contrast": "",
+    "tags": [
+      "travel",
+      "and",
+      "luggage"
+    ],
+    "acceptedForms": [
+      "make my connection"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp080.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp080.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp080.svg",
+      "description": "Reach my next flight before it leaves"
+    }
+  },
+  {
+    "id": "wp081",
+    "target": "cuff",
+    "type": "Noun",
+    "topic": "Clothing and movement",
+    "aliases": [],
+    "exampleTemplate": "The ___ of my shirt is stained near my wrist.",
+    "zhHint": "袖口",
+    "definition": "The band at the wrist of a shirt",
+    "collocation": "button a cuff",
+    "second": "One cuff is frayed.",
+    "contrast": "",
+    "tags": [
+      "clothing",
+      "and",
+      "movement"
+    ],
+    "acceptedForms": [
+      "cuff"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp081.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp081.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp081.svg",
+      "description": "The band at the wrist of a shirt"
+    }
+  },
+  {
+    "id": "wp082",
+    "target": "shoelace",
+    "type": "Noun",
+    "topic": "Clothing and movement",
+    "aliases": [],
+    "exampleTemplate": "Your left ___ is untied.",
+    "zhHint": null,
+    "definition": "A cord threaded through holes in a shoe",
+    "collocation": "tie a shoelace",
+    "second": "My shoelace broke.",
+    "contrast": "",
+    "tags": [
+      "clothing",
+      "and",
+      "movement"
+    ],
+    "acceptedForms": [
+      "shoelace"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp082.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp082.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp082.svg",
+      "description": "A cord threaded through holes in a shoe"
+    }
+  },
+  {
+    "id": "wp083",
+    "target": "zipper",
+    "type": "Noun",
+    "topic": "Clothing and movement",
+    "aliases": [],
+    "exampleTemplate": "The ___ on my backpack is stuck.",
+    "zhHint": null,
+    "definition": "A sliding fastener with two rows of teeth",
+    "collocation": "a stuck zipper",
+    "second": "The zipper won't close.",
+    "contrast": "",
+    "tags": [
+      "clothing",
+      "and",
+      "movement"
+    ],
+    "acceptedForms": [
+      "zipper"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp083.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp083.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp083.svg",
+      "description": "A sliding fastener with two rows of teeth"
+    }
+  },
+  {
+    "id": "wp084",
+    "target": "drawstring",
+    "type": "Noun",
+    "topic": "Clothing and movement",
+    "aliases": [],
+    "exampleTemplate": "Pull the ___ to tighten the hood.",
+    "zhHint": "抽繩",
+    "definition": "A cord inside a fabric channel that pulls an opening tight",
+    "collocation": "pull the drawstring",
+    "second": "The drawstring came out of my shorts.",
+    "contrast": "",
+    "tags": [
+      "clothing",
+      "and",
+      "movement"
+    ],
+    "acceptedForms": [
+      "drawstring"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp084.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp084.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp084.svg",
+      "description": "A cord inside a fabric channel that pulls an opening tight"
+    }
+  },
+  {
+    "id": "wp085",
+    "target": "roll up",
+    "type": "Phrase",
+    "topic": "Clothing and movement",
+    "aliases": [],
+    "exampleTemplate": "I always ___ my sleeves before washing dishes.",
+    "zhHint": null,
+    "definition": "Fold fabric over itself to shorten it",
+    "collocation": "roll up your sleeves",
+    "second": "Roll up your pant legs.",
+    "contrast": "",
+    "tags": [
+      "clothing",
+      "and",
+      "movement"
+    ],
+    "acceptedForms": [
+      "roll up",
+      "rolling up"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp085.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp085.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp085-0.svg",
+      "description": "Fold fabric over itself to shorten it",
+      "after": "media/wp085-2.svg"
+    }
+  },
+  {
+    "id": "wp086",
+    "target": "tuck in",
+    "type": "Phrase",
+    "topic": "Clothing and movement",
+    "aliases": [],
+    "exampleTemplate": "Please ___ your shirt before the interview.",
+    "zhHint": "把衣服紮進去",
+    "definition": "Push loose fabric inside a waistband",
+    "collocation": "tuck in a shirt",
+    "second": "Remember to tuck in your blouse.",
+    "contrast": "",
+    "tags": [
+      "clothing",
+      "and",
+      "movement"
+    ],
+    "acceptedForms": [
+      "tuck in",
+      "tucking in"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp086.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp086.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp086-0.svg",
+      "description": "Push loose fabric inside a waistband",
+      "after": "media/wp086-2.svg"
+    }
+  },
+  {
+    "id": "wp087",
+    "target": "bend down",
+    "type": "Phrase",
+    "topic": "Clothing and movement",
+    "aliases": [],
+    "exampleTemplate": "I had to ___ to pick up my keys.",
+    "zhHint": null,
+    "definition": "Lower your upper body toward the ground",
+    "collocation": "bend down slowly",
+    "second": "Bend down to pet the dog.",
+    "contrast": "",
+    "tags": [
+      "clothing",
+      "and",
+      "movement"
+    ],
+    "acceptedForms": [
+      "bend down",
+      "bending down"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp087.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp087.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp087-0.svg",
+      "description": "Lower your upper body toward the ground",
+      "after": "media/wp087-2.svg"
+    }
+  },
+  {
+    "id": "wp088",
+    "target": "limp",
+    "type": "Verb",
+    "topic": "Clothing and movement",
+    "aliases": [],
+    "exampleTemplate": "After hurting his ankle, he started to ___.",
+    "zhHint": "跛行",
+    "definition": "Walk unevenly because one leg hurts",
+    "collocation": "limp home",
+    "second": "I had to limp back to the car.",
+    "contrast": "",
+    "tags": [
+      "clothing",
+      "and",
+      "movement"
+    ],
+    "acceptedForms": [
+      "limp",
+      "limping"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp088.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp088.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp088-0.svg",
+      "description": "Walk unevenly because one leg hurts",
+      "after": "media/wp088-2.svg"
+    }
+  },
+  {
+    "id": "wp089",
+    "target": "shrug",
+    "type": "Verb",
+    "topic": "Clothing and movement",
+    "aliases": [],
+    "exampleTemplate": "When you don't know, you might ___ your shoulders.",
+    "zhHint": "聳肩",
+    "definition": "Raise both shoulders briefly to show uncertainty",
+    "collocation": "shrug your shoulders",
+    "second": "All I could do was shrug.",
+    "contrast": "A nod moves the head to signal agreement.",
+    "tags": [
+      "clothing",
+      "and",
+      "movement"
+    ],
+    "acceptedForms": [
+      "shrug",
+      "shrugging"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp089.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp089.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp089-0.svg",
+      "description": "Raise both shoulders briefly to show uncertainty",
+      "after": "media/wp089-2.svg"
+    }
+  },
+  {
+    "id": "wp090",
+    "target": "squint",
+    "type": "Verb",
+    "topic": "Clothing and movement",
+    "aliases": [],
+    "exampleTemplate": "The glare makes me ___ even with sunglasses on.",
+    "zhHint": "瞇眼",
+    "definition": "Partly close your eyes to see better",
+    "collocation": "squint in the sun",
+    "second": "I squint when the light is bright.",
+    "contrast": "",
+    "tags": [
+      "clothing",
+      "and",
+      "movement"
+    ],
+    "acceptedForms": [
+      "squint",
+      "squinting"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp090.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp090.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp090-0.svg",
+      "description": "Partly close your eyes to see better",
+      "after": "media/wp090-2.svg"
+    }
+  },
+  {
+    "id": "wp091",
+    "target": "charging port",
+    "type": "Noun",
+    "topic": "Desk and devices",
+    "aliases": [],
+    "exampleTemplate": "There's lint inside my phone's ___.",
+    "zhHint": null,
+    "definition": "The opening where a power cable connects to a device",
+    "collocation": "clean the charging port",
+    "second": "Keep the charging port dry.",
+    "contrast": "",
+    "tags": [
+      "desk",
+      "and",
+      "devices"
+    ],
+    "acceptedForms": [
+      "charging port"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp091.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp091.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp091.svg",
+      "description": "The opening where a power cable connects to a device"
+    }
+  },
+  {
+    "id": "wp092",
+    "target": "cable tie",
+    "type": "Noun",
+    "topic": "Desk and devices",
+    "aliases": [
+      "zip tie"
+    ],
+    "exampleTemplate": "Bundle those wires with a plastic ___.",
+    "zhHint": "束線帶",
+    "definition": "A narrow locking strip that holds wires together",
+    "collocation": "a reusable cable tie",
+    "second": "Cut the cable tie carefully.",
+    "contrast": "",
+    "tags": [
+      "desk",
+      "and",
+      "devices"
+    ],
+    "acceptedForms": [
+      "cable tie"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp092.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp092.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp092.svg",
+      "description": "A narrow locking strip that holds wires together"
+    }
+  },
+  {
+    "id": "wp093",
+    "target": "trackpad",
+    "type": "Noun",
+    "topic": "Desk and devices",
+    "aliases": [
+      "touchpad"
+    ],
+    "exampleTemplate": "Use two fingers to scroll on the ___.",
+    "zhHint": null,
+    "definition": "A flat touch surface for moving a computer pointer",
+    "collocation": "a laptop trackpad",
+    "second": "Tap the trackpad twice.",
+    "contrast": "",
+    "tags": [
+      "desk",
+      "and",
+      "devices"
+    ],
+    "acceptedForms": [
+      "trackpad"
+    ],
+    "promptKind": "label",
+    "media": {
+      "path": "media/wp093.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp093.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp093.svg",
+      "description": "A flat touch surface for moving a computer pointer"
+    }
+  },
+  {
+    "id": "wp094",
+    "target": "glare",
+    "type": "Noun",
+    "topic": "Desk and devices",
+    "aliases": [],
+    "exampleTemplate": "Close the blinds to reduce the ___ on my monitor.",
+    "zhHint": "刺眼的反光",
+    "definition": "Bright reflected light that makes seeing difficult",
+    "collocation": "reduce screen glare",
+    "second": "The glare makes the text hard to read.",
+    "contrast": "Brightness comes from the screen itself, too.",
+    "tags": [
+      "desk",
+      "and",
+      "devices"
+    ],
+    "acceptedForms": [
+      "glare"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp094.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp094.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp094.svg",
+      "description": "Bright reflected light that makes seeing difficult"
+    }
+  },
+  {
+    "id": "wp095",
+    "target": "plug in",
+    "type": "Phrase",
+    "topic": "Desk and devices",
+    "aliases": [],
+    "exampleTemplate": "Could you ___ my laptop before the battery dies?",
+    "zhHint": null,
+    "definition": "Connect a cord to a power source",
+    "collocation": "plug in a charger",
+    "second": "I forgot to plug in my phone.",
+    "contrast": "",
+    "tags": [
+      "desk",
+      "and",
+      "devices"
+    ],
+    "acceptedForms": [
+      "plug in",
+      "plugging in"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp095.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp095.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp095-0.svg",
+      "description": "Connect a cord to a power source",
+      "after": "media/wp095-2.svg"
+    }
+  },
+  {
+    "id": "wp096",
+    "target": "unplug",
+    "type": "Verb",
+    "topic": "Desk and devices",
+    "aliases": [],
+    "exampleTemplate": "Please ___ the charger from the wall.",
+    "zhHint": null,
+    "definition": "Disconnect by removing the power cord",
+    "collocation": "unplug a device",
+    "second": "Please unplug the iron.",
+    "contrast": "",
+    "tags": [
+      "desk",
+      "and",
+      "devices"
+    ],
+    "acceptedForms": [
+      "unplug",
+      "unplugging"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp096.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp096.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp096-0.svg",
+      "description": "Disconnect by removing the power cord",
+      "after": "media/wp096-2.svg"
+    }
+  },
+  {
+    "id": "wp097",
+    "target": "turn down",
+    "type": "Phrase",
+    "topic": "Desk and devices",
+    "aliases": [
+      "lower"
+    ],
+    "exampleTemplate": "Could you ___ the volume a little?",
+    "zhHint": null,
+    "definition": "Reduce the level of sound",
+    "collocation": "turn down the music",
+    "second": "Please turn down the TV.",
+    "contrast": "",
+    "tags": [
+      "desk",
+      "and",
+      "devices"
+    ],
+    "acceptedForms": [
+      "turn down",
+      "turning down"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp097.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp097.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp097-0.svg",
+      "description": "Reduce the level of sound",
+      "after": "media/wp097-2.svg"
+    }
+  },
+  {
+    "id": "wp098",
+    "target": "scroll up",
+    "type": "Phrase",
+    "topic": "Desk and devices",
+    "aliases": [],
+    "exampleTemplate": "Can you ___ to the top of the page?",
+    "zhHint": null,
+    "definition": "Move toward earlier content on a screen",
+    "collocation": "scroll up slowly",
+    "second": "Scroll up to see the title.",
+    "contrast": "",
+    "tags": [
+      "desk",
+      "and",
+      "devices"
+    ],
+    "acceptedForms": [
+      "scroll up",
+      "scrolling up"
+    ],
+    "promptKind": "action",
+    "media": {
+      "path": "media/wp098.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp098.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp098-0.svg",
+      "description": "Move toward earlier content on a screen",
+      "after": "media/wp098-2.svg"
+    }
+  },
+  {
+    "id": "wp099",
+    "target": "freeze up",
+    "type": "Phrase",
+    "topic": "Desk and devices",
+    "aliases": [
+      "freeze",
+      "hang"
+    ],
+    "exampleTemplate": "My laptop tends to ___ when I share my screen.",
+    "zhHint": "當機卡住",
+    "definition": "Stop responding to input temporarily",
+    "collocation": "freeze up suddenly",
+    "second": "The app can freeze up during calls.",
+    "contrast": "",
+    "tags": [
+      "desk",
+      "and",
+      "devices"
+    ],
+    "acceptedForms": [
+      "freeze up"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp099.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp099.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp099-0.svg",
+      "description": "Stop responding to input temporarily",
+      "after": "media/wp099-2.svg"
+    }
+  },
+  {
+    "id": "wp100",
+    "target": "cut out",
+    "type": "Phrase",
+    "topic": "Desk and devices",
+    "aliases": [],
+    "exampleTemplate": "Your audio tends to ___ whenever you move away from the router.",
+    "zhHint": "聲音突然中斷",
+    "definition": "Stop transmitting sound briefly",
+    "collocation": "cut out mid-sentence",
+    "second": "My headphones cut out on the train.",
+    "contrast": "A frozen screen stops updating visually.",
+    "tags": [
+      "desk",
+      "and",
+      "devices"
+    ],
+    "acceptedForms": [
+      "cut out"
+    ],
+    "promptKind": "cloze",
+    "media": {
+      "path": "media/wp100.svg",
+      "kind": "Animation",
+      "author": "Wordpop",
+      "source": "/media/wp100.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp100-0.svg",
+      "description": "Stop transmitting sound briefly",
+      "after": "media/wp100-2.svg"
+    }
+  }
+]
