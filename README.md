@@ -1,0 +1,29 @@
+# Wordpop
+
+A local-first English practice app. React and strict TypeScript run under Vite at `/wordpop/`. Hash routes work on static hosting. The desktop study card pairs a large visual with a response panel. Phones stack the panels. No account, API key or server database is required.
+
+## Study
+
+Start with a ten-card diagnostic. Open Session to choose Daily, Review, Saved or Custom, a situation and a type. Starting another round closes the old queue and preserves its grades. Enter checks and then advances. Use Hint for meaning and spelling, or opt into separate Traditional Chinese hints. Speech is supplied by the browser. Flagged clues stay local.
+
+The Notebook opens with all 287 entries. Everyday selects the original 100. House of Cards selects 187 additional entries, including contrasts and a Top 20 subset. The two senses of curb and drizzle have separate IDs. New series words enter practice through explicit selection. Studied ones can return for review. Search with Cmd/Ctrl+K. Select rows or practice the matching set. Tags in Filters support multiple selections. Add word accepts comma-separated tags and a sentence with a single triple underscore. Open a word to edit, remove, take notes or toggle challenge. Restore removed words in Settings. Edits are browser-local. Renaming a target keeps its history but switches to a contextual prompt.
+
+Dexie stores attempts, card projections, sessions, preferences (including local catalog overrides) and notebook records in IndexedDB. Successful eligible recalls schedule 1, 3, 7, 14 and 30 local calendar days. Help or an alternative schedules tomorrow. Misses and skips retry after ten minutes. Early, Saved and Retry rounds don't advance the schedule. The first eligible attempt per word and study day counts toward independent recall.
+
+## Backups
+
+Settings → Export backup downloads JSON including local word edits and progress. Keep it private. On a new browser use Settings → Restore JSON, check the counts and timestamp and confirm replacement. First export the destination's data if needed. CSV is a spreadsheet view only. Backups omit the raw response in active feedback. Version 1 accepts its own schema up to 25 MB. Deleted entries are archived locally. Future schema changes will need explicit migrations.
+
+Storage belongs to the browser profile and origin. Other projects on that origin can access it. Avoid sensitive notes. Clearing site data can erase everything. Temporary mode disappears on refresh. Browser speech may rely on platform services.
+
+## Media coverage
+
+- wp001–wp100 each have local cues. 58 are still illustrations, 40 animated SVGs with separate before/after views, and two photographs (wp004 and wp062). No text-only fallback IDs in the original deck. Some illustrations are schematic and rely on sentence context.
+- hc001–hc187 and custom entries are contextual text cards with definitions and sentence blanks. No show footage is used.
+- See [credits](public/credits.html) and [asset metadata](src/catalog.v1.json). Vector assets and stills are original CC0 drawings. The photographs retain their individual licenses.
+
+## Development
+
+Use the Node version in .nvmrc. Run `npm ci`, `npm run dev`, `npm run typecheck`, `npm run lint` (format check), `npm run validate:content`, `npm test`, `npm run build` and `npm run preview`. For browser coverage install `npx playwright install chromium webkit`, then run `npm run test:e2e` after building. The suite starts its own local preview.
+
+Pages builds on main or manual dispatch. To roll back, revert the application commit and redeploy while keeping database compatibility. Never clear browser storage as a deployment step.

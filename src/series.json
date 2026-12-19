@@ -1,0 +1,2678 @@
+[
+  {
+    "id": "hc001",
+    "target": "Majority Whip",
+    "zhHint": "多數黨黨鞭",
+    "definition": "Ensures party members support the party's legislative agenda",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The ___ counted votes for the governing party.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc002",
+    "target": "Chief Deputy Whip",
+    "zhHint": "首席副黨鞭",
+    "definition": "Assists the Majority Whip",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The ___ helped the whip organize a vote.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc003",
+    "target": "House Speaker",
+    "zhHint": "眾議院議長",
+    "definition": "Presiding officer of the House",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The ___ called the chamber to order.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc004",
+    "target": "congressman",
+    "zhHint": "國會議員",
+    "definition": "Commonly refers to a member of the House",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Our ___ represents this district in Washington.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc005",
+    "target": "caucus",
+    "zhHint": "黨團、黨團會議",
+    "definition": "A group of legislators organized around a party or shared interests",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Committee” — a group formally appointed for a task.",
+    "second": "",
+    "exampleTemplate": "The party ___ met privately.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc006",
+    "target": "PAC",
+    "zhHint": "政治行動委員會",
+    "definition": "Raises and spends money to influence elections",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The ___ raised money for candidates.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc007",
+    "target": "Leadership PAC",
+    "zhHint": "領導型政治行動委員會",
+    "definition": "Allows politicians to financially support other candidates",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She used her ___ to support allies.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc008",
+    "target": "joint commission",
+    "zhHint": "聯合委員會",
+    "definition": "A body established by multiple institutions for a shared purpose",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Both agencies appointed a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc009",
+    "target": "bipartisan commission",
+    "zhHint": "跨黨派委員會",
+    "definition": "A commission involving two political parties",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Both parties backed a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc010",
+    "target": "deputy",
+    "zhHint": "副手、副職",
+    "definition": "Someone authorized to assist or substitute for a superior",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards",
+      "Spelling"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The director sent her ___ instead.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc011",
+    "target": "provost",
+    "zhHint": "教務長",
+    "definition": "Senior academic administrator at a university",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The university's ___ oversees academic affairs.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc012",
+    "target": "lame duck",
+    "zhHint": "跛腳鴨",
+    "definition": "An outgoing official whose political influence may be diminished",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "After losing reelection, he became a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc013",
+    "target": "constituency",
+    "zhHint": "選區、選民群體",
+    "definition": "People represented by a politician",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She serves a rural ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc014",
+    "target": "incumbent",
+    "zhHint": "現任者",
+    "definition": "Someone currently holding an elected position",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The challenger defeated the ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc015",
+    "target": "nominee",
+    "zhHint": "被提名人",
+    "definition": "Someone formally nominated for a position",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The Senate questioned the president's ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc016",
+    "target": "Cabinet",
+    "zhHint": "內閣",
+    "definition": "Senior officials who advise the president",
+    "topic": "Political institutions and positions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The president met with the ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc017",
+    "target": "lobbying",
+    "zhHint": "政治遊說",
+    "definition": "Attempting to influence government decisions",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The company spent millions on ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc018",
+    "target": "lobbyist",
+    "zhHint": "說客、遊說人士",
+    "definition": "Someone professionally engaged in lobbying",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A professional ___ met with lawmakers.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc019",
+    "target": "partisanship",
+    "zhHint": "黨派偏見、黨派對立",
+    "definition": "Strong allegiance to a political party",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Deep ___ divided the chamber.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc020",
+    "target": "bipartisanship",
+    "zhHint": "跨黨派合作",
+    "definition": "Cooperation between two political parties",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The agreement was a rare example of ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc021",
+    "target": "political capital",
+    "zhHint": "政治資本",
+    "definition": "Influence accumulated through relationships and reputation",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He spent his remaining ___ on reform.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc022",
+    "target": "leverage",
+    "zhHint": "談判籌碼",
+    "definition": "An advantage used to influence someone",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": " Compare “Ammunition” — figuratively, information used against someone.",
+    "second": "We can leverage our existing resources.",
+    "exampleTemplate": "A second offer gave us ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc023",
+    "target": "kingmaker",
+    "zhHint": "幕後造王者",
+    "definition": "Someone influential in determining who gains power",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "One small party became the ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc024",
+    "target": "power broker",
+    "zhHint": "權力掮客",
+    "definition": "Someone who exercises influence behind the scenes",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A local ___ arranged the deal behind the scenes.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc025",
+    "target": "political patronage",
+    "zhHint": "政治恩庇",
+    "definition": "Providing positions or benefits in exchange for political loyalty",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Critics called the jobs a form of ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc026",
+    "target": "endorsement",
+    "zhHint": "政治背書",
+    "definition": "Publicly expressing support for a candidate",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "We won the union's public ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc027",
+    "target": "bid",
+    "zhHint": "競選、爭取",
+    "definition": "An attempt to obtain a position or achieve something",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He made a ___ for leadership.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc028",
+    "target": "presidential bid",
+    "zhHint": "競選總統",
+    "definition": "An attempt to become president",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She announced her ___ in Iowa.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc029",
+    "target": "holdout",
+    "zhHint": "堅持不讓步的人",
+    "definition": "Someone who refuses to agree",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Only one ___ refused to sign.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc030",
+    "target": "break ranks",
+    "zhHint": "跑票、脫離黨內立場",
+    "definition": "Depart from one's group's established position",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Three members may ___ with their party.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc031",
+    "target": "defect",
+    "zhHint": "倒戈、轉向敵對陣營",
+    "definition": "Abandon one's political group or allegiance",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Some members might ___ to the opposition.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc032",
+    "target": "quid pro quo",
+    "zhHint": "利益交換",
+    "definition": "Something given in return for something else",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "They expected a favor in return, a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc033",
+    "target": "revolving door",
+    "zhHint": "政商旋轉門",
+    "definition": "Movement between government and private-sector positions",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Critics worry about the ___ between industry and government.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc034",
+    "target": "blind trust",
+    "zhHint": "盲目信託",
+    "definition": "Assets managed independently to reduce conflicts of interest",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She placed her assets in a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc035",
+    "target": "conflict of interest",
+    "zhHint": "利益衝突",
+    "definition": "Personal interests conflicting with official responsibilities",
+    "topic": "Political influence and power",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "His investments created a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc036",
+    "target": "blindside",
+    "zhHint": "使措手不及",
+    "definition": "Surprise someone with an unexpected action",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "The announcement completely blindsided me.",
+    "exampleTemplate": "Don't ___ your team with a surprise announcement.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc037",
+    "target": "torpedo",
+    "zhHint": "徹底破壞",
+    "definition": "Deliberately destroy a plan",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Undermine” — gradually weaken someone's position.",
+    "second": "",
+    "exampleTemplate": "One veto could ___ the entire deal.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc038",
+    "target": "sabotage",
+    "zhHint": "蓄意破壞",
+    "definition": "Intentionally damage someone's efforts",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Someone tried to ___ our campaign from within.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc039",
+    "target": "derail",
+    "zhHint": "使計畫脫軌",
+    "definition": "Disrupt the progress of a plan",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A long delay could ___ the talks.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc040",
+    "target": "thwart",
+    "zhHint": "挫敗、阻撓",
+    "definition": "Prevent someone from succeeding",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "We need to ___ their attempts to block the vote.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc041",
+    "target": "undermine",
+    "zhHint": "削弱、暗中破壞",
+    "definition": "Gradually weaken someone's position",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": " Compare “Torpedo” — deliberately destroy a plan.",
+    "second": "",
+    "exampleTemplate": "Rumors can slowly ___ public confidence.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc042",
+    "target": "antagonize",
+    "zhHint": "激怒、使人產生敵意",
+    "definition": "Cause someone to become hostile",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Don't ___ a potential ally.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc043",
+    "target": "deflect",
+    "zhHint": "轉移焦點、迴避",
+    "definition": "Redirect attention or criticism",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She tried to ___ criticism by changing the subject.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc044",
+    "target": "curb",
+    "zhHint": "抑制、遏止",
+    "definition": "Limit or control something",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The bill aims to ___ spending.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc045",
+    "target": "vet",
+    "zhHint": "審查、背景調查",
+    "definition": "Carefully investigate someone's suitability",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards",
+      "Top 20"
+    ],
+    "contrast": " Compare “Verify” — confirm the truth or accuracy of something.",
+    "second": "We need to vet the proposed solution.",
+    "exampleTemplate": "We need to ___ every candidate.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc046",
+    "target": "renege",
+    "zhHint": "食言、違背承諾",
+    "definition": "Fail to honor an agreement",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Renegade” — someone who abandons established allegiance.",
+    "second": "",
+    "exampleTemplate": "They might ___ on the deal.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc047",
+    "target": "renegade",
+    "zhHint": "叛逆者、背叛者",
+    "definition": "Someone who abandons established allegiance",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Renege” — fail to honor an agreement.",
+    "second": "",
+    "exampleTemplate": "The party saw him as a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc048",
+    "target": "personal overture",
+    "zhHint": "私下接觸、主動示好",
+    "definition": "An initial attempt to establish a relationship",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He made a ___ to his rival.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc049",
+    "target": "ammunition",
+    "zhHint": "彈藥、攻擊材料",
+    "definition": "Figuratively, information used against someone",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards",
+      "Spelling"
+    ],
+    "contrast": " Compare “Leverage” — an advantage used to influence someone.",
+    "second": "",
+    "exampleTemplate": "The leak gave critics fresh ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc050",
+    "target": "dirt",
+    "zhHint": "黑料、把柄",
+    "definition": "Damaging information about someone",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Reporters dug up ___ on the candidate.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc051",
+    "target": "bargaining chip",
+    "zhHint": "談判籌碼",
+    "definition": "Something valuable used in negotiations",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The contract became a ___ in negotiations.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc052",
+    "target": "feign reluctance",
+    "zhHint": "假裝不情願",
+    "definition": "Pretend not to want something",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He decided to ___ to get a better offer.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc053",
+    "target": "plausible deniability",
+    "zhHint": "合理否認的空間",
+    "definition": "Ability to credibly deny involvement",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Keeping his distance gave him ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc054",
+    "target": "axing people",
+    "zhHint": "開除人員、裁員",
+    "definition": "Removing people from their positions",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Management started ___ to cut costs.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc055",
+    "target": "espionage",
+    "zhHint": "間諜活動",
+    "definition": "Secretly obtaining confidential information",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards",
+      "Intelligence, security and legal terminology"
+    ],
+    "contrast": " Compare “Surveillance” — monitoring people or activities.",
+    "second": "",
+    "exampleTemplate": "The spy was accused of ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc056",
+    "target": "breach",
+    "zhHint": "違反、侵犯、突破",
+    "definition": "Violation of an agreement, obligation or security boundary",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Leaking the files was a serious ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc057",
+    "target": "discretion",
+    "zhHint": "謹慎、裁量權",
+    "definition": "Careful judgment or freedom to decide",
+    "topic": "Political maneuvering and negotiation",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": " Compare “Discreet” — careful not to attract attention or reveal secrets.",
+    "second": "",
+    "exampleTemplate": "Handle the matter with ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc058",
+    "target": "give someone a heads-up",
+    "zhHint": "事先提醒某人",
+    "definition": "Warn or inform someone in advance",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "Thanks for giving me a heads-up.",
+    "exampleTemplate": "It's kind to ___ before a difficult meeting.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc059",
+    "target": "mull it over",
+    "zhHint": "仔細考慮",
+    "definition": "Think carefully before deciding",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "Let me mull it over before making a decision.",
+    "exampleTemplate": "I'll ___ tonight and decide tomorrow.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc060",
+    "target": "tie up loose ends",
+    "zhHint": "處理未完成的事情",
+    "definition": "Resolve remaining issues",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "I need to tie up a few loose ends.",
+    "exampleTemplate": "Let's ___ before the move.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc061",
+    "target": "get someone back on their feet",
+    "zhHint": "幫助某人重新站起來",
+    "definition": "Help someone recover",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A little help can ___ after a crisis.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc062",
+    "target": "silver lining",
+    "zhHint": "不幸中的大幸",
+    "definition": "A positive aspect of a bad situation",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "At least there's a silver lining.",
+    "exampleTemplate": "There was one ___ to the setback.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc063",
+    "target": "two-way street",
+    "zhHint": "雙向關係、互惠",
+    "definition": "Something requiring mutual participation",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "Collaboration is a two-way street.",
+    "exampleTemplate": "Trust is a ___.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc064",
+    "target": "no strings attached",
+    "zhHint": "沒有附帶條件",
+    "definition": "Without obligations or expectations",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": " Compare “Blank check” — unlimited or unrestricted authority.",
+    "second": "They're offering assistance with no strings attached.",
+    "exampleTemplate": "The grant comes with ___.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc065",
+    "target": "off the books",
+    "zhHint": "不列入正式紀錄",
+    "definition": "Outside official records",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "They paid him ___.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc066",
+    "target": "blank check",
+    "zhHint": "空白支票、無條件授權",
+    "definition": "Unlimited or unrestricted authority",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Spelling"
+    ],
+    "contrast": " Compare “No strings attached” — without obligations or expectations.",
+    "second": "",
+    "exampleTemplate": "The board refused to give him a ___.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc067",
+    "target": "hold something over someone",
+    "zhHint": "利用把柄控制某人",
+    "definition": "Use information or obligations as leverage",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "It's unfair to ___ just to get your way.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc068",
+    "target": "have a hold over someone",
+    "zhHint": "對某人具有控制力",
+    "definition": "Exercise influence over someone",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A powerful mentor can ___ for years.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc069",
+    "target": "have something on someone",
+    "zhHint": "掌握某人的把柄",
+    "definition": "Possess compromising information",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "You'd need to ___ to blackmail them.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc070",
+    "target": "throw a wrench into someone's bid",
+    "zhHint": "打亂某人的競選布局",
+    "definition": "Disrupt someone's attempt to secure a position",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A scandal can ___ for office.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc071",
+    "target": "put the cart before the horse",
+    "zhHint": "本末倒置",
+    "definition": "Do things in the wrong order",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "We're putting the cart before the horse.",
+    "exampleTemplate": "Let's avoid doing things out of order. Don't ___.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc072",
+    "target": "start with a clean slate",
+    "zhHint": "重新開始、過往一筆勾銷",
+    "definition": "Begin again without past problems",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "I'd like to ___ after that disagreement.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc073",
+    "target": "turn over a new leaf",
+    "zhHint": "改過自新",
+    "definition": "Change one's behavior for the better",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He promised to ___ and stop lying.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc074",
+    "target": "bury the hatchet",
+    "zhHint": "冰釋前嫌",
+    "definition": "End a conflict",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "After years of fighting, let's ___.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc075",
+    "target": "play one's cards close to one's chest",
+    "zhHint": "深藏不露、不透露底牌",
+    "definition": "Keep one's intentions secret",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "In negotiations it can pay to ___.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc076",
+    "target": "pull strings",
+    "zhHint": "動用人脈、關說",
+    "definition": "Use personal connections to obtain something",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Did you ___ to get those tickets??",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc077",
+    "target": "pull the strings",
+    "zhHint": "幕後操控",
+    "definition": "Secretly control people or events",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Who really gets to ___ behind the scenes??",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc078",
+    "target": "lose one's resolve",
+    "zhHint": "動搖決心",
+    "definition": "Lose determination",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "It's easy to ___ after repeated setbacks.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc079",
+    "target": "roll one's eyes",
+    "zhHint": "翻白眼",
+    "definition": "Express annoyance or contempt",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Spelling"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "It's rude to ___ during a serious discussion.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc080",
+    "target": "get steamrolled",
+    "zhHint": "被強勢碾壓",
+    "definition": "Be overwhelmed by a stronger opponent",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Speak up or you'll ___ in negotiations.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc081",
+    "target": "limp along",
+    "zhHint": "苟延殘喘、勉強維持",
+    "definition": "Continue despite significant difficulties",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The project can only ___ without funding.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc082",
+    "target": "venture a guess",
+    "zhHint": "大膽猜測",
+    "definition": "Offer an uncertain guess",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "I'd venture a guess that memory bandwidth is the bottleneck.",
+    "exampleTemplate": "Would you care to ___ about the outcome??",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc083",
+    "target": "I would venture to say",
+    "zhHint": "我斗膽認為",
+    "definition": "Introduce an opinion cautiously",
+    "topic": "Idioms and figurative expressions",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "___ the proposal needs more work.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc084",
+    "target": "adamant",
+    "zhHint": "堅決不讓步的",
+    "definition": "Unwilling to change one's position",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Spelling",
+      "Top 20"
+    ],
+    "contrast": " Compare “Determined” — committed to achieving a goal.",
+    "second": "He's adamant that we meet the deadline.",
+    "exampleTemplate": "She was ___ that the vote go ahead.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc085",
+    "target": "forthright",
+    "zhHint": "坦率、直言不諱的",
+    "definition": "Direct and honest",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": " Compare “Abrasive” — harsh or unpleasant in manner.",
+    "second": "I appreciate your forthright feedback.",
+    "exampleTemplate": "Thank you for being so ___ about the risks.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc086",
+    "target": "abrasive",
+    "zhHint": "粗魯刺人的",
+    "definition": "Harsh or unpleasant in manner",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Forthright” — direct and honest.",
+    "second": "",
+    "exampleTemplate": "His ___ manner offended everyone.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc087",
+    "target": "cagey",
+    "zhHint": "有所保留、閃爍其詞的",
+    "definition": "Reluctant to reveal information",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": " Compare “Evasive” — avoiding direct answers.",
+    "second": "",
+    "exampleTemplate": "She was ___ about her plans.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc088",
+    "target": "prudent",
+    "zhHint": "謹慎明智的",
+    "definition": "Exercising careful judgment",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": " Compare “Pragmatic” — focused on practical results.",
+    "second": "It would be prudent to test this first.",
+    "exampleTemplate": "It would be ___ to wait for confirmation.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc089",
+    "target": "pragmatic",
+    "zhHint": "務實的",
+    "definition": "Focused on practical results",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": " Compare “Prudent” — exercising careful judgment.",
+    "second": "We need a more pragmatic approach.",
+    "exampleTemplate": "We need a ___ solution that works in practice.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc090",
+    "target": "formidable",
+    "zhHint": "強大的、令人敬畏的",
+    "definition": "Inspiring respect or fear",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "This is a formidable technical challenge.",
+    "exampleTemplate": "They face a ___ opponent.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc091",
+    "target": "voracious",
+    "zhHint": "如飢似渴的、貪婪的",
+    "definition": "Having an enormous appetite or desire",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards",
+      "Spelling"
+    ],
+    "contrast": " Compare “Insatiable” — impossible to satisfy.",
+    "second": "",
+    "exampleTemplate": "She is a ___ reader.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc092",
+    "target": "insatiable",
+    "zhHint": "永不滿足的",
+    "definition": "Impossible to satisfy",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Voracious” — having an enormous appetite or desire.",
+    "second": "",
+    "exampleTemplate": "His appetite for power was ___.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc093",
+    "target": "windbag",
+    "zhHint": "廢話連篇的人",
+    "definition": "Someone who talks excessively",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "That ___ spoke for hours.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc094",
+    "target": "opportunistic",
+    "zhHint": "投機的",
+    "definition": "Taking advantage of opportunities for personal benefit",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The sudden change of sides seemed ___.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc095",
+    "target": "Machiavellian",
+    "zhHint": "工於心計、不擇手段的",
+    "definition": "Manipulative in the pursuit of power",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "His ___ schemes kept him in power.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc096",
+    "target": "incestuous",
+    "zhHint": "關係過度緊密、封閉排外的",
+    "definition": "Figuratively describes an excessively interconnected group",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards",
+      "Spelling"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Critics called the tightly connected group ___.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc097",
+    "target": "evasive",
+    "zhHint": "迴避問題的",
+    "definition": "Avoiding direct answers",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Cagey” — reluctant to reveal information.",
+    "second": "",
+    "exampleTemplate": "The witness gave an ___ answer.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc098",
+    "target": "guarded",
+    "zhHint": "戒心重的",
+    "definition": "Careful about revealing information",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She was ___ in her remarks.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc099",
+    "target": "discreet",
+    "zhHint": "謹慎保密的",
+    "definition": "Careful not to attract attention or reveal secrets",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Discrete” — separate and distinct. Compare “Discretion” — careful judgment or freedom to decide.",
+    "second": "",
+    "exampleTemplate": "Please be ___ about this private matter.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc100",
+    "target": "assertive",
+    "zhHint": "堅定表達立場的",
+    "definition": "Confident without necessarily being aggressive",
+    "topic": "Personality and behavior",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Be ___ without being aggressive.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc101",
+    "target": "ambivalent",
+    "zhHint": "矛盾的、同時有相反情感的",
+    "definition": "Having conflicting feelings",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": " Compare “Ambiguous” — open to multiple interpretations. Compare “Indifferent” — showing little interest either way.",
+    "second": "I'm still ambivalent about the decision.",
+    "exampleTemplate": "I feel ___ about leaving a job I love.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc102",
+    "target": "torn",
+    "zhHint": "左右為難的",
+    "definition": "Struggling between competing choices",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "I'm ___ between the two offers.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc103",
+    "target": "reluctant",
+    "zhHint": "不情願的",
+    "definition": "Unwilling or hesitant",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She was ___ to speak.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc104",
+    "target": "consolation",
+    "zhHint": "安慰、慰藉",
+    "definition": "Something that reduces disappointment",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Solace” — comfort during distress or sadness.",
+    "second": "",
+    "exampleTemplate": "Second place was little ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc105",
+    "target": "solace",
+    "zhHint": "心靈上的慰藉",
+    "definition": "Comfort during distress or sadness",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Consolation” — something that reduces disappointment.",
+    "second": "",
+    "exampleTemplate": "He found ___ in music after his loss.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc106",
+    "target": "resolve",
+    "zhHint": "決心",
+    "definition": "Firm determination",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The setback strengthened our ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc107",
+    "target": "resentment",
+    "zhHint": "怨恨、不滿",
+    "definition": "Bitterness about perceived unfairness",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Unfair treatment bred ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc108",
+    "target": "contempt",
+    "zhHint": "鄙視、輕蔑",
+    "definition": "Strong disrespect",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She showed open ___ for the rules.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc109",
+    "target": "exasperation",
+    "zhHint": "極度惱怒",
+    "definition": "Intense frustration",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He sighed in ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc110",
+    "target": "composure",
+    "zhHint": "鎮定、沉著",
+    "definition": "Emotional self-control",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She kept her ___ under pressure.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc111",
+    "target": "indelibly",
+    "zhHint": "不可磨滅地",
+    "definition": "In a way that cannot be erased",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The memory is ___ etched in my mind.",
+    "type": "Adverb"
+  },
+  {
+    "id": "hc112",
+    "target": "incessant",
+    "zhHint": "沒完沒了的",
+    "definition": "Continuing without stopping",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The ___ noise kept us awake.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc113",
+    "target": "incessantly",
+    "zhHint": "不停地",
+    "definition": "Without interruption",
+    "topic": "Emotions and psychological states",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The phone rang ___.",
+    "type": "Adverb"
+  },
+  {
+    "id": "hc114",
+    "target": "venture",
+    "zhHint": "冒險事業、創業項目",
+    "definition": "An undertaking involving risk",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Adventure” — an exciting or unusual experience.",
+    "second": "",
+    "exampleTemplate": "They launched a risky business ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc115",
+    "target": "joint venture",
+    "zhHint": "合資企業",
+    "definition": "A business jointly undertaken by multiple parties",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The two firms formed a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc116",
+    "target": "venture capital",
+    "zhHint": "創業投資、風險投資",
+    "definition": "Investment in high-growth businesses",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The startup raised ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc117",
+    "target": "refinery",
+    "zhHint": "煉油廠、精煉廠",
+    "definition": "Facility that processes raw materials",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The oil ___ closed for repairs.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc118",
+    "target": "zoning",
+    "zhHint": "土地使用分區",
+    "definition": "Regulation of how land may be used",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Local ___ laws limit construction.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc119",
+    "target": "pro-employment",
+    "zhHint": "促進就業的",
+    "definition": "Supporting employment growth",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The jobs bill was described as ___.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc120",
+    "target": "hostile takeover",
+    "zhHint": "敵意收購",
+    "definition": "Acquiring a company against its management's wishes",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The board resisted a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc121",
+    "target": "divestiture",
+    "zhHint": "資產出售、業務剝離",
+    "definition": "Disposal of business assets",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The deal required the ___ of several assets.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc122",
+    "target": "subsidiary",
+    "zhHint": "子公司",
+    "definition": "Company controlled by another company",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The smaller firm is a wholly owned ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc123",
+    "target": "commission",
+    "zhHint": "佣金、委員會",
+    "definition": "Payment for services or a formal appointed body",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The agent earned a sales ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc124",
+    "target": "commission a report",
+    "zhHint": "委託撰寫報告",
+    "definition": "Formally request a report",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The council will ___ on housing.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc125",
+    "target": "out of commission",
+    "zhHint": "故障、無法運作",
+    "definition": "Temporarily unavailable or unusable",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The elevator is ___ until Monday.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc126",
+    "target": "campaign finance",
+    "zhHint": "競選資金制度",
+    "definition": "Funding of political campaigns",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "They want stricter ___ rules for elections.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc127",
+    "target": "fundraising",
+    "zhHint": "募款",
+    "definition": "Raising financial support",
+    "topic": "Business, economics and policy",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The charity relies on annual ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc128",
+    "target": "industrial espionage",
+    "zhHint": "產業間諜活動",
+    "definition": "Stealing confidential industrial information",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The theft of trade secrets was ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc129",
+    "target": "surveillance",
+    "zhHint": "監視、監控",
+    "definition": "Monitoring people or activities",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Espionage” — secretly obtaining confidential information.",
+    "second": "",
+    "exampleTemplate": "The suspect was under constant ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc130",
+    "target": "intelligence",
+    "zhHint": "情報",
+    "definition": "Information gathered for strategic purposes",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The agency gathered ___ on troop movements.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc131",
+    "target": "counterintelligence",
+    "zhHint": "反情報活動",
+    "definition": "Countering foreign intelligence threats",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The unit specializes in ___ to stop foreign spies.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc132",
+    "target": "infiltration",
+    "zhHint": "滲透",
+    "definition": "Secretly entering an organization",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The group feared ___ by undercover agents.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc133",
+    "target": "wiretapping",
+    "zhHint": "竊聽",
+    "definition": "Intercepting communications",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "They suspected illegal ___ of phone calls.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc134",
+    "target": "covert operation",
+    "zhHint": "秘密行動",
+    "definition": "An operation concealing its sponsor",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The agency planned a ___ abroad.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc135",
+    "target": "classified information",
+    "zhHint": "機密資訊",
+    "definition": "Information subject to official access restrictions",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Only authorized staff can access ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc136",
+    "target": "treason",
+    "zhHint": "叛國罪",
+    "definition": "A legally defined serious offense against one's country",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The official faced charges of ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc137",
+    "target": "mole",
+    "zhHint": "內鬼、潛伏間諜",
+    "definition": "A spy embedded within an organization",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A ___ inside the agency leaked secrets.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc138",
+    "target": "breach of trust",
+    "zhHint": "違背信任",
+    "definition": "Violation of someone's trust",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Sharing my secret was a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc139",
+    "target": "breach of contract",
+    "zhHint": "違約",
+    "definition": "Failure to fulfill contractual obligations",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "They sued for ___ after the supplier failed to deliver.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc140",
+    "target": "indentured servitude",
+    "zhHint": "契約奴役",
+    "definition": "Labor required under a binding service contract",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The book examines the history of ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc141",
+    "target": "impunity",
+    "zhHint": "免受懲罰、逍遙法外",
+    "definition": "Freedom from punishment",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He believed he could act with ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc142",
+    "target": "sexual assault",
+    "zhHint": "性侵害",
+    "definition": "Nonconsensual sexual contact",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The center supports survivors of ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc143",
+    "target": "sodomize",
+    "zhHint": "對某人進行肛交",
+    "definition": "Explicit verb referring to anal intercourse, sometimes used as a vulgar metaphor for exploitation",
+    "topic": "Intelligence, security and legal terminology",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The editor flagged the explicit verb “___” for review.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc144",
+    "target": "watershed",
+    "zhHint": "分水嶺、重大轉折點",
+    "definition": "A turning point that marks a major change",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The election was a ___ moment.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc145",
+    "target": "reinvigorate",
+    "zhHint": "重振、注入活力",
+    "definition": "Give fresh energy to something",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards",
+      "Useful",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "This could reinvigorate our research efforts.",
+    "exampleTemplate": "Fresh ideas could ___ the campaign.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc146",
+    "target": "embroiled",
+    "zhHint": "捲入紛爭的",
+    "definition": "Deeply involved in a difficult situation",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards",
+      "Useful"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He became ___ in a dispute.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc147",
+    "target": "faint blip",
+    "zhHint": "微弱訊號、小幅波動",
+    "definition": "A barely noticeable signal",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "We saw a ___ on the radar.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc148",
+    "target": "farce",
+    "zhHint": "鬧劇、荒唐作秀",
+    "definition": "A ridiculous or absurd situation",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Charade” — an act meant to deceive. Compare “Fiasco” — a complete and embarrassing failure.",
+    "second": "",
+    "exampleTemplate": "The chaotic hearing became a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc149",
+    "target": "vessel",
+    "zhHint": "容器、船隻、血管、載體",
+    "definition": "A tube carrying blood, a container or a ship",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards",
+      "Spelling"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A tiny blood ___ burst.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc150",
+    "target": "tutelage",
+    "zhHint": "指導、監護",
+    "definition": "Guidance from a teacher",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards",
+      "Spelling"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She trained under his ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc151",
+    "target": "inebriated",
+    "zhHint": "喝醉的",
+    "definition": "Drunk from alcohol",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He was too ___ to drive.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc152",
+    "target": "bruise",
+    "zhHint": "瘀青、挫傷",
+    "definition": "A dark mark from an injury",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A purple ___ appeared on my arm.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc153",
+    "target": "hot flashes",
+    "zhHint": "熱潮紅",
+    "definition": "Sudden waves of body heat",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "She experienced sudden ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc154",
+    "target": "placenta",
+    "zhHint": "胎盤",
+    "definition": "An organ that nourishes a fetus during pregnancy",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The ___ supplies nutrients to a developing fetus.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc155",
+    "target": "cufflinks",
+    "zhHint": "袖扣",
+    "definition": "Decorative fasteners for shirt sleeves",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards",
+      "Spelling"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He wore silver ___ with his dress shirt.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc156",
+    "target": "limping",
+    "zhHint": "跛行、一瘸一拐",
+    "definition": "Walking unevenly because of an injury",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "After the fall he was ___ badly.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc157",
+    "target": "birch",
+    "zhHint": "樺樹",
+    "definition": "A tree often recognized by its pale bark",
+    "topic": "General vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A white ___ grew outside.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc158",
+    "target": "patter",
+    "zhHint": "淅瀝聲、滴答聲",
+    "definition": "Light, rapid tapping",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Drizzle” — very light rain.",
+    "second": "",
+    "exampleTemplate": "We heard the soft ___ of rain.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc159",
+    "target": "clank",
+    "zhHint": "金屬碰撞聲",
+    "definition": "Heavy metallic sound",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The chain fell with a heavy ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc160",
+    "target": "clink",
+    "zhHint": "清脆碰撞聲",
+    "definition": "Light metallic or glass sound",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "I heard the gentle ___ of glasses.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc161",
+    "target": "clang",
+    "zhHint": "響亮的金屬撞擊聲",
+    "definition": "Loud, resonant metallic sound",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The bell rang with a loud ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc162",
+    "target": "clatter",
+    "zhHint": "喀啦喀啦聲",
+    "definition": "Repeated, noisy impacts",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The ___ of falling pans woke us.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc163",
+    "target": "rustle",
+    "zhHint": "沙沙聲",
+    "definition": "Leaves or paper moving",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "I heard the ___ of leaves.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc164",
+    "target": "creak",
+    "zhHint": "嘎吱聲",
+    "definition": "Wood or hinges moving",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The old door opened with a ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc165",
+    "target": "thud",
+    "zhHint": "沉悶撞擊聲",
+    "definition": "Heavy, dull impact",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The box landed with a dull ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc166",
+    "target": "rumble",
+    "zhHint": "隆隆聲",
+    "definition": "Low, continuous sound",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "We heard the low ___ of thunder.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc167",
+    "target": "hobble",
+    "zhHint": "蹣跚而行",
+    "definition": "Walk with considerable difficulty",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "His injury forced him to ___ home.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc168",
+    "target": "stagger",
+    "zhHint": "踉蹌",
+    "definition": "Walk unsteadily",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "The dizzy man began to ___.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc169",
+    "target": "stumble",
+    "zhHint": "絆倒、踉蹌",
+    "definition": "Temporarily lose balance",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "A loose stone made me ___.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc170",
+    "target": "shuffle",
+    "zhHint": "拖著腳走",
+    "definition": "Walk without lifting one's feet much",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "Tired passengers began to ___ forward.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc171",
+    "target": "trudge",
+    "zhHint": "步履沉重地走",
+    "definition": "Walk with heavy, tired steps",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "We had to ___ through deep snow.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc172",
+    "target": "stride",
+    "zhHint": "大步走",
+    "definition": "Walk confidently",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "I watched her ___ confidently across the stage.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc173",
+    "target": "strut",
+    "zhHint": "趾高氣揚地走",
+    "definition": "Walk arrogantly or proudly",
+    "topic": "Sound and movement vocabulary",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": "",
+    "second": "",
+    "exampleTemplate": "He likes to ___ around like a peacock.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc174",
+    "target": "determined",
+    "zhHint": "有決心的",
+    "definition": "Committed to achieving a goal",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Adamant” — unwilling to change one's position.",
+    "second": "",
+    "exampleTemplate": "I'm ___ to finish the race.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc175",
+    "target": "ambiguous",
+    "zhHint": "模糊的",
+    "definition": "Open to multiple interpretations",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Ambivalent” — having conflicting feelings.",
+    "second": "",
+    "exampleTemplate": "The wording is ___ and could mean two things.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc176",
+    "target": "indifferent",
+    "zhHint": "漠不關心的",
+    "definition": "Showing little interest either way",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Ambivalent” — having conflicting feelings.",
+    "second": "",
+    "exampleTemplate": "He seemed ___ to either outcome.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc177",
+    "target": "discrete",
+    "zhHint": "獨立的",
+    "definition": "Separate and distinct",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Discreet” — careful not to attract attention or reveal secrets.",
+    "second": "",
+    "exampleTemplate": "We divided the task into three ___ steps.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc178",
+    "target": "charade",
+    "zhHint": "作秀",
+    "definition": "An act meant to deceive",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Farce” — the investigation was a farce.",
+    "second": "",
+    "exampleTemplate": "The interview was just a ___ to fool the public.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc179",
+    "target": "fiasco",
+    "zhHint": "慘敗",
+    "definition": "A complete and embarrassing failure",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Farce” — the investigation was a farce.",
+    "second": "",
+    "exampleTemplate": "The event was a complete ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc180",
+    "target": "verify",
+    "zhHint": "驗證",
+    "definition": "Confirm the truth or accuracy of something",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Vet” — carefully investigate someone's suitability.",
+    "second": "",
+    "exampleTemplate": "Please ___ the facts.",
+    "type": "Verb"
+  },
+  {
+    "id": "hc181",
+    "target": "adventure",
+    "zhHint": "冒險經歷",
+    "definition": "An exciting or unusual experience",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Venture” — an undertaking involving risk.",
+    "second": "",
+    "exampleTemplate": "Our trip became an unexpected ___.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc182",
+    "target": "drizzle",
+    "zhHint": "毛毛雨",
+    "definition": "Very light rain",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Patter” — light, rapid tapping.",
+    "second": "",
+    "exampleTemplate": "A light ___ fell all morning.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc183",
+    "target": "joint",
+    "zhHint": "聯合的",
+    "definition": "Shared by multiple people or groups",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Bipartisan” — involving two political parties.",
+    "second": "",
+    "exampleTemplate": "The two agencies issued a ___ statement.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc184",
+    "target": "bipartisan",
+    "zhHint": "跨黨派的",
+    "definition": "Involving two political parties",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Joint” — shared by multiple people or groups.",
+    "second": "",
+    "exampleTemplate": "The bill won ___ support.",
+    "type": "Adjective"
+  },
+  {
+    "id": "hc185",
+    "target": "committee",
+    "zhHint": "委員會",
+    "definition": "A group formally appointed for a task",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards"
+    ],
+    "contrast": " Compare “Caucus” — a group of legislators organized around a party or shared interests.",
+    "second": "",
+    "exampleTemplate": "The board appointed a ___ to review complaints.",
+    "type": "Noun"
+  },
+  {
+    "id": "hc186",
+    "target": "throw a wrench into",
+    "zhHint": "打亂計畫",
+    "definition": "Disrupt a plan unexpectedly",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards",
+      "Spelling",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "This could throw a wrench into our plans.",
+    "exampleTemplate": "Bad weather could ___ our plans.",
+    "type": "Phrase"
+  },
+  {
+    "id": "hc187",
+    "target": "clean slate",
+    "zhHint": "重新開始",
+    "definition": "A fresh start without old problems",
+    "topic": "Expressions and contrasts",
+    "tags": [
+      "House of Cards",
+      "Top 20"
+    ],
+    "contrast": "",
+    "second": "I'd like to start with a clean slate.",
+    "exampleTemplate": "We can begin with a ___.",
+    "type": "Noun"
+  }
+]

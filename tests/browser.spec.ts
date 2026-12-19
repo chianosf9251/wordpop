@@ -1,0 +1,132 @@
+import { test, expect } from "@playwright/test";
+test("diagnostic, notebook, progress, backup and retry", async ({
+  page: p,
+  browser,
+  baseURL,
+}) => {
+  const errors: string[] = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  const btn = (name: string) => p.getByRole("button", { name, exact: true }),
+    input = p.getByLabel("Your answer");
+  await p.goto("./");
+  await expect(input).toBeVisible();
+  await expect(p.locator("body")).not.toContainText("colander");
+  await btn("Save").click();
+  await input.fill("colander");
+  await input.press("Enter");
+  await expect(btn("Next")).toBeVisible();
+  await p.reload();
+  await expect(p.getByRole("status")).toContainText("Correct!");
+  await btn("Next").press("Enter");
+  await btn("中文提示").click();
+  await expect(p.getByText("擰乾")).toBeVisible();
+  await input.fill("wring out");
+  await input.press("Enter");
+  await expect(p.getByRole("status")).toContainText("Correct with help");
+  await btn("Next").click();
+  for (const answer of [
+    "",
+    "cost extra",
+    "pull over",
+    "walk me through",
+    "glare",
+    "box up",
+    "recheck",
+    "shrug",
+  ]) {
+    await expect(input).toBeVisible();
+    if (answer) {
+      await input.fill(answer);
+      await input.press("Enter");
+    } else await btn("Skip").click();
+    await btn("Next").click();
+  }
+  await expect(p.getByText("Target · 8")).toBeVisible();
+  await btn("Retry missed").click();
+  await expect(p.getByText("Card 1 of 2")).toBeVisible();
+  await p.goto("./#/progress");
+  await expect(p.getByText("9 / 10")).toBeVisible();
+  await expect(p.getByText("80% · 8/10").first()).toBeVisible();
+  await p.goto("./#/notebook");
+  await p.reload();
+  const search = p.getByLabel("Search notebook");
+  await search.fill("畚箕");
+  await expect(p.getByText("dustpan", { exact: true })).toBeVisible();
+  await search.fill("hex key");
+  await p.getByText("Allen wrench", { exact: true }).click();
+  await p.getByLabel("Personal note").fill("private sample");
+  await p.getByText("← Notebook").click();
+  await btn("Saved").first().click();
+  await btn("Due now").first().click();
+  await expect(p.getByText("0 words")).toBeVisible();
+  await btn("Clear all").click();
+  await btn("Top 20").click();
+  await expect(p.getByText("20 words")).toBeVisible();
+  await p.goto("./#/settings");
+  const download = p.waitForEvent("download");
+  await btn("Export backup").click();
+  const path = await (await download).path();
+  const other = await browser.newPage();
+  await other.goto(baseURL + "#/settings");
+  await other.getByLabel("Restore JSON").setInputFiles(path);
+  other.once("dialog", (dialog) => dialog.accept());
+  await other.getByText("Restore backup", { exact: true }).click();
+  await other.waitForTimeout(500);
+  await other.goto(baseURL + "#/notebook/wp026");
+  await expect(other.getByLabel("Personal note")).toHaveValue("private sample");
+  await other.close();
+  expect(errors).toEqual([]);
+});
+test("custom word persistence and removal", async ({ page: p }) => {
+  await p.goto("./#/notebook");
+  await p.getByText("Add word").click();
+  for (const [k, v] of Object.entries({
+    "Word or expression": "turnout",
+    Tags: "Vote",
+    "English definition": "The number who voted",
+    Example: "Voter ___ rose.",
+  }))
+    await p.getByLabel(k).fill(v);
+  await p.getByText("Save word").click();
+  await expect(p.getByRole("heading", { name: "turnout" })).toBeVisible();
+  await p.reload();
+  await p.getByText("Edit", { exact: true }).click();
+  await p.getByLabel("Word or expression").fill("voter turnout");
+  await p.getByText("Save word").click();
+  await expect(p.getByRole("heading", { name: "voter turnout" })).toBeVisible();
+  p.once("dialog", (d) => d.accept());
+  await p.getByText("Remove", { exact: true }).click();
+  await expect(p.getByText("287 words")).toBeVisible();
+  expect(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).toBe(true);
+});
+test("missing photo, speech and narrow screen", async ({ page: p }) => {
+  await p.setViewportSize({ width: 320, height: 720 });
+  await p.addInitScript(() =>
+    Object.defineProperty(window, "speechSynthesis", { value: undefined }),
+  );
+  await p.route("**/wp001.svg", (r) => r.abort());
+  await p.goto("./");
+  await expect(p.getByText(/A bowl with holes/)).toBeVisible();
+  await p.getByText("Skip", { exact: true }).click();
+  await expect(p.getByText("Listen to word")).toBeDisabled();
+  expect(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).toBe(true);
+});
+test("temporary mode if IndexedDB is disabled", async ({ page: p }) => {
+  await p.addInitScript(() =>
+    ["indexedDB", "webkitIndexedDB", "mozIndexedDB", "msIndexedDB"].forEach(
+      (k) => Object.defineProperty(window, k, { value: undefined }),
+    ),
+  );
+  await p.goto("./");
+  await expect(p.getByText(/Temporary mode/)).toBeVisible();
+  await p.getByLabel("Your answer").fill("colander");
+  await p.getByText("Check", { exact: true }).click();
+  await expect(p.getByRole("status")).toContainText("Correct!");
+});
