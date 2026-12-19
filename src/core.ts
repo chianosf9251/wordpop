@@ -2,7 +2,7 @@ import seed from "./catalog.v1.json";
 import { DateTime } from "luxon";
 import { z } from "zod";
 import series from "./series.json";
-const editable = z.object({
+export const editable = z.object({
   id: z
     .string()
     .refine(

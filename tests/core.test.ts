@@ -99,3 +99,49 @@ it("commits once, resumes feedback and rejects destructive malformed imports", a
   expect((await load()).notes.get("wp001")?.note).toBe("test");
   expect((await backup()).cards).toEqual(b.cards);
 });
+
+import { parseVocabulary } from "../src/bulk";
+import { importWords } from "../src/db";
+it("parses GPT tables and lists, skips comparison tables and templates examples", () => {
+  const { rows } = parseVocabulary(
+    [
+      "# House of Cards",
+      "| Term | 中文 | Explanation | Example |",
+      "| --- | --- | --- | --- |",
+      "| ★ leverage | 籌碼 | an advantage | We have leverage. |",
+      "| caucus | 黨團 | a group of legislators | |",
+      "| Word A | Word B | Key difference |",
+      "| Adamant | Determined | Different |",
+      "## More",
+      "- **run into** — meet unexpectedly",
+    ].join("\n"),
+  );
+  expect(rows.map((r) => r.target)).toEqual(["leverage", "caucus", "run into"]);
+  expect(rows[0].exampleTemplate).toBe("We have ___.");
+  expect(rows[0].tags).toEqual(["Useful"]);
+  expect(rows[1].zhHint).toBe("黨團");
+});
+it("imports atomically, skips repeated entries and keeps separate categories", async () => {
+  await init();
+  const row = parseVocabulary("- test vocabulary — a dummy definition").rows[0];
+  const make = (topic: string) => ({
+    ...row,
+    id: crypto.randomUUID(),
+    topic,
+    aliases: [],
+    removed: false,
+  });
+  const first = make("Import test");
+  expect(await importWords([first, make("Import test")])).toEqual({
+    added: 1,
+    duplicates: 1,
+  });
+  expect(await importWords([make("Other category")])).toEqual({
+    added: 1,
+    duplicates: 0,
+  });
+  await load();
+  expect(words.filter((w) => w.target === row.target)).toHaveLength(2);
+  const saved = await backup();
+  expect(saved.settings[0].changes?.some((c) => c.id === first.id)).toBe(true);
+});
