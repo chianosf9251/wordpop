@@ -4,7 +4,8 @@ export const go = (path: string) => {
 };
 export function openList(ids: string[]) {
   sessionStorage.removeItem("scroll");
-  sessionStorage.removeItem("filters");
+  sessionStorage.removeItem("chosen");
+  sessionStorage.removeItem("notebook-view");
   sessionStorage.setItem("subset", JSON.stringify(ids));
   go("notebook");
 }

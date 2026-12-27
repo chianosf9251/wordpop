@@ -52,7 +52,7 @@ for (const [i, w] of deck.entries()) {
     ...(m.kind === "Animation" ? [m.after] : []),
   ]) {
     assert(
-      /^media\/wp\d{3}(-[02])?\.(svg|jpg)$/.test(path) &&
+      /^media\/wp\d{3}(-[02])?\.svg$/.test(path) &&
         path.startsWith("media/" + w.id),
     );
     assert(fs.statSync("public/" + path).size < 180 * 1024);

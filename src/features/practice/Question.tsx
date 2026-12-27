@@ -8,12 +8,13 @@ import {
 } from "lucide-react";
 import { type Session, find, eligible, almost, words } from "../../domain/core";
 import { buildExercise, skillFor } from "../../domain/exercises";
-import { act, markEasy } from "../../data/db";
+import { act } from "../../data/db";
 import { useData } from "../../app/context";
 import { base } from "../../app/navigation";
 import { synth } from "../../ui/speech";
 import { Media } from "../../ui/Media";
 import { Explain } from "../../ui/Explain";
+import { HeartButton } from "../../ui/HeartButton";
 import { Notes } from "../../ui/Notes";
 import { Tape } from "../../ui/Tape";
 import { timed } from "./round";
@@ -88,7 +89,6 @@ export function Question({ s }: { s: Session }) {
     // The question keeps the form it had when first shown.
     [exercise] = useState(() => buildExercise(w, skill, words, s.id, recall)),
     options = exercise.options,
-    hint = !!exercise.definition || s.hints.includes("Definition"),
     action = w.promptKind === "action";
   useEffect(() => {
     if (feedback || !options) return;
@@ -111,7 +111,14 @@ export function Question({ s }: { s: Session }) {
       }}
     >
       {/* The picture panel would give a meaning choice away. */}
-      {(skill === "recall" || feedback) && <Media w={w} />}
+      {/* With no picture the panel is only the description, which the
+          answer below already shows. */}
+      {(w.media.path
+        ? skill === "recall" || feedback
+        : skill === "recall" && !feedback) && (
+        // Above a question the description is written under the prompt.
+        <Media w={w} hideText={!feedback && !!w.media.path} />
+      )}
       {!feedback && options ? (
         <div className="choices">
           <Tape topic={w.topic} />
@@ -158,7 +165,8 @@ export function Question({ s }: { s: Session }) {
               Use the base verb{w.type === "Phrase" ? " + particle" : ""}
             </small>
           )}
-          {hint && <p>{w.definition}</p>}
+          {/* A text card's panel already carries its description. */}
+          {w.media.path && <p>{w.definition}</p>}
           {s.hints.includes("Letters") && (
             <p>
               {w.target
@@ -189,12 +197,10 @@ export function Question({ s }: { s: Session }) {
             <button
               type="button"
               disabled={busy || s.hints.includes("Letters")}
-              onClick={() =>
-                run({ kind: "hint", hint: hint ? "Letters" : "Definition" })
-              }
+              onClick={() => run({ kind: "hint", hint: "Letters" })}
             >
               <Lightbulb />
-              {hint ? "Letters" : "Hint"}
+              Letters
             </button>
             {prefs.mandarin && w.zhHint && (
               <button
@@ -241,22 +247,13 @@ export function Question({ s }: { s: Session }) {
                 Next
               </button>
             </div>
-            {skill === "recall" && event.result === "Target" && (
-              <button
-                aria-pressed={!!event.easy}
-                disabled={!!event.easy}
-                onClick={() =>
-                  markEasy(event.id).catch(() =>
-                    alert("Could not save. Try again."),
-                  )
-                }
-              >
-                That was easy
-              </button>
-            )}
-            <Explain w={w} />
+            {/* A picture card has its heart on the picture. */}
+            <Explain
+              w={w}
+              action={!w.media.path && <HeartButton id={w.id} />}
+            />
             <details>
-              <summary>Add note or report ambiguous clue</summary>
+              <summary>Add note</summary>
               <Notes w={w} />
             </details>
           </div>

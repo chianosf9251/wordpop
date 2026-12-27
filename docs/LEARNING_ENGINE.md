@@ -27,10 +27,9 @@ Use [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs). Start with des
 | Wrong or skipped | Again |
 | Correct with a hint, or slow self-reported recall | Hard |
 | Correct unaided | Good |
-| User presses "that was easy" | Easy |
 | Valid alternative, but not the target | No rating; show the target and ask again later |
 
-The user can override a rating. Practice outside the schedule is logged but does not move it.
+The learner can set a word’s status and next review by hand (see below). Practice outside the schedule is logged but does not move it.
 
 ## Exercises
 
@@ -52,9 +51,12 @@ Scripted conversations are practice outside this engine. A line is accepted if i
 
 ## Daily queue
 
-1. Due reviews, most overdue first.
-2. New senses up to the daily limit (default 8), paused when the backlog exceeds two days of reviews.
-3. Interleave categories and exercise types; never show two skills of one sense in one session.
+A Daily round holds what is left of the day's targets (defaults: 10 new words, 20 reviews; `newGoal` and `reviewGoal` in preferences).
+
+1. Due reviews, most overdue first, up to the review target.
+2. New words up to the new-word target, taking the weakest topics first and interleaving them.
+
+A word studied today counts as a review if it was tried on an earlier day, even skipped, or had been given a status by hand; otherwise it is new. Learn warns when the backlog exceeds two days of reviews. Review runs every due word, without a limit.
 
 ## Difficulty
 
@@ -75,3 +77,6 @@ New: meaning choice. Young: cloze with first letter available. Established: visu
 ## Estimates
 
 Retention estimates come from FSRS retrievability and are labelled as model estimates. No CEFR level is inferred for the user.
+
+## Changes by hand
+A word’s page can set its status and next review date. Every such change is kept on the notebook entry (`plan`, oldest first; syncing keeps both devices’ changes) and `replay` applies each at its time in the history: later answers build on it, and meaning choices from before it are dropped. "Newly discovered" removes the schedule.

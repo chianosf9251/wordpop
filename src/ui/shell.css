@@ -503,3 +503,213 @@ main[data-route="settings"] .cloud-panel {
   max-width: 100%;
   white-space: normal;
 }
+
+/* "Review due words" is its own action, apart from the round above it. */
+.practice > button:last-child {
+  margin-top: 24px;
+}
+
+/* The learner's own writing: a label above a full-width box. */
+.field {
+  display: block;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.field textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.detail article > .row {
+  margin-top: var(--space-4);
+}
+
+/* Status and next review sit side by side, and stack on a narrow screen. */
+.plan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+.plan .field {
+  flex: 1 1 200px;
+}
+.plan select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+}
+
+.zh {
+  margin-left: var(--space-3);
+}
+/* A small label like the fields above it, not a display heading. */
+.detail h3 {
+  margin: 18px 0 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+/* The word page fills the width like the other pages. */
+.detail {
+  max-width: none;
+}
+
+/* A word's state at a glance in the Notebook, from new to mastered. The words
+   stay on the chip, so colour is never the only sign. */
+.chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #1c1e33;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip[data-state="0"] {
+  background: #dcdbe2;
+}
+.chip[data-state="1"] {
+  background: #f6c85f;
+}
+.chip[data-state="2"] {
+  background: #a9cdf0;
+}
+.chip[data-state="3"] {
+  background: #a5d9a0;
+}
+
+/* Each column heading sorts the list; a second press turns it round. */
+.columns button {
+  white-space: nowrap;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.columns button[aria-pressed="true"] {
+  background: none;
+  color: var(--ink, inherit);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.columns button svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+/* A narrow screen has no columns, so the headings wrap into a row. */
+@media (max-width: 719px) {
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    padding: var(--space-2) var(--space-2);
+  }
+  .columns::before {
+    display: none;
+  }
+}
+
+/* The filter panel stands clear of the search row. */
+.facets {
+  margin-top: var(--space-4);
+}
+
+/* What can be done with the ticked words. */
+.bulk {
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+.bulk select {
+  min-height: 44px;
+}
+
+/* The words learned on a day, each a button to its page. */
+.learned a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+.learned a:hover,
+.learned a:focus-visible {
+  background: var(--line);
+}
+
+/* The heart sits beside the word it saves. */
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 16px 0 4px;
+}
+.quiz .title h2,
+.title h2 {
+  margin: 0;
+}
+.title .icon {
+  flex: none;
+}
+
+/* Learned and Reviewed are two lists, so they stand apart. */
+.group + .group {
+  margin-top: var(--space-6, 32px);
+}
+
+/* Categories that match what is being typed. */
+.matches {
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+
+.bulk-fields {
+  align-items: start;
+}
+
+/* The Notebook's page numbers. */
+.pages {
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--space-4);
+}
+
+/* Turning a page keeps the column headings clear of the sticky search bar. */
+.list {
+  scroll-margin-top: 96px;
+}
+
+/* A removed word is listed, but leads nowhere. */
+.learned span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  color: var(--muted);
+}

@@ -5,6 +5,7 @@ import {
   type Change,
   type Card,
   type Entry,
+  type Plan,
   type Session,
   type Prefs,
   type Backup,
@@ -16,8 +17,17 @@ import {
   day,
   find,
   snapshot,
+  curated,
 } from "../domain/core";
-import { SCHEDULER, replay, schedule, skillOf } from "../domain/scheduling";
+import { plainCase } from "../domain/bulk";
+import {
+  SCHEDULER,
+  changesOf,
+  plansOf,
+  replay,
+  schedule,
+  skillOf,
+} from "../domain/scheduling";
 import { skillFor } from "../domain/exercises";
 export type SyncMetadata = { id: string; owner: string; baseline?: Backup };
 class Store extends Dexie {
@@ -52,15 +62,37 @@ export async function fallback() {
 export async function init() {
   if (!(await db.settings.get("prefs"))) await db.settings.put(defaults);
   await reschedule();
+  await lowerImports();
+}
+/**
+ * Once: words imported before lists were lowercased get the same treatment.
+ * Only the learner's own words, and only the first letter.
+ */
+export async function lowerImports() {
+  const done = "wordpop-lowercased-2";
+  if (globalThis.localStorage?.getItem(done)) return;
+  await db.transaction("rw", db.settings, async () => {
+    const prefs = (await db.settings.get("prefs"))!;
+    const changes = (prefs.changes || []).map((c) =>
+      curated.has(c.id) ? c : { ...c, target: plainCase(c.target) },
+    );
+    await db.settings.update("prefs", { changes });
+  });
+  globalThis.localStorage?.setItem(done, "1");
 }
 /** Replace cards saved by an older scheduler with a replay of the attempts. */
 export function reschedule() {
-  return db.transaction("rw", db.attempts, db.cards, async () => {
+  return db.transaction("rw", db.attempts, db.cards, db.notebook, async () => {
     const stale = await db.cards
       .filter((c) => c.scheduler !== SCHEDULER)
       .count();
     if (!stale) return;
-    await db.cards.bulkPut([...replay(await db.attempts.toArray()).values()]);
+    const cards = replay(
+      await db.attempts.toArray(),
+      "recall",
+      plansOf(await db.notebook.toArray()),
+    );
+    await db.cards.bulkPut([...cards.values()]);
   });
 }
 export async function load() {
@@ -76,7 +108,7 @@ export async function load() {
     attempts,
     cards: new Map(cards.map((c) => [c.wordId, c])),
     // Recognition cards are not stored; the attempt log is their record.
-    recognition: replay(attempts, "recognition"),
+    recognition: replay(attempts, "recognition", plansOf(notes)),
     notes: new Map(notes.map((n) => [n.wordId, n])),
     prefs: prefs || defaults,
     s,
@@ -136,6 +168,7 @@ export function act(old: Session, a: Action, at = Date.now()) {
     db.sessions,
     db.settings,
     db.cards,
+    db.notebook,
     async () => {
       const s = await db.sessions.get(old.id);
       if (
@@ -151,7 +184,9 @@ export function act(old: Session, a: Action, at = Date.now()) {
         const wordId = s.ids[s.position],
           recall = await db.cards.get(wordId),
           history = await db.attempts.where("wordId").equals(wordId).toArray(),
-          recognition = replay(history, "recognition").get(wordId),
+          note = await db.notebook.get(wordId),
+          plans = plansOf(note ? [note] : []),
+          recognition = replay(history, "recognition", plans).get(wordId),
           skill = skillFor(s, recall, recognition),
           c = skill === "recall" ? recall : recognition,
           timezone = (await db.settings.get("prefs"))!.timezone,
@@ -211,6 +246,27 @@ export const edit = (wordId: string, fields: Partial<Entry>) =>
       updatedAt: Date.now(),
     }),
   );
+/** The learner sets a word's status and next review by hand. */
+export const setPlan = (
+  wordId: string,
+  status: Plan["status"],
+  dueAt: number,
+  at = Date.now(),
+) =>
+  db.transaction("rw", db.attempts, db.cards, db.notebook, async () => {
+    const plan = changesOf((await db.notebook.get(wordId))?.plan, {
+      status,
+      dueAt,
+      at,
+    });
+    await edit(wordId, { plan });
+    const history = await db.attempts.where("wordId").equals(wordId).toArray();
+    const card = replay(history, "recall", new Map([[wordId, plan]])).get(
+      wordId,
+    );
+    if (card) await db.cards.put(card);
+    else await db.cards.delete(wordId);
+  });
 export const backup = () =>
   db.transaction("r", db.tables, async (): Promise<Backup> => ({
     schemaVersion: 1,
@@ -265,20 +321,6 @@ export async function importWords(entries: Change[]) {
     return { added: added.length, duplicates: validated.length - added.length };
   });
 }
-
-/** The learner says a correct recall was easy; the word is rescheduled. */
-export const markEasy = (attemptId: string) =>
-  db.transaction("rw", db.attempts, db.cards, async () => {
-    const event = await db.attempts.get(attemptId);
-    if (!event || event.result !== "Target") return;
-    await db.attempts.put({ ...event, easy: true });
-    const history = await db.attempts
-      .where("wordId")
-      .equals(event.wordId)
-      .toArray();
-    const card = replay(history, skillOf(event)).get(event.wordId);
-    if (card && skillOf(event) === "recall") await db.cards.put(card);
-  });
 
 /**
  * Merge a CSV export back in. Words you have edited or removed, and notes you

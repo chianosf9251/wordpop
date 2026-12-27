@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Volume2 } from "lucide-react";
 import { type Word } from "../domain/core";
 import { useData } from "../app/context";
@@ -16,10 +17,14 @@ export function Listen({ text, label }: { text: string; label: string }) {
     </button>
   );
 }
-export function Explain({ w }: { w: Word }) {
+export function Explain({ w, action }: { w: Word; action?: ReactNode }) {
+  const { prefs } = useData();
   return (
     <>
-      <h2>{w.target}</h2>
+      <div className="title">
+        <h2>{w.target}</h2>
+        {action}
+      </div>
       {(w.ipa || w.cefr) && (
         <p>
           <small>
@@ -29,7 +34,14 @@ export function Explain({ w }: { w: Word }) {
           </small>
         </p>
       )}
-      <p>{w.definition}</p>
+      <p>
+        {w.definition}
+        {prefs.mandarin && w.zhHint && (
+          <span className="zh" lang="zh-Hant-TW">
+            {w.zhHint}
+          </span>
+        )}
+      </p>
       <blockquote>{example(w)}</blockquote>
       {w.collocation && (
         <p>

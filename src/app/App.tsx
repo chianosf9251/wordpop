@@ -22,12 +22,22 @@ export function App() {
     [hash, H] = useState(location.hash),
     [, tick] = useState(0);
   useEffect(() => {
-    const f = () => {
+    const f = (e: HashChangeEvent) => {
       synth?.cancel();
+      // Practice offers the way back to wherever it was opened from.
+      const from = new URL(e.oldURL).hash;
+      if (
+        location.hash.startsWith("#/practice") &&
+        !from.startsWith("#/practice")
+      )
+        sessionStorage.setItem("from", from);
       H(location.hash);
-      // Leaving the Notebook forgets the place in its list.
-      if (!location.hash.startsWith("#/notebook"))
-        sessionStorage.removeItem("scroll");
+      // Leaving the Notebook forgets the place, order and ticks of its list,
+      // unless it is only to practise.
+      if (!/^#\/(notebook|practice)/.test(location.hash))
+        ["scroll", "order", "chosen"].forEach((key) =>
+          sessionStorage.removeItem(key),
+        );
       scrollTo(0, 0);
     };
     addEventListener("hashchange", f);

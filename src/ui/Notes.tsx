@@ -31,9 +31,9 @@ export function Notes({ w }: { w: Word }) {
     };
   }, []);
   return (
-    <>
+    <label className="field">
+      Personal note
       <textarea
-        aria-label="Personal note"
         maxLength={4000}
         placeholder="Add a private note…"
         value={draft}
@@ -43,12 +43,6 @@ export function Notes({ w }: { w: Word }) {
           set(e.target.value);
         }}
       />
-      <button
-        aria-pressed={n?.ambiguous}
-        onClick={() => edit(w.id, { ambiguous: !n?.ambiguous })}
-      >
-        {n?.ambiguous ? "Flagged locally" : "Report ambiguous clue"}
-      </button>
-    </>
+    </label>
   );
 }

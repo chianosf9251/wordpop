@@ -1,22 +1,20 @@
 import { toCsv } from "../../domain/csv";
 import { importCsv } from "../../data/db";
 import { useState, useEffect } from "react";
-import { ChevronRight } from "lucide-react";
 import {
   type Prefs,
   type Backup,
   backgrounds,
   words,
   snapshot,
+  targets,
 } from "../../domain/core";
 import { db, replace } from "../../data/db";
 import { resetBrowser } from "../../data/cloud";
 import { useData } from "../../app/context";
-import { base } from "../../app/navigation";
 import { synth } from "../../ui/speech";
 import { download, exportData } from "./export";
 import { forget } from "../talk/finished";
-import { changeWord } from "../../data/words";
 
 export function Preferences() {
   const { prefs: p, notes } = useData(),
@@ -43,12 +41,25 @@ export function Preferences() {
     <section className="detail">
       <article className="editor">
         <label>
-          Daily goal
+          New words a day
           <select
-            value={p.goal}
-            onChange={(e) => set({ goal: +e.target.value })}
+            value={targets(p).fresh}
+            onChange={(e) => set({ newGoal: +e.target.value })}
           >
             {[5, 10, 15, 20].map((n) => (
+              <option key={n} value={n}>
+                {n} words
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Reviews a day
+          <select
+            value={targets(p).review}
+            onChange={(e) => set({ reviewGoal: +e.target.value })}
+          >
+            {[10, 20, 30, 40].map((n) => (
               <option key={n} value={n}>
                 {n} words
               </option>
@@ -223,7 +234,7 @@ export function Preferences() {
                 if (confirm("Replace all records with this backup?")) {
                   try {
                     await replace(file);
-                    sessionStorage.removeItem("filters");
+                    sessionStorage.removeItem("notebook-view");
                     sessionStorage.removeItem("subset");
                     location.reload();
                   } catch {
@@ -247,7 +258,7 @@ export function Preferences() {
               try {
                 await resetBrowser();
                 forget();
-                sessionStorage.removeItem("filters");
+                sessionStorage.removeItem("notebook-view");
                 sessionStorage.removeItem("subset");
                 location.href = "#/practice";
                 location.reload();
@@ -259,22 +270,6 @@ export function Preferences() {
         >
           Reset data
         </button>
-      </article>
-      <article>
-        <h3>Removed words</h3>
-        {p.changes
-          .filter((c) => c.removed)
-          .map((c) => (
-            <button
-              key={c.id}
-              onClick={() => changeWord({ ...c, removed: false })}
-            >
-              Restore {c.target}
-            </button>
-          ))}
-        <a href={base + "credits.html"}>
-          Artwork credits <ChevronRight />
-        </a>
       </article>
     </section>
   );

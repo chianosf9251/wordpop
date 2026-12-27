@@ -59,9 +59,8 @@ test("diagnostic, notebook, progress, backup and retry", async ({
   await search.fill("hex key");
   await p.getByText("Allen wrench", { exact: true }).click();
   await p.getByLabel("Personal note").fill("private sample");
-  await p.getByText("← Notebook").click();
-  await btn("Saved").first().click();
-  await btn("Due now").first().click();
+  await p.getByRole("button", { name: "Back to Notebook" }).click();
+  await search.fill("no such word");
   await expect(p.getByText("0 words")).toBeVisible();
   await btn("Clear all").click();
   await btn("Top 20").click();
@@ -134,8 +133,13 @@ test("temporary mode if IndexedDB is disabled", async ({ page: p }) => {
 test("long series rounds and custom backup previews", async ({ page: p }) => {
   await p.goto("./#/notebook");
   await p.getByRole("button", { name: "House of Cards", exact: true }).click();
-  await p.getByText("Practice results").click();
-  await expect(p.getByText("Card 1 of 187")).toBeVisible();
+  // Nothing is in Learning yet; a ticked word can still be practised.
+  await expect(
+    p.getByRole("button", { name: "Practice learning words · 0" }),
+  ).toBeDisabled();
+  await p.getByLabel("Select abrasive").check();
+  await p.getByRole("button", { name: "Practice 1 selected" }).click();
+  await expect(p.getByText("Card 1 of 1")).toBeVisible();
   await expect(p.getByText("Fill in the blank")).toBeVisible();
   await p.getByRole("button", { name: "Letters" }).click();
   await p.getByLabel("Your answer").fill("abrasive");
@@ -264,11 +268,11 @@ test("Notebook returns to a word's row, but other visits start at the top", asyn
   const nav = p.getByRole("navigation", { name: "Main" });
   const at = () => p.evaluate(() => scrollY);
   const open = async () => {
-    await p.getByText("bargaining chip", { exact: true }).click();
+    await p.locator(".item b").nth(20).click();
     await expect(p.getByLabel("Personal note")).toBeVisible();
   };
   await open();
-  await p.getByText("← Notebook").click();
+  await p.getByRole("button", { name: "Back to Notebook" }).click();
   await expect.poll(at).toBeGreaterThan(300);
   await open();
   await nav.getByRole("link", { name: "Home" }).click();
@@ -473,4 +477,289 @@ test("Listen in a book uses the chosen speech rate", async ({ page: p }) => {
   expect(
     await p.evaluate(() => (window as unknown as { spoken: number }).spoken),
   ).toBeCloseTo(0.8);
+});
+test("reviewing due words is offered only between rounds", async ({
+  page: p,
+}) => {
+  await p.goto("./");
+  await p.getByLabel("Your answer").fill("colander");
+  await p.getByLabel("Your answer").press("Enter");
+  await expect(p.getByRole("button", { name: "Next" })).toBeVisible();
+  // Make the answered word due again, with the round still open.
+  await p.evaluate(async () => {
+    const open = indexedDB.open("wordpop-project-v1");
+    const db = await new Promise<IDBDatabase>((done) => {
+      open.onsuccess = () => done(open.result);
+    });
+    const table = db.transaction("cards", "readwrite");
+    const cards = table.objectStore("cards");
+    const read = cards.getAll();
+    read.onsuccess = () =>
+      read.result.forEach((card) => cards.put({ ...card, dueAt: 1 }));
+    await new Promise((done) => (table.oncomplete = done));
+    db.close();
+  });
+  await p.reload();
+  const review = p.getByRole("button", { name: /^Review due words/ });
+  await expect(p.getByText("1 due")).toBeVisible();
+  await expect(review).toHaveCount(0);
+  await p.getByRole("button", { name: "Next" }).click();
+  for (let i = 0; i < 9; i++) {
+    await p.getByRole("button", { name: "Skip" }).click();
+    await p.getByRole("button", { name: "Next" }).click();
+  }
+  await expect(p.getByText("Round complete")).toBeVisible();
+  await expect(review).toBeVisible();
+});
+test("a word's status and review date can be set by hand", async ({
+  page: p,
+}) => {
+  await p.goto("./#/notebook/wp001");
+  const state = p.getByLabel("Status"),
+    due = p.getByLabel("Next review");
+  await expect(state).toHaveValue("Newly discovered");
+  await expect(due).toHaveValue("");
+  await state.selectOption("Actively mastered");
+  await expect(due).not.toHaveValue("");
+  await due.fill("2030-05-06");
+  await p.waitForTimeout(500);
+  await p.reload();
+  await expect(state).toHaveValue("Actively mastered");
+  await expect(due).toHaveValue("2030-05-06");
+  p.once("dialog", (d) => d.accept());
+  await state.selectOption("Newly discovered");
+  await expect(due).toHaveValue("");
+});
+test("a word page steps through the Notebook list in its order", async ({
+  page: p,
+}) => {
+  await p.goto("./#/notebook");
+  await p.getByLabel("Search notebook").fill("colander");
+  await p.getByLabel("Search notebook").fill("");
+  const names = await p.locator(".item b").allInnerTexts();
+  await p.locator(".item a").nth(1).click();
+  const title = p.getByRole("heading", { level: 2 });
+  await expect(title).toHaveText(names[1]);
+  await p.getByRole("button", { name: "Next" }).click();
+  await expect(title).toHaveText(names[2]);
+  await p.getByRole("button", { name: "Previous" }).click();
+  await p.getByRole("button", { name: "Previous" }).click();
+  await expect(title).toHaveText(names[0]);
+  await expect(p.getByRole("button", { name: "Previous" })).toBeDisabled();
+  expect(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).toBe(true);
+});
+test("the Notebook lists new words first and mastered words last", async ({
+  page: p,
+}) => {
+  await p.goto("./#/notebook/wp001");
+  await p.getByLabel("Status").selectOption("Actively mastered");
+  await expect(p.getByLabel("Next review")).not.toHaveValue("");
+  await p.getByRole("button", { name: "Back to Notebook" }).click();
+  await expect(
+    p.getByRole("button", { name: "State, ascending" }),
+  ).toBeVisible();
+  await expect(p.locator(".item .chip").first()).toHaveText("Newly discovered");
+  const pages = p.getByRole("navigation", { name: "Pages" });
+  await pages.getByRole("button", { name: /^Page/ }).last().click();
+  const last = p.locator(".item").last();
+  await expect(last.locator("b")).toHaveText("colander");
+  await expect(last.locator(".chip")).toHaveText("Actively mastered");
+  // Pressing the heading again turns the list round.
+  await p.getByRole("button", { name: "State, ascending" }).click();
+  await expect(p.locator(".item b").first()).toHaveText("colander");
+  await p.getByRole("button", { name: "Word", exact: true }).click();
+  await p.getByRole("button", { name: "Word, ascending" }).click();
+  await expect(
+    p.getByRole("button", { name: "Word, descending" }),
+  ).toBeVisible();
+});
+test("the Notebook practises only the words being learned", async ({
+  page: p,
+}) => {
+  await p.goto("./#/notebook/wp001");
+  await p.getByLabel("Status").selectOption("Learning");
+  await expect(p.getByLabel("Next review")).not.toHaveValue("");
+  await p.getByRole("button", { name: "Back to Notebook" }).click();
+  await p.getByRole("button", { name: "Practice learning words · 1" }).click();
+  await expect(p.getByText("Card 1 of 1")).toBeVisible();
+});
+test("hovering an activity bar says how many words that day", async ({
+  page: p,
+}) => {
+  await p.goto("./");
+  await p.getByLabel("Your answer").fill("colander");
+  await p.getByLabel("Your answer").press("Enter");
+  await expect(p.getByRole("button", { name: "Next" })).toBeVisible();
+  await p.goto("./#/progress");
+  const bars = p.locator(".chart span");
+  await bars.last().hover();
+  await expect(p.locator(".chart p")).toContainText("1 word learned");
+  await bars.last().click();
+  const words = p.getByRole("region", { name: "Words that day" });
+  await expect(words.getByRole("link", { name: "colander" })).toBeVisible();
+  await bars.first().hover();
+  await expect(p.locator(".chart p")).toContainText("0 words learned");
+  expect(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).toBe(true);
+});
+test("the Notebook filters by state", async ({ page: p }) => {
+  await p.goto("./#/notebook/wp001");
+  await p.getByLabel("Status").selectOption("Familiar");
+  await expect(p.getByLabel("Next review")).not.toHaveValue("");
+  await p.getByRole("button", { name: "Back to Notebook" }).click();
+  await p.getByRole("button", { name: "Filters" }).click();
+  await p
+    .locator(".facets")
+    .getByRole("button", { name: "Familiar", exact: true })
+    .click();
+  await expect(p.getByText("1 words", { exact: true })).toBeVisible();
+});
+test("selected words can be marked and made favorites together", async ({
+  page: p,
+}) => {
+  await p.goto("./#/notebook");
+  // By word, so the two stay on the first page when their state changes.
+  await p.getByRole("button", { name: "Word", exact: true }).click();
+  await p.getByLabel("Select abrasive").check();
+  await p.getByLabel("Select adamant").check();
+  const bulk = p.getByRole("group", { name: "Selected words" });
+  await bulk.getByLabel("Mark as").selectOption("Learning");
+  await expect(p.locator('.chip[data-state="1"]')).toHaveCount(2);
+  await bulk.getByRole("button", { name: "Add to favorites" }).click();
+  await expect(p.getByRole("button", { name: "Unsave" })).toHaveCount(2);
+  await p.reload();
+  await expect(p.locator('.chip[data-state="1"]')).toHaveCount(2);
+  await expect(p.getByRole("button", { name: "Unsave" })).toHaveCount(2);
+});
+test("the Notebook starts a short round of new words", async ({ page: p }) => {
+  await p.goto("./#/notebook");
+  await p.getByRole("button", { name: "Practice new words · 10" }).click();
+  await expect(p.getByText("Card 1 of 10")).toBeVisible();
+  // A new word begins by choosing its meaning.
+  await expect(p.getByRole("heading", { name: /What does/ })).toBeVisible();
+});
+test("practice goes back to the page it was opened from", async ({
+  page: p,
+}) => {
+  await p.goto("./#/notebook");
+  await p.getByRole("button", { name: "Practice new words · 10" }).click();
+  await p.getByRole("button", { name: "Back to Notebook" }).click();
+  await expect(p.getByRole("heading", { name: "Notebook" })).toBeVisible();
+  await p.goto("./#/notebook/wp001");
+  await p.getByRole("button", { name: "Practice this" }).click();
+  await p.getByRole("button", { name: "Back to word" }).click();
+  await expect(p.getByRole("heading", { name: "colander" })).toBeVisible();
+});
+test("a typed review date is saved whole", async ({ page: p }) => {
+  await p.goto("./#/notebook/wp001");
+  await p.getByLabel("Status").selectOption("Familiar");
+  const due = p.getByLabel("Next review");
+  await expect(due).not.toHaveValue("");
+  const before = await due.inputValue();
+  // The second segment is the month or the day, depending on the locale.
+  await due.click({ position: { x: 20, y: 24 } });
+  await p.keyboard.press("ArrowRight");
+  await p.keyboard.type("1");
+  await p.waitForTimeout(400);
+  await p.keyboard.type("2");
+  await expect(due).toBeFocused();
+  const typed = await due.inputValue();
+  expect(typed).not.toBe(before);
+  expect(typed.split("-").slice(1)).toContain("12");
+  await p.keyboard.press("Enter");
+  await p.waitForTimeout(400);
+  await p.reload();
+  await expect(p.getByLabel("Next review")).toHaveValue(typed);
+});
+test("clearing a schedule on a word's page asks first", async ({ page: p }) => {
+  await p.goto("./#/notebook/wp001");
+  const status = p.getByLabel("Status");
+  await status.selectOption("Familiar");
+  await expect(status).toHaveValue("Familiar");
+  p.once("dialog", (d) => d.dismiss());
+  await status.selectOption("Newly discovered");
+  await expect(status).toHaveValue("Familiar");
+});
+test("the Notebook keeps its place and ticks across practice", async ({
+  page: p,
+}) => {
+  await p.goto("./#/notebook");
+  await p.getByLabel("Select aisle seat").check();
+  const practise = p.getByRole("button", { name: "Practice 1 selected" });
+  await practise.scrollIntoViewIfNeeded();
+  const y = await p.evaluate(() => scrollY);
+  await practise.click();
+  await p.getByRole("button", { name: "Back to Notebook" }).click();
+  await expect(p.getByLabel("Select aisle seat")).toBeChecked();
+  await expect.poll(() => p.evaluate(() => scrollY)).toBeGreaterThan(y - 200);
+});
+test("a later day's practice of a learned word counts as a review", async ({
+  page: p,
+}) => {
+  await p.goto("./");
+  await p.getByLabel("Your answer").fill("colander");
+  await p.getByLabel("Your answer").press("Enter");
+  await expect(p.getByRole("button", { name: "Next" })).toBeVisible();
+  // Add the same answer a day earlier, so today's is a review.
+  await p.evaluate(async () => {
+    const open = indexedDB.open("wordpop-project-v1");
+    const db = await new Promise<IDBDatabase>((done) => {
+      open.onsuccess = () => done(open.result);
+    });
+    const tx = db.transaction("attempts", "readwrite");
+    const table = tx.objectStore("attempts");
+    const read = table.getAll();
+    read.onsuccess = () => {
+      const [a] = read.result;
+      const at = a.at - 86_400_000;
+      const studyDay = new Intl.DateTimeFormat("en-CA", {
+        timeZone: a.timezone,
+      }).format(at);
+      const id = crypto.randomUUID();
+      table.put({ ...a, id, sessionId: id, at, studyDay });
+    };
+    await new Promise((done) => (tx.oncomplete = done));
+  });
+  await p.goto("./#/progress");
+  await p.reload();
+  const bars = p.locator(".chart span");
+  await bars.last().click();
+  await expect(bars.last()).toHaveAttribute(
+    "aria-label",
+    /0 words learned, 1 reviewed/,
+  );
+  const day = p.getByRole("region", { name: "Words that day" });
+  await expect(day.getByText("Reviewed · 1")).toBeVisible();
+  await expect(day.getByRole("link", { name: "colander" })).toBeVisible();
+});
+test("bulk import suggests the categories that match", async ({ page: p }) => {
+  await p.goto("./#/notebook/import");
+  const box = p.getByLabel("Category for all words");
+  await box.pressSequentially("kitc");
+  const matches = p.getByRole("group", { name: "Matching categories" });
+  await matches.getByRole("button", { name: "Kitchen" }).click();
+  await expect(box).toHaveValue("Kitchen");
+  await expect(matches).toBeHidden();
+});
+test("the notebook lists 25 words a page", async ({ page: p }) => {
+  await p.goto("./#/notebook");
+  const rows = p.locator(".list .item");
+  await expect(rows).toHaveCount(25);
+  const first = await rows.first().innerText();
+  const pages = p.getByRole("navigation", { name: "Pages" });
+  await pages.getByRole("button", { name: "Next" }).click();
+  await expect(rows.first()).not.toHaveText(first);
+  // Opening a word and coming back keeps the page.
+  await rows.first().getByRole("link").click();
+  await p.getByRole("button", { name: "Back to Notebook" }).click();
+  await expect(
+    pages.getByRole("button", { name: "Page 2", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  // A new search starts from the first page.
+  await p.getByLabel("Search notebook").fill("colander");
+  await expect(rows).toHaveCount(1);
+  await expect(pages).toBeHidden();
 });

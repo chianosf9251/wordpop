@@ -54,7 +54,7 @@ export function Editor({ w, close }: { w?: Word; close: () => void }) {
           }
           try {
             await changeWord(c);
-            sessionStorage.removeItem("filters");
+            sessionStorage.removeItem("notebook-view");
             sessionStorage.removeItem("subset");
             close();
             go("notebook/" + c.id);

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360"><defs><linearGradient id="wood"><stop offset="0" stop-color="#d9a25f"/><stop offset=".45" stop-color="#efc487"/><stop offset="1" stop-color="#cf9552"/></linearGradient></defs>
+<g stroke="#293854" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="240" cy="318" rx="190" ry="14" fill="#23375116" stroke="none"/>
+<path d="M62 262v22q0 16 20 16h316q20 0 20-16v-22z" fill="#a96f38"/>
+<path d="M104 92h272q18 0 21 17l21 153q3 20-20 20H82q-23 0-20-20l21-153q3-17 21-17z" fill="url(#wood)"/>
+<rect x="208" y="108" width="64" height="18" rx="9" fill="#7c4f28"/>
+<path d="M100 150q90-10 150 2t132-4M92 196q70 12 140 0t156 6M86 244q96-12 170 0t136-4" fill="none" stroke="#b9803f" stroke-width="3"/>
+<g fill="#fff6ee"><ellipse cx="156" cy="190" rx="34" ry="22"/><ellipse cx="178" cy="224" rx="34" ry="22"/></g>
+<g fill="none" stroke="#a55a8c" stroke-width="3"><ellipse cx="156" cy="190" rx="23" ry="13"/><ellipse cx="156" cy="190" rx="11" ry="5"/><ellipse cx="178" cy="224" rx="23" ry="13"/><ellipse cx="178" cy="224" rx="11" ry="5"/></g>
+<path d="M238 232L352 160q16-8 20 6q-10 40-58 62q-36 14-76 4z" fill="#e6eef2"/>
+<path d="M352 160l40-24q14-7 20 4t-6 19l-37 22z" fill="#3b4a6b"/>
+</g></svg>

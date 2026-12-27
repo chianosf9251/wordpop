@@ -31,7 +31,6 @@ import {
   importCsv,
   init,
   load,
-  markEasy,
   replace,
 } from "../src/data/db";
 import { changeWord } from "../src/data/words";
@@ -160,15 +159,6 @@ it("grades a meaning choice by ID and keeps it out of recall cards", async () =>
   expect(recalled).toMatchObject({ skill: "recall", result: "Target" });
   expect(await db.cards.count()).toBe(1);
 });
-it("reschedules a recall marked easy", async () => {
-  await begin(["wp001"], "Custom");
-  const event = await answer("colander", now);
-  const before = (await db.cards.get("wp001"))!.dueAt;
-  await markEasy(event.id);
-  expect((await db.cards.get("wp001"))!.dueAt).toBeGreaterThan(before);
-  expect((await load()).attempts[0].easy).toBe(true);
-});
-
 it("round-trips words, notes and edits through CSV without overwriting", async () => {
   const custom = {
     id: crypto.randomUUID(),

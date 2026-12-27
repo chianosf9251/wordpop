@@ -26,7 +26,7 @@ We copy no branding, layout, text or media.
 
 ## Where we start
 
-The existing Wordpop app already has: 287 entries (100 with original artwork or photos, 187 *House of Cards* context cards), typed recall with hints, fixed-interval review, a searchable notebook with bulk import, progress screen, JSON backup, optional Supabase sync.
+The existing Wordpop app already has: 287 entries (100 with original artwork, 187 *House of Cards* context cards), typed recall with hints, fixed-interval review, a searchable notebook with bulk import, progress screen, JSON backup, optional Supabase sync.
 
 Gaps: no FSRS, one mastery value per word, no AI, no speaking, no transcript import, no offline page load (no service worker), and whole-snapshot sync.
 

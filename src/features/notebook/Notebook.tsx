@@ -1,11 +1,28 @@
-import { source, status, statuses } from "../../domain/status";
+import { dueAfter, source, status, statuses } from "../../domain/status";
+import { edit, setPlan } from "../../data/db";
 import { useState, useEffect, useRef } from "react";
-import { BookOpen, SlidersHorizontal, Search, Plus, X } from "lucide-react";
-import { words, find, topics, rank } from "../../domain/core";
+import {
+  ArrowDown,
+  ArrowUp,
+  BookOpen,
+  SlidersHorizontal,
+  Search,
+  Plus,
+  X,
+} from "lucide-react";
+import {
+  words,
+  find,
+  topics,
+  rank,
+  type Plan,
+  type Word,
+} from "../../domain/core";
 import { queue } from "../../domain/exercises";
+import { NEW_PER_ROUND } from "../../domain/plan";
 import { useData } from "../../app/context";
 import { base, go } from "../../app/navigation";
-import { date } from "../../ui/format";
+import { dayOf } from "../../ui/format";
 import { HeartButton } from "../../ui/HeartButton";
 import { start } from "../practice/round";
 import { types } from "./types";
@@ -15,24 +32,52 @@ import { Detail } from "./Detail";
 
 export const blank = {
   q: "",
-  sort: "A–Z",
+  sort: "State",
+  desc: false,
+  page: 0,
   facets: {} as Record<string, string[]>,
 };
+const PER_PAGE = 25;
+/** The first, the last and the current page's neighbours; null is a gap. */
+function numbers(page: number, count: number) {
+  const shown = [...Array(count).keys()].filter(
+    (n) => n === 0 || n === count - 1 || Math.abs(n - page) <= 1,
+  );
+  return shown.flatMap((n, i) => (i && n - shown[i - 1] > 1 ? [null, n] : [n]));
+}
+/** The list's columns, each of which sorts it. */
+const columns = [
+  "Word",
+  "Type",
+  "Situation",
+  "State",
+  "Added",
+  "Next review",
+  "Recall",
+];
+
 export function Notebook({ id }: { id?: string }) {
-  const { notes, cards, recognition, attempts, prefs } = useData();
+  const { notes, cards, recognition, prefs } = useData();
   const [filter, F] = useState<typeof blank>(
-      () => JSON.parse(sessionStorage.getItem("filters") || "null") || blank,
+      () =>
+        JSON.parse(sessionStorage.getItem("notebook-view") || "null") || blank,
     ),
     [subset, S] = useState<string[] | null>(() =>
       JSON.parse(sessionStorage.getItem("subset") || "null"),
     ),
-    [chosen, C] = useState<string[]>([]),
+    [chosen, C] = useState<string[]>(() =>
+      JSON.parse(sessionStorage.getItem("chosen") || "[]"),
+    ),
     [expanded, B] = useState(false),
-    [hide, H] = useState(false);
+    [busy, U] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLElement>(null);
   useEffect(() => {
-    sessionStorage.setItem("filters", JSON.stringify(filter));
+    sessionStorage.setItem("notebook-view", JSON.stringify(filter));
   }, [filter]);
+  useEffect(() => {
+    sessionStorage.setItem("chosen", JSON.stringify(chosen));
+  }, [chosen]);
   useEffect(() => {
     if (id) return;
     // Coming back from a word returns to its row, once.
@@ -64,23 +109,20 @@ export function Notebook({ id }: { id?: string }) {
   if (id === "new") return <Editor close={() => go("notebook")} />;
   if (id && words.some((w) => w.id === id))
     return <Detail key={id} w={find(id)} />;
-  const { q, sort, facets } = filter;
-  const tags = [...new Set(words.flatMap((w) => w.tags))];
+  const { q, sort, desc, facets } = filter;
   const options: Record<string, string[]> = {
+    State: [...statuses],
     Category: topics,
-    Tags: tags,
     Type: types,
     "Estimated level": ["A2", "B1", "B2", "C1", "C2"],
-    Media: ["Photo", "Animation", "Illustration", "Context"],
-    Status: statuses,
     Source: ["Everyday", "House of Cards", "Added by me"],
     Added: ["Past 7 days", "Past 30 days"],
   };
-  const flags = ["Saved", "Due now", "Has notes", "Missed", "Challenge"];
+  const refine = (next: Partial<typeof blank>) =>
+    F({ ...filter, ...next, page: 0 });
   function toggle(k: string, v: string) {
     const old = facets[k] || [];
-    F({
-      ...filter,
+    refine({
       facets: {
         ...facets,
         [k]: old.includes(v) ? old.filter((x) => x !== v) : [...old, v],
@@ -93,13 +135,31 @@ export function Notebook({ id }: { id?: string }) {
     sessionStorage.removeItem("subset");
     C([]);
   }
-  const missed = (id: string) =>
-    attempts.filter((a) => a.wordId === id && a.result === "Miss").length;
   const score = (id: string) => {
     const c = cards.get(id);
     return c?.firstCount ? c.correctCount / c.firstCount : 2;
   };
   const queued = queue(cards, recognition);
+  type Row = { w: Word; due?: number };
+  const value = ({ w, due }: Row): string | number | undefined => {
+    if (sort === "Word") return w.target;
+    if (sort === "Type") return w.type;
+    if (sort === "Situation") return w.topic;
+    if (sort === "Next review") return due;
+    if (sort === "Added") return w.addedAt;
+    if (sort === "Recall") return score(w.id) > 1 ? undefined : score(w.id);
+    return statuses.indexOf(status(cards.get(w.id), recognition.get(w.id)));
+  };
+  /** A word with nothing in the column stays last in either direction. */
+  const order = (a: Row, b: Row) => {
+    const x = value(a),
+      y = value(b);
+    if (x === undefined || y === undefined)
+      return Number(x === undefined) - Number(y === undefined);
+    const by =
+      typeof x === "string" ? x.localeCompare(String(y)) : x - Number(y);
+    return desc ? -by : by;
+  };
   const matches = words
     .map((w) => {
       const c = cards.get(w.id),
@@ -111,8 +171,7 @@ export function Notebook({ id }: { id?: string }) {
         Tags: w.tags,
         Type: [w.type],
         "Estimated level": w.cefr ? [w.cefr] : [],
-        Media: [w.media.kind],
-        Status: [
+        State: [
           status(c, recognition.get(w.id)),
           ...(due! <= Date.now() ? ["Needs review"] : []),
         ],
@@ -120,13 +179,6 @@ export function Notebook({ id }: { id?: string }) {
         Added: [7, 30]
           .filter((d) => w.addedAt! > Date.now() - d * 86_400_000)
           .map((d) => "Past " + d + " days"),
-      };
-      const checks: Record<string, boolean> = {
-        Saved: !!n?.saved,
-        "Due now": due! <= Date.now(),
-        "Has notes": !!n?.note,
-        Missed: !!missed(w.id),
-        Challenge: n?.challenge ?? !!w.zhHint,
       };
       return {
         w,
@@ -138,30 +190,63 @@ export function Notebook({ id }: { id?: string }) {
           r < 4 &&
           Object.entries(facets).every(
             ([k, vs]) =>
-              !vs.length ||
-              (fields[k] ? vs.some((v) => fields[k].includes(v)) : checks[k]),
+              !vs.length || !fields[k] || vs.some((v) => fields[k].includes(v)),
           ),
       };
     })
     .filter((x) => x.ok)
     .sort(
       (a, b) =>
-        a.r - b.r ||
-        (sort === "Earliest due"
-          ? (a.due ?? Infinity) - (b.due ?? Infinity)
-          : sort === "Most missed"
-            ? missed(b.w.id) - missed(a.w.id)
-            : sort === "Recently studied"
-              ? (b.c?.lastAt || 0) - (a.c?.lastAt || 0)
-              : sort === "Recently added"
-                ? (b.w.addedAt || 0) - (a.w.addedAt || 0)
-                : sort === "Lowest accuracy"
-                  ? score(a.w.id) - score(b.w.id)
-                  : 0) ||
-        a.w.target.localeCompare(b.w.target),
+        a.r - b.r || order(a, b) || a.w.target.localeCompare(b.w.target),
     );
   const ids = matches.map((x) => x.w.id),
-    selected = ids.filter((x) => chosen.includes(x));
+    selected = ids.filter((x) => chosen.includes(x)),
+    // A round of new words is as short as one started from Learn.
+    fresh = ids
+      .filter(
+        (x) => status(cards.get(x), recognition.get(x)) === "Newly discovered",
+      )
+      .slice(0, NEW_PER_ROUND),
+    learning = ids.filter(
+      (x) => status(cards.get(x), recognition.get(x)) === "Learning",
+    );
+  // A view saved before there were pages has no page number.
+  const pages = Math.max(1, Math.ceil(matches.length / PER_PAGE)),
+    page = Math.min(filter.page || 0, pages - 1);
+  function turn(to: number) {
+    F({ ...filter, page: to });
+    list.current?.scrollIntoView();
+  }
+  const favorite = selected.every((x) => notes.get(x)?.saved);
+  async function each(change: (id: string) => Promise<unknown>) {
+    U(true);
+    try {
+      for (const x of selected) await change(x);
+    } catch {
+      alert("Some words were not saved. Try again.");
+    } finally {
+      U(false);
+    }
+  }
+  /** Practise, then come back to the same place in the list. */
+  function practise(list: string[], mode?: "Daily") {
+    sessionStorage.setItem("scroll", String(scrollY));
+    start(list, mode);
+  }
+  function mark(to: Plan["status"]) {
+    if (
+      to === "Newly discovered" &&
+      !confirm(
+        `Clear the review schedule of ${selected.length} selected? Their history stays.`,
+      )
+    )
+      return;
+    each(async (x) => {
+      // A word already there keeps its review date.
+      if (status(cards.get(x), recognition.get(x)) !== to)
+        await setPlan(x, to, dueAfter(to, Date.now()));
+    });
+  }
   return (
     <>
       <div className="between">
@@ -184,8 +269,7 @@ export function Notebook({ id }: { id?: string }) {
               key={x}
               aria-pressed={!!facets.Tags?.includes(x)}
               onClick={() =>
-                F({
-                  ...filter,
+                refine({
                   facets: {
                     ...facets,
                     Tags: facets.Tags?.includes(x) ? [] : [x],
@@ -206,13 +290,10 @@ export function Notebook({ id }: { id?: string }) {
           aria-label="Search notebook"
           value={q}
           placeholder="Search words, examples, tags or notes…"
-          onChange={(e) => F({ ...filter, q: e.target.value })}
+          onChange={(e) => refine({ q: e.target.value })}
         />
         {q && (
-          <button
-            aria-label="Clear search"
-            onClick={() => F({ ...filter, q: "" })}
-          >
+          <button aria-label="Clear search" onClick={() => refine({ q: "" })}>
             <X />
           </button>
         )}
@@ -221,22 +302,8 @@ export function Notebook({ id }: { id?: string }) {
           Filters
         </button>
       </div>
-      <div className="row">
-        {flags.map((x) => (
-          <button
-            key={x}
-            aria-pressed={!!facets[x]?.length}
-            onClick={() => toggle(x, x)}
-          >
-            {x}
-          </button>
-        ))}
-        <button aria-pressed={hide} onClick={() => H(!hide)}>
-          Hide English
-        </button>
-      </div>
       {expanded && (
-        <article>
+        <article className="facets">
           {Object.entries(options).map(([k, vs]) => (
             <div className="row" key={k}>
               <b>{k}</b>
@@ -273,80 +340,152 @@ export function Notebook({ id }: { id?: string }) {
       </div>
       <div className="between toolbar">
         <b aria-live="polite">{ids.length} words</b>
-        <select
-          aria-label="Sort"
-          value={sort}
-          onChange={(e) => F({ ...filter, sort: e.target.value })}
-        >
-          {[
-            "A–Z",
-            "Earliest due",
-            "Most missed",
-            "Recently studied",
-            "Lowest accuracy",
-            "Recently added",
-          ].map((x) => (
-            <option key={x}>{x}</option>
-          ))}
-        </select>
+        {!selected.length && (
+          <button
+            className="primary"
+            disabled={!fresh.length}
+            onClick={() => practise(fresh, "Daily")}
+          >
+            Practice new words · {fresh.length}
+          </button>
+        )}
         <button
           className="primary"
-          disabled={!ids.length}
-          onClick={() => start(selected.length ? selected : ids)}
+          disabled={!selected.length && !learning.length}
+          onClick={() => practise(selected.length ? selected : learning)}
         >
-          Practice {selected.length || "results"}
+          {selected.length
+            ? `Practice ${selected.length} selected`
+            : `Practice learning words · ${learning.length}`}
         </button>
       </div>
+      {selected.length > 0 && (
+        <div className="row bulk" role="group" aria-label="Selected words">
+          <b>{selected.length} selected</b>
+          <select
+            aria-label="Mark as"
+            disabled={busy}
+            value=""
+            onChange={(e) => mark(e.target.value as Plan["status"])}
+          >
+            <option value="" disabled>
+              Mark as…
+            </option>
+            {statuses.slice(0, 4).map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </select>
+          <button
+            disabled={busy}
+            onClick={() => each((x) => edit(x, { saved: !favorite }))}
+          >
+            {favorite ? "Remove from favorites" : "Add to favorites"}
+          </button>
+          <button onClick={() => C([])}>Clear selection</button>
+        </div>
+      )}
       {!ids.length ? (
         <p>No matches. Try clearing your filters.</p>
       ) : (
-        <article className="list">
+        <article className="list" ref={list}>
           <div className="columns">
-            <span>Word</span>
-            <span>Type</span>
-            <span>Situation</span>
-            <span>State</span>
-            <span>Next review</span>
-            <span>Recall</span>
-          </div>
-          {matches.map(({ w, c, due }) => (
-            <div className="item" key={w.id}>
-              <input
-                aria-label={"Select " + (hide ? w.id : w.target)}
-                type="checkbox"
-                checked={chosen.includes(w.id)}
-                onChange={(e) =>
-                  C(
-                    e.target.checked
-                      ? [...chosen, w.id]
-                      : chosen.filter((x) => x !== w.id),
-                  )
+            {columns.map((name) => (
+              <button
+                key={name}
+                aria-pressed={sort === name}
+                aria-label={
+                  sort === name
+                    ? `${name}, ${desc ? "descending" : "ascending"}`
+                    : name
                 }
-              />
-              <a
-                href={"#/notebook/" + w.id}
                 onClick={() =>
-                  sessionStorage.setItem("scroll", String(scrollY))
+                  refine({ sort: name, desc: sort === name && !desc })
                 }
               >
-                {w.media.path ? (
-                  <img alt="" loading="lazy" src={base + w.media.poster} />
-                ) : (
-                  <BookOpen />
-                )}
-                <b>{hide ? "Reveal" : w.target}</b>
-                <span>{w.type}</span>
-                <span>{w.topic}</span>
-                <span>{status(c, recognition.get(w.id))}</span>
-                <span>{due ? date(due, prefs) : "—"}</span>
-                <span>
-                  {score(w.id) > 1 ? "—" : Math.round(score(w.id) * 100) + "%"}
-                </span>
-              </a>
-              <HeartButton id={w.id} />
-            </div>
-          ))}
+                {name}
+                {sort === name && (desc ? <ArrowDown /> : <ArrowUp />)}
+              </button>
+            ))}
+          </div>
+          {matches
+            .slice(page * PER_PAGE, (page + 1) * PER_PAGE)
+            .map(({ w, c, due }) => (
+              <div className="item" key={w.id}>
+                <input
+                  aria-label={"Select " + w.target}
+                  type="checkbox"
+                  checked={chosen.includes(w.id)}
+                  onChange={(e) =>
+                    C(
+                      e.target.checked
+                        ? [...chosen, w.id]
+                        : chosen.filter((x) => x !== w.id),
+                    )
+                  }
+                />
+                <a
+                  href={"#/notebook/" + w.id}
+                  onClick={() => {
+                    sessionStorage.setItem("scroll", String(scrollY));
+                    // The word page steps through the list as it was here.
+                    sessionStorage.setItem("order", JSON.stringify(ids));
+                  }}
+                >
+                  {w.media.path ? (
+                    <img alt="" loading="lazy" src={base + w.media.poster} />
+                  ) : (
+                    <BookOpen />
+                  )}
+                  <b>{w.target}</b>
+                  <span>{w.type}</span>
+                  <span>{w.topic}</span>
+                  <span>
+                    <em
+                      className="chip"
+                      data-state={statuses.indexOf(
+                        status(c, recognition.get(w.id)),
+                      )}
+                    >
+                      {status(c, recognition.get(w.id))}
+                    </em>
+                  </span>
+                  <span>{w.addedAt ? dayOf(w.addedAt, prefs) : "—"}</span>
+                  <span>{due ? dayOf(due, prefs) : "—"}</span>
+                  <span>
+                    {score(w.id) > 1
+                      ? "—"
+                      : Math.round(score(w.id) * 100) + "%"}
+                  </span>
+                </a>
+                <HeartButton id={w.id} />
+              </div>
+            ))}
         </article>
+      )}
+      {pages > 1 && (
+        <nav className="row pages" aria-label="Pages">
+          <button disabled={!page} onClick={() => turn(page - 1)}>
+            Previous
+          </button>
+          {numbers(page, pages).map((n, i) =>
+            n === null ? (
+              <span key={"gap" + i}>…</span>
+            ) : (
+              <button
+                key={n}
+                aria-label={"Page " + (n + 1)}
+                aria-current={n === page ? "page" : undefined}
+                className={n === page ? "primary" : undefined}
+                onClick={() => turn(n)}
+              >
+                {n + 1}
+              </button>
+            ),
+          )}
+          <button disabled={page === pages - 1} onClick={() => turn(page + 1)}>
+            Next
+          </button>
+        </nav>
       )}
     </>
   );

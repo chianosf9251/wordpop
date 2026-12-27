@@ -8,6 +8,15 @@ export const statuses = [
   "Needs review",
 ];
 
+/** When a word marked by hand comes up again; a new word has no date. */
+const wait: Record<string, number> = {
+  Learning: 1,
+  Familiar: 11,
+  "Actively mastered": 46,
+};
+export const dueAfter = (status: string, now: number) =>
+  wait[status] ? now + wait[status] * 86_400_000 : 0;
+
 export function status(recall?: Card, recognition?: Card) {
   if (!recall && !recognition) return "Newly discovered";
   if (state(recall) === "Mastered") return "Actively mastered";

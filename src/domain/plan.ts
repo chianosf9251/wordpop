@@ -1,7 +1,7 @@
 import { type Attempt, type Card, type Word } from "./core";
 import { skillOf } from "./scheduling";
 
-export const NEW_PER_ROUND = 8;
+export const NEW_PER_ROUND = 10;
 
 /** Words never tried in either skill. */
 export const unseen = (pool: Word[], queue: Map<string, Card>) =>

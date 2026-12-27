@@ -141,6 +141,7 @@ export function buildExercise(
           : "What would you say?",
       sentence:
         !label || needsSentence.has(w.id) ? w.exampleTemplate : undefined,
+      definition: w.definition,
     };
   }
   // Text cards alternate between the sentence and the bare definition.

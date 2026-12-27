@@ -21,8 +21,8 @@ export async function start(
   go("practice");
   window.scrollTo(0, 0);
 }
-export const startReview = (
-  queued: Map<string, Card>,
-  first: Attempt[],
-  goal: number,
-) => start(select(words, queued, first, Date.now(), goal, "Review"), "Review");
+export const startReview = (queued: Map<string, Card>, first: Attempt[]) =>
+  start(
+    select(words, queued, first, Date.now(), { fresh: 0, review: 0 }, "Review"),
+    "Review",
+  );

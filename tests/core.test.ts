@@ -13,9 +13,13 @@ import {
   state,
   diagnostic,
   words,
+  norm,
   type Attempt,
   type Backup,
   defaults,
+  refresh,
+  UNDATED,
+  targets,
 } from "../src/domain/core";
 import { replay, schedule, SCHEDULER } from "../src/domain/scheduling";
 import {
@@ -142,15 +146,22 @@ it("counts daily activity and streak separately from first attempts", () => {
     ],
     "2026-03-09",
   );
-  expect([m.count, m.first.length, m.streak]).toEqual([0, 3, 2]);
+  expect([m.fresh + m.reviewed, m.first.length, m.streak]).toEqual([0, 3, 2]);
 });
 it("rotates fresh topics without duplicates", () => {
-  expect(select([], new Map(), [], at, 10, "Daily")).toEqual([]);
+  expect(
+    select([], new Map(), [], at, { fresh: 10, review: 20 }, "Daily"),
+  ).toEqual([]);
   expect(
     new Set(
-      select(words.slice(0, 100), new Map(), [], at, 10, "Daily").map(
-        (id) => find(id).topic,
-      ),
+      select(
+        words.slice(0, 100),
+        new Map(),
+        [],
+        at,
+        { fresh: 10, review: 20 },
+        "Daily",
+      ).map((id) => find(id).topic),
     ).size,
   ).toBe(10);
 });
@@ -179,8 +190,8 @@ it("commits once, resumes feedback and rejects destructive malformed imports", a
   expect((await backup()).cards).toEqual(b.cards);
 });
 
-import { parseVocabulary } from "../src/domain/bulk";
-import { importWords } from "../src/data/db";
+import { parseVocabulary, plainCase } from "../src/domain/bulk";
+import { importWords, lowerImports } from "../src/data/db";
 it("parses GPT tables and lists, skips comparison tables and templates examples", () => {
   const { rows } = parseVocabulary(
     [
@@ -355,4 +366,188 @@ it("reset clears this browser without deleting the cloud copy", async () => {
   const merged = mergeSnapshots(cloudSnapshot(await backup()), remote);
   expect(merged.notebook[0].note).toBe("keep me");
   vi.restoreAllMocks();
+});
+
+it("keeps a status set by hand through replay, and practice builds on it", () => {
+  const plan = {
+    status: "Actively mastered" as const,
+    dueAt: 5_000,
+    at: 1_000,
+  };
+  const plans = new Map([["wp001", [plan]]]);
+  const set = replay([], "recall", plans).get("wp001")!;
+  expect([state(set), set.dueAt]).toEqual(["Mastered", 5_000]);
+  const miss = {
+    id: crypto.randomUUID(),
+    wordId: "wp001",
+    sessionId: crypto.randomUUID(),
+    position: 0,
+    tryNo: 1,
+    at: 2_000,
+    studyDay: "1970-01-01",
+    timezone: "UTC",
+    result: "Miss" as const,
+    hintKinds: [],
+    elapsedActiveMs: null,
+    mode: "Daily" as const,
+    schedulerEligible: true,
+    catalogVersion: 1 as const,
+    gradingVersion: 1 as const,
+  };
+  expect(state(replay([miss], "recall", plans).get("wp001"))).toBe("Learning");
+  // An answer from before the change does not undo it.
+  const earlier = { ...miss, at: 500 };
+  expect(state(replay([earlier], "recall", plans).get("wp001"))).toBe(
+    "Mastered",
+  );
+  const fresh = new Map([
+    ["wp001", [{ ...plan, status: "Newly discovered" as const }]],
+  ]);
+  expect(replay([earlier], "recall", fresh).size).toBe(0);
+});
+
+it("keeps every change by hand, so a later one does not undo an earlier", () => {
+  const reset = { status: "Newly discovered" as const, dueAt: 0, at: 2_000 };
+  const again = { status: "Learning" as const, dueAt: 9_000, at: 3_000 };
+  const before = { ...a, id: crypto.randomUUID(), at: 1_000 };
+  const card = replay(
+    [before],
+    "recall",
+    new Map([["wp001", [again, reset]]]),
+  ).get("wp001")!;
+  // The answer from before the reset is not counted again.
+  expect([state(card), card.firstCount]).toEqual(["Learning", 0]);
+});
+
+it("syncs to the latest change by hand, whichever entry was edited last", async () => {
+  await init();
+  const base = await backup();
+  const note = { wordId: "wp001", saved: false, note: "", ambiguous: false };
+  const older = { status: "Learning" as const, dueAt: 5_000, at: 1_000 };
+  const newer = { status: "Familiar" as const, dueAt: 9_000, at: 2_000 };
+  const merged = mergeSnapshots(
+    { ...base, notebook: [{ ...note, plan: [older], updatedAt: 9_000 }] },
+    { ...base, notebook: [{ ...note, plan: newer, updatedAt: 3_000 }] },
+    base,
+  );
+  expect(merged.notebook[0].plan).toEqual([older, newer]);
+  expect(merged.cards.find((c) => c.wordId === "wp001")?.dueAt).toBe(9_000);
+});
+
+it("never shows an accepted answer inside a description", () => {
+  const leaks = words.filter((w) =>
+    [...w.acceptedForms, ...w.aliases].some((t) =>
+      (" " + norm(w.definition) + " ").includes(" " + norm(t) + " "),
+    ),
+  );
+  expect(leaks.map((w) => w.id + " " + w.target)).toEqual([]);
+});
+
+it("reads a row as data even when it sounds like a header", () => {
+  const { rows } = parseVocabulary(
+    [
+      "| Word | Type | English definition | 中文 | Example |",
+      "| --- | --- | --- | --- | --- |",
+      "| Cook up | Phrase | To invent an excuse. | 編造 | They tried to cook up an explanation. |",
+      "| Parole | Noun | Release before a sentence is completed. | 假釋 | He got parole. |",
+    ].join("\n"),
+  );
+  expect(rows.map((r) => [r.target, r.type, r.zhHint])).toEqual([
+    ["cook up", "Phrase", "編造"],
+    ["parole", "Noun", "假釋"],
+  ]);
+});
+
+it("lowercases list entries, keeping names and sentences with I", () => {
+  expect(plainCase("Silver lining", "The silver lining was clear.")).toBe(
+    "silver lining",
+  );
+  expect(plainCase("Samarium", "Samarium is used in magnets.")).toBe(
+    "samarium",
+  );
+  expect(plainCase("Monday", "See you on Monday.")).toBe("Monday");
+  expect(plainCase("PAC")).toBe("PAC");
+  expect(plainCase("House Speaker")).toBe("House Speaker");
+  expect(plainCase("I'm down")).toBe("I'm down");
+});
+
+it("lowercases words that were imported with capitals, once", async () => {
+  await init();
+  const row = parseVocabulary("- dummy — a dummy definition").rows[0];
+  const own = {
+    ...row,
+    target: "Stockpile dummy",
+    id: crypto.randomUUID(),
+    topic: "Case test",
+    aliases: [],
+    removed: false,
+  };
+  await importWords([own]);
+  await lowerImports();
+  const prefs = await db.settings.get("prefs");
+  expect(prefs?.changes?.find((c) => c.id === own.id)?.target).toBe(
+    "stockpile dummy",
+  );
+});
+
+it("dates a word that has no date", () => {
+  refresh([]);
+  expect(words.every((w) => w.addedAt === UNDATED)).toBe(true);
+});
+
+it("counts a day's new words apart from its reviews", () => {
+  const tried = (wordId: string, studyDay: string) =>
+    ({ wordId, studyDay, result: "Target" }) as Attempt;
+  const day = metrics(
+    [
+      tried("a", "2026-12-27"),
+      tried("a", "2026-12-28"),
+      tried("b", "2026-12-28"),
+      tried("b", "2026-12-28"),
+    ],
+    "2026-12-28",
+  );
+  expect([day.fresh, day.reviewed]).toEqual([1, 1]);
+  expect(targets({})).toEqual({ fresh: 10, review: 20 });
+});
+
+it("dates a built-in word wherever it is read", () => {
+  refresh([]);
+  expect(find(words[0].id).addedAt).toBe(UNDATED);
+});
+it("counts a skipped or hand-marked word as a review", () => {
+  const tried = (wordId: string, studyDay: string, result = "Target") =>
+    ({ wordId, studyDay, result, at: 10 }) as Attempt;
+  const marked = (wordId: string, at: number) => ({
+    wordId,
+    saved: false,
+    note: "",
+    ambiguous: false,
+    updatedAt: at,
+    plan: { status: "Familiar" as const, dueAt: 0, at },
+  });
+  const day = metrics(
+    [
+      tried("skipped", "2026-12-27", "Skip"),
+      tried("skipped", "2026-12-28"),
+      tried("marked", "2026-12-28"),
+      tried("later", "2026-12-28"),
+    ],
+    "2026-12-28",
+    [marked("marked", 5), marked("later", 20)],
+  );
+  expect([day.fresh, day.reviewed]).toEqual([1, 2]);
+});
+it("reads a second table that follows without a blank line", () => {
+  const { rows } = parseVocabulary(
+    [
+      "| Word | Meaning |",
+      "| --- | --- |",
+      "| caucus | a group of legislators |",
+      "| Word | Meaning |",
+      "| --- | --- |",
+      "| quorum | the fewest members who can vote |",
+    ].join("\n"),
+  );
+  expect(rows.map((r) => r.target)).toEqual(["caucus", "quorum"]);
 });

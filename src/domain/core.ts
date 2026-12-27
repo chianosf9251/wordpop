@@ -4,7 +4,9 @@ import { z } from "zod";
 import series from "../content/series.json";
 import expansion from "../content/expansion.json";
 // IDs of the entries shipped with the app.
-const curated = new Set([...seed, ...series, ...expansion].map((w) => w.id));
+export const curated = new Set(
+  [...seed, ...series, ...expansion].map((w) => w.id),
+);
 export const editable = z.object({
   id: z.string().refine((x) => curated.has(x) || z.uuid().safeParse(x).success),
   target: z.string().trim().min(1).max(120),
@@ -32,6 +34,8 @@ export type Word = Omit<(typeof seed)[number], "zhHint"> & {
 export const words: Word[] = [];
 export const topics: string[] = [];
 const index = new Map<string, Word>();
+/** Words from before dates were kept count as added on December 27, 2026. */
+export const UNDATED = Date.UTC(2026, 11, 27, 12);
 export function refresh(changes: Change[]) {
   index.clear();
   for (const w of seed) index.set(w.id, { ...w, tags: ["Everyday"] });
@@ -66,6 +70,8 @@ export function refresh(changes: Change[]) {
     else add(c);
   }
   const removed = new Set(changes.filter((c) => c.removed).map((c) => c.id));
+  for (const [id, w] of index)
+    if (!w.addedAt) index.set(id, { ...w, addedAt: UNDATED });
   words.splice(
     0,
     words.length,
@@ -184,6 +190,7 @@ const attempt = z.object({
   catalogVersion: version,
   gradingVersion: version,
   skill: z.enum(["recognition", "recall"]).optional(),
+  // Set by an earlier "That was easy" button; kept so those schedules hold.
   easy: z.boolean().optional(),
 });
 const card = z.object({
@@ -206,6 +213,17 @@ const card = z.object({
   scheduledDays: num.optional(),
   reviewedAt: num.optional(),
 });
+/** A status and review date the learner set by hand, and when. */
+const plan = z.object({
+  status: z.enum([
+    "Newly discovered",
+    "Learning",
+    "Familiar",
+    "Actively mastered",
+  ]),
+  dueAt: num,
+  at: num,
+});
 const entry = z.object({
   wordId: id,
   saved: z.boolean(),
@@ -213,6 +231,8 @@ const entry = z.object({
   challenge: z.boolean().optional(),
   ambiguous: z.boolean(),
   example: z.string().max(500).optional(),
+  // Every change by hand, oldest first. A lone one is from an earlier build.
+  plan: z.union([plan, z.array(plan)]).optional(),
   updatedAt: num,
 });
 const unique = (xs: string[]) => new Set(xs).size === xs.length;
@@ -242,7 +262,10 @@ export const backgrounds = [
 const settings = z.object({
   changes: z.array(editable).default([]),
   key: z.literal("prefs"),
+  // The single goal of earlier versions; kept so old backups still load.
   goal: num.refine((n) => [5, 10, 15, 20].includes(n)),
+  newGoal: num.max(100).optional(),
+  reviewGoal: num.max(100).optional(),
   theme: z.enum(["light", "dark", "system"]),
   // Absent means mist.
   background: z.enum(backgrounds).optional(),
@@ -260,6 +283,7 @@ export type Attempt = z.infer<typeof attempt>;
 export type Card = z.infer<typeof card>;
 export type Skill = NonNullable<Attempt["skill"]>;
 export type Entry = z.infer<typeof entry>;
+export type Plan = z.infer<typeof plan>;
 export type Session = z.infer<typeof session>;
 export type Prefs = z.infer<typeof settings>;
 export const defaults: Prefs = {
@@ -323,11 +347,20 @@ export const snapshot = z
     );
   });
 export type Backup = z.infer<typeof snapshot>;
+/** New words and reviews aimed for each day. */
+export const targets = (p: Pick<Prefs, "newGoal" | "reviewGoal">) => ({
+  fresh: p.newGoal ?? 10,
+  review: p.reviewGoal ?? 20,
+});
 export const state = (c?: Card) =>
   !c ? "Unseen" : !c.stage ? "Learning" : c.stage < 4 ? "Review" : "Mastered";
 export const eligible = (mode: Mode, now: number, c?: Card) =>
   !["Retry", "Saved"].includes(mode) && (!c || c.dueAt <= now);
-export function metrics(attempts: Attempt[], today: string) {
+export function metrics(
+  attempts: Attempt[],
+  today: string,
+  notes: Iterable<Entry> = [],
+) {
   const activity = new Map<string, Set<string>>(),
     seen = new Set<string>();
   const first = attempts.filter((a) => {
@@ -349,7 +382,33 @@ export function metrics(attempts: Attempt[], today: string) {
     streak++;
     d = d.minus({ days: 1 });
   }
-  return { first, activity, streak, count: activity.get(today)?.size || 0 };
+  // A word studied today is a review if it was tried on an earlier day, even
+  // skipped, or had been given a status by hand. Otherwise it is new.
+  const earlier = new Set(
+      attempts.filter((a) => a.studyDay < today).map((a) => a.wordId),
+    ),
+    began = new Map<string, number>();
+  for (const a of attempts)
+    if (a.studyDay === today && a.result !== "Skip")
+      began.set(a.wordId, Math.min(a.at, began.get(a.wordId) ?? a.at));
+  for (const n of notes)
+    if (
+      [n.plan ?? []]
+        .flat()
+        .some(
+          (p) => p.status !== "Newly discovered" && p.at < began.get(n.wordId)!,
+        )
+    )
+      earlier.add(n.wordId);
+  const studied = [...(activity.get(today) || [])];
+  const reviewed = studied.filter((id) => earlier.has(id)).length;
+  return {
+    first,
+    activity,
+    streak,
+    fresh: studied.length - reviewed,
+    reviewed,
+  };
 }
 export const accuracy = (a: Attempt[], comm = false) =>
   a.filter((x) => x.result === "Target" || (comm && x.result === "Alternative"))
@@ -359,7 +418,7 @@ export function select(
   cards: Map<string, Card>,
   first: Attempt[],
   now: number,
-  goal: number,
+  left: { fresh: number; review: number },
   mode: Mode,
 ) {
   const c = (w: Word) => cards.get(w.id)!;
@@ -390,7 +449,7 @@ export function select(
   )
     .flat()
     .filter(Boolean);
-  return [...due.splice(0, Math.ceil(goal * 0.6)), ...fresh, ...due]
-    .slice(0, goal)
-    .map((w) => w.id);
+  return [...due.slice(0, left.review), ...fresh.slice(0, left.fresh)].map(
+    (w) => w.id,
+  );
 }

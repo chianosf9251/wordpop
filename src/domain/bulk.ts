@@ -6,8 +6,13 @@ export type ImportRow = Pick<
 >;
 type Field = "target" | "definition" | "zhHint" | "type" | "example" | "ignore";
 
+/** A column name is short; a definition or an example is a sentence. */
+const label = (value: string) =>
+  value.length <= 40 && !/[.!?。！？]$/.test(value);
+
 function header(value: string): Field {
   const key = value.toLowerCase().trim();
+  if (!label(key)) return "ignore";
   if (
     /^(word|term|expression|phrase|vocabulary|headword)(\s*\/\s*expression)?$/.test(
       key,
@@ -31,6 +36,19 @@ function clean(value: string) {
     .trim()
     .replace(/\*\*|\x60/g, "")
     .trim();
+}
+
+/**
+ * A list often capitalises every entry. Lower the first letter to match the
+ * other words, unless it is a name: more capitals, or one inside its example.
+ */
+export function plainCase(target: string, example = "") {
+  if (!/^\p{Lu}[^\p{Lu}]+$/u.test(target) || /^I\b/.test(target)) return target;
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const named = new RegExp("[^.!?\\s]\\s+[\"'“‘]?" + escaped, "u");
+  return named.test(example)
+    ? target
+    : target[0].toLowerCase() + target.slice(1);
 }
 
 function template(target: string, example: string) {
@@ -83,7 +101,11 @@ export function parseVocabulary(input: string) {
         .map(clean);
       if (cells.every((cell) => /^:?-{2,}:?$/.test(cell))) continue;
       const fields = cells.map(header);
+      // Only a table's first row can name its columns. A later row may well
+      // read "Phrase" and mention an "explanation".
+      // Unless it is nothing but column names: a second table's header.
       if (
+        (!columns || fields.every((f, i) => f !== "ignore" || !cells[i])) &&
         fields.includes("target") &&
         fields.some((f) => f !== "target" && f !== "ignore")
       ) {
@@ -92,7 +114,8 @@ export function parseVocabulary(input: string) {
         continue;
       }
       if (
-        /word a|word b|original spelling|correct spelling/i.test(
+        cells.every(label) &&
+        /\b(word a|word b|original spelling|correct spelling)\b/i.test(
           cells.join(" "),
         )
       ) {
@@ -112,6 +135,9 @@ export function parseVocabulary(input: string) {
         if (field !== "ignore") values[field as Field] = cells[i] || "";
       });
     } else {
+      // Ordinary text ends the table before it.
+      columns = null;
+      skipTable = false;
       const match = line.match(
         /^(?:[-*+]\s+|\d+[.)]\s+)?(.+?)\s*(?::\s+|\s+[–—-]\s+)(.+)$/,
       );
@@ -126,8 +152,11 @@ export function parseVocabulary(input: string) {
       values = { target: clean(match[1]), definition: clean(match[2]) };
     }
     const useful = /★/.test(values.target || "");
-    const target = (values.target || "").replace(/★/g, "").trim();
     const example = values.example || "";
+    const target = plainCase(
+      (values.target || "").replace(/★/g, "").trim(),
+      example,
+    );
     const definition =
       values.definition ||
       (example &&

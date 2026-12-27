@@ -8,6 +8,7 @@ import {
   metrics,
   accuracy,
   results,
+  targets,
 } from "../../domain/core";
 import { queue } from "../../domain/exercises";
 import { begin } from "../../data/db";
@@ -18,6 +19,29 @@ import { start, startReview } from "./round";
 import { dueWords } from "../../domain/plan";
 import { Question } from "./Question";
 
+const pages: Record<string, string> = {
+  home: "Home",
+  learn: "Learn",
+  notebook: "Notebook",
+  read: "Read",
+  talk: "conversation",
+  progress: "Progress",
+  settings: "Settings",
+};
+
+/** The page practice was opened from; Learn if it was opened directly. */
+function cameFrom() {
+  const hash = sessionStorage.getItem("from");
+  if (hash === null) return { path: "learn", name: "Learn" };
+  const path = hash.replace(/^#\//, "") || "home";
+  const [route, id] = path.split("/");
+  // Adding or importing is left behind; the list is the place to return to.
+  if (id === "new" || id === "import")
+    return { path: "notebook", name: "Notebook" };
+  if (route === "notebook" && id) return { path, name: "word" };
+  return { path, name: pages[route] || "Home" };
+}
+
 export function Practice() {
   const { s, prefs, attempts, notes, ...data } = useData(),
     [show, toggle] = useState(false),
@@ -25,7 +49,17 @@ export function Practice() {
     [topic, T] = useState(""),
     [type, Y] = useState("");
   const cards = queue(data.cards, data.recognition);
-  const { first, count } = metrics(attempts, today(prefs)),
+  const back = cameFrom();
+  const { first, fresh, reviewed } = metrics(
+      attempts,
+      today(prefs),
+      notes.values(),
+    ),
+    goal = targets(prefs),
+    left = {
+      fresh: Math.max(0, goal.fresh - fresh),
+      review: Math.max(0, goal.review - reviewed),
+    },
     round = attempts.filter((a) => a.sessionId === s?.id),
     now = Date.now();
   const due = dueWords(words, cards, now),
@@ -42,14 +76,12 @@ export function Practice() {
       .filter((a) => a.studyDay === today(prefs) && a.result !== "Skip")
       .map((a) => a.wordId),
   );
-  const remaining =
-    mode === "Daily" ? Math.max(0, prefs.goal - count) : prefs.goal;
   const ids = select(
     pool.filter((w) => mode !== "Daily" || !studied.has(w.id)),
     cards,
     first,
     now,
-    remaining,
+    left,
     mode,
   );
   const upcoming = pool
@@ -60,9 +92,9 @@ export function Practice() {
   return (
     <section className="practice">
       {/* The round stays saved; Continue on Home resumes it. */}
-      <button onClick={() => go("learn")}>
+      <button onClick={() => go(back.path)}>
         <ArrowLeft />
-        Back to Learn
+        Back to {back.name}
       </button>
       <div className="between heading">
         <div>
@@ -72,7 +104,8 @@ export function Practice() {
         </div>
         <div className="row">
           <b>
-            <Target /> Today {count}/{prefs.goal}
+            <Target /> Today: new {fresh}/{goal.fresh}, review {reviewed}/
+            {goal.review}
           </b>
           <small>
             <Clock /> {due.length} due
@@ -151,7 +184,7 @@ export function Practice() {
           </button>
           {!ids.length && (
             <p>
-              {count >= prefs.goal && mode === "Daily"
+              {!left.fresh && !left.review && mode === "Daily"
                 ? "Daily goal reached."
                 : "No matches ready."}{" "}
               {Number.isFinite(upcoming) &&
@@ -208,9 +241,10 @@ export function Practice() {
       ) : (
         <h2>Choose your next round</h2>
       )}
-      {due.length > 0 && (
-        <button onClick={() => startReview(cards, first, prefs.goal)}>
-          Continue reviews · {due.length}
+      {/* Starting it closes the round in progress, so not offered during one. */}
+      {due.length > 0 && (!s || s.phase === "summary") && (
+        <button onClick={() => startReview(cards, first)}>
+          Review due words · {due.length}
         </button>
       )}
     </section>

@@ -1,5 +1,5 @@
 import { DateTime } from "luxon";
-import { find, metrics, words } from "../../domain/core";
+import { find, metrics, words, targets } from "../../domain/core";
 import { queue } from "../../domain/exercises";
 import {
   categories,
@@ -33,11 +33,16 @@ function Words({ title, ids }: { title: string; ids: string[] }) {
 }
 
 export function Home() {
-  const { s, prefs, attempts, cards, recognition } = useData();
+  const { s, prefs, attempts, cards, recognition, notes } = useData();
   const queued = queue(cards, recognition),
     now = Date.now(),
     date = today(prefs),
-    { first, count, streak, activity } = metrics(attempts, date),
+    { first, fresh, reviewed, streak, activity } = metrics(
+      attempts,
+      date,
+      notes.values(),
+    ),
+    goal = targets(prefs),
     due = dueWords(words, queued, now).length,
     active = s && s.phase !== "summary" ? s : undefined;
   const week = Array.from({ length: 7 }, (_, i) => {
@@ -64,7 +69,7 @@ export function Home() {
           ) : due ? (
             <button
               className="primary"
-              onClick={() => startReview(queued, first, prefs.goal)}
+              onClick={() => startReview(queued, first)}
             >
               Start review
             </button>
@@ -97,8 +102,8 @@ export function Home() {
       <section>
         <h2>This week</h2>
         <p>
-          Today: {count} of {prefs.goal} words. Streak: {streak}{" "}
-          {streak === 1 ? "day" : "days"}.
+          Today: {fresh} of {goal.fresh} new words, {reviewed} of {goal.review}{" "}
+          reviews. Streak: {streak} {streak === 1 ? "day" : "days"}.
         </p>
         <div
           className="week"

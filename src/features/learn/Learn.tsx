@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { words } from "../../domain/core";
+import { words, targets } from "../../domain/core";
 import { queue } from "../../domain/exercises";
 import { categories, dueWords, NEW_PER_ROUND } from "../../domain/plan";
 import { useData } from "../../app/context";
@@ -110,7 +110,7 @@ export function Learn({ tab, topic }: { tab?: string; topic?: string }) {
               ? "Someone speaks, you answer with your words. This does not change your review schedule."
               : `Each round introduces up to ${NEW_PER_ROUND} new words.`}
           </p>
-          {!talking && due > prefs.goal * 2 && (
+          {!talking && due > targets(prefs).review * 2 && (
             <p role="status">
               {due} words are waiting for review. Clearing them first will help
               you keep what you learn.

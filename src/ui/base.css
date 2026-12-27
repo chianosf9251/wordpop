@@ -416,7 +416,7 @@ h2 {
 .item a,
 .columns {
   display: grid;
-  grid-template-columns: 48px 1.4fr 0.75fr 1.4fr 0.75fr 1fr 0.5fr;
+  grid-template-columns: 48px 1.3fr 0.7fr 1.3fr 1fr 0.9fr 0.9fr 0.5fr;
   gap: 12px;
   flex: 1;
 }
@@ -487,12 +487,48 @@ h2 {
   align-items: end;
   gap: 3px;
   border-bottom: 1px solid var(--line);
-  margin-top: 20px;
+  margin-top: 44px;
+  position: relative;
 }
-.chart div {
-  background: var(--primary);
-  border-radius: 4px 4px 0 0;
+.chart span {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
   flex: 1;
+}
+/* Each bar is a day: words learned below, words reviewed stacked above. */
+.chart i,
+.legend i {
+  width: 100%;
+  background: var(--primary);
+}
+.chart i.review,
+.legend i.review {
+  background: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.chart span {
+  cursor: pointer;
+}
+.chart span:hover,
+.chart span:focus-visible,
+.chart span[aria-pressed="true"] {
+  background: var(--line);
+}
+.chart p {
+  position: absolute;
+  bottom: 100%;
+  margin: 0 0 6px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
 }
 .topic {
   width: 100%;
@@ -535,12 +571,6 @@ article > a {
   .quiz .media img + img {
     position: static;
     width: 50%;
-  }
-  .quiz .media img[src$=".jpg"] {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    top: 0;
   }
   .practice {
     margin-top: 5vh;
@@ -889,6 +919,7 @@ article > a {
   margin-top: 9px;
 }
 
+.quiz:has(> [role="status"]:only-child),
 .quiz:has(> .choices:only-child) {
   display: block;
 }

@@ -117,15 +117,15 @@
     ],
     "promptKind": "label",
     "media": {
-      "path": "media/wp004.jpg",
-      "kind": "Photo",
-      "author": "Donovan Govan.",
-      "source": "https://commons.wikimedia.org/wiki/File:Chopping_Board.jpg",
-      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "modifications": "Scaled JPEG",
-      "width": 900,
-      "height": 630,
-      "poster": "media/wp004.jpg",
+      "path": "media/wp004.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp004.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp004.svg",
       "description": "A flat kitchen surface for chopping food"
     }
   },
@@ -1379,7 +1379,7 @@
     ],
     "exampleTemplate": "Let's ___ the meeting five minutes early.",
     "zhHint": null,
-    "definition": "Bring an activity to an end",
+    "definition": "Bring an activity to a close",
     "collocation": "wrap up a meeting",
     "second": "We should wrap up by noon.",
     "contrast": "",
@@ -1402,7 +1402,7 @@
       "width": 480,
       "height": 360,
       "poster": "media/wp040.svg",
-      "description": "Bring an activity to an end"
+      "description": "Bring an activity to a close"
     }
   },
   {
@@ -1659,7 +1659,7 @@
     ],
     "exampleTemplate": "Can you ___ my package on your way home?",
     "zhHint": null,
-    "definition": "Collect something from a location",
+    "definition": "Go and get something that is waiting for you",
     "collocation": "pick up an order",
     "second": "I'll pick up the tickets tomorrow.",
     "contrast": "",
@@ -1682,7 +1682,7 @@
       "width": 480,
       "height": 360,
       "poster": "media/wp048.svg",
-      "description": "Collect something from a location"
+      "description": "Go and get something that is waiting for you"
     }
   },
   {
@@ -2173,15 +2173,15 @@
     ],
     "promptKind": "label",
     "media": {
-      "path": "media/wp062.jpg",
-      "kind": "Photo",
-      "author": "Matias Garabedian from Montreal, Canada",
-      "source": "https://commons.wikimedia.org/wiki/File:Broadway_%289075158922%29.jpg",
-      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "modifications": "Scaled JPEG",
-      "width": 770,
-      "height": 514,
-      "poster": "media/wp062.jpg",
+      "path": "media/wp062.svg",
+      "kind": "Illustration",
+      "author": "Wordpop",
+      "source": "/media/wp062.svg",
+      "license": "CC0-1.0",
+      "modifications": "Original",
+      "width": 480,
+      "height": 360,
+      "poster": "media/wp062.svg",
       "description": "A marked place to walk across a road"
     }
   },

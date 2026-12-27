@@ -8,7 +8,7 @@ Learn has two tabs over the same categories. **Words** starts a round of new wor
 
 - A dropdown narrows both tabs to one part of the day, the same as the category colors: food (red), home (teal), out and about (yellow), work and study (purple), everything else (green). The choice lasts until the browser tab is closed.
 - A search box finds conversations by title, setting, speaker or category.
-- The practice screen has **Back to Learn**. The round stays open: Review or Home's Continue returns to it, while picking a category starts a new one.
+- The practice screen has a **Back** button that returns to the page you opened it from, such as Learn, the Notebook or a word. The round stays open: Review or Home's Continue returns to it, while picking a category starts a new one.
 
 ## Conversations
 
@@ -27,13 +27,26 @@ Separate from Learn, Read holds three US public-domain books (Daddy-Long-Legs, P
 
 ## Study
 
-Start with a ten-card diagnostic. Afterwards the app opens on Home, which offers the next step; Learn introduces up to eight new words from a category, and Review runs the practice screen. A new word in a Daily or Review round starts as a meaning choice (press 1–4), with the wrong meanings taken from the closest words by part of speech, topic and wording; recall unlocks once you recognise it. Recall uses a picture, a sentence with a blank, or the definition alone. Open Session to choose Daily, Review, Saved or Custom, a situation and a type. Starting another round closes the old queue and preserves its grades. Enter checks and then advances. Use Hint for meaning and spelling, or opt into separate Traditional Chinese hints. Speech is supplied by the browser. Flagged clues are saved in the notebook.
+Start with a ten-card diagnostic. Afterwards the app opens on Home, which offers the next step; Learn introduces up to ten new words from a category, and Review runs the practice screen. A new word in a Daily or Review round starts as a meaning choice (press 1–4), with the wrong meanings taken from the closest words by part of speech, topic and wording; recall unlocks once you recognise it. Recall uses a picture, a sentence with a blank, or the definition alone. The daily target is 10 new words and 20 reviews, both adjustable in Settings; a Daily round offers what is left of it, reviews first. A word tried before today (even skipped), or given a status by hand, counts as a review. Open Session to choose Daily, Review, Saved or Custom, a situation and a type. Starting another round closes the old queue and preserves its grades. Enter checks and then advances. Every typed question shows the description. **Review due words** is offered between rounds. Use Letters for spelling help, or opt into separate Traditional Chinese hints. Speech is supplied by the browser.
 
-The Notebook opens with all 557 entries. Everyday selects the original 100 and 270 text entries with pronunciation and estimated CEFR level (AI-drafted, not yet reviewed by a person). House of Cards selects 187 additional entries, including contrasts and a Top 20 subset. The two senses of curb and drizzle have separate IDs. New series words enter practice through explicit selection. Studied ones can return for review. Search with Cmd/Ctrl+K. Select rows or practice the matching set. Tags in Filters support multiple selections. Add word accepts comma-separated tags and a sentence with a single triple underscore. Open a word to edit, remove, take notes or toggle challenge. Restore removed words in Settings. Edits are browser-local until cloud sync is enabled. Renaming a target keeps its history but switches to a contextual prompt.
+### Notebook
+
+The Notebook opens with all 557 entries, 25 to a page, sorted by state from newly discovered to mastered, each state in its own colour. Its columns include the date each word was added (words from before dates were kept show Dec 27, 2026), the next review date and **Recall**, the share of first tries on which you typed the word unaided. Press a column heading to sort by it, and again to reverse.
+
+- **Narrowing the list:** search with Cmd/Ctrl+K; filter by state, category, type, estimated level, source or date added; or use the Everyday, House of Cards, Top 20, Useful and Spelling buttons.
+- **Practice:** practise ten of the matching new words, or the ones in Learning, or tick rows to practise those, mark them all with a state, or add them to favorites.
+- **A word's page:** its description with the Chinese hint, your own example sentence and note, status and next review date (both can be set by hand; later practice carries on from there), recent attempts, and Previous and Next through the list you opened it from. You can edit or remove it; a removed word cannot be brought back in the app.
+- **Adding words:** Add word accepts comma-separated tags and a sentence with a single triple underscore. Bulk import reads Markdown tables, tab-separated rows and word — meaning lists, suggests matching categories as you type, and lowercases an entry’s first letter unless it is a name.
+
+Everyday selects the original 100 and 270 text entries with pronunciation and estimated CEFR level (AI-drafted, not yet reviewed by a person). House of Cards selects 187 additional entries, including contrasts and a Top 20 subset. The two senses of curb and drizzle have separate IDs. New series words enter practice through explicit selection. Studied ones can return for review. Edits are browser-local until cloud sync is enabled. Renaming a target keeps its history but switches to a contextual prompt.
+
+### Progress
+
+The boxes show today's new words and reviews against your targets, the day streak, words due and mastered, and recall figures. The chart shows words learned (the day you first got them right) and reviewed for each day; click a bar to list that day's words.
 
 Dexie stores attempts, card projections, sessions, preferences (including local catalog overrides) and notebook records in IndexedDB. Reviews are scheduled with FSRS from the attempt log, aiming for 90% retention: a correct recall grows the interval, help grows it less, and a miss or skip comes back in ten minutes. A valid alternative does not change the memory estimate and is asked again. Cards saved by the old fixed intervals are recalculated on first load. Early, Saved and Retry rounds don't advance the schedule. The first eligible attempt per word and study day counts toward independent recall.
 
-The Notebook filters by status, source, date added, type and estimated level, and each word can hold your own example sentence. Settings offers light, dark or system theme and a choice of six soft background colors. It also exports and imports CSV; importing never overwrites your own edits or notes. After one online visit the app opens without a connection.
+Settings offers light, dark or system theme and a choice of six soft background colors. It also exports and imports CSV; importing never overwrites your own edits or notes. After one online visit the app opens without a connection.
 
 ## Words
 
@@ -63,9 +76,9 @@ Storage belongs to the browser profile and origin. Other projects on that origin
 
 ## Media coverage
 
-- wp001–wp100 each have local cues. 58 are still illustrations, 40 animated SVGs with separate before/after views, and two photographs (wp004 and wp062). No text-only fallback IDs in the original deck. Some illustrations are schematic and rely on sentence context.
+- wp001–wp100 each have local cues. 60 are still illustrations and 40 animated SVGs with separate before/after views. No text-only fallback IDs in the original deck. Some illustrations are schematic and rely on sentence context.
 - hc001–hc187, ex001–ex270 and custom entries are contextual text cards with definitions and sentence blanks. No show footage is used.
-- See [credits](public/credits.html) and [asset metadata](src/content/catalog.v1.json). Vector assets and stills are original CC0 drawings. The photographs retain their individual licenses.
+- See [credits](public/credits.html) and [asset metadata](src/content/catalog.v1.json). All artwork is original CC0 drawings.
 
 ## Development
 

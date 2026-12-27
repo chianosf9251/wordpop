@@ -69,3 +69,5 @@ learning_sessions 1─* attempts
 6. Keep the old table read-only until you approve removing it.
 
 The GPT function `wordpop_add_vocabulary` writes into the snapshot, so it must be rewritten for the new tables at the same step.
+
+The notebook entry’s `plan` field (the changes to status and review date made by hand) has no column in the relational schema yet. Add one before moving live data (milestone 1.4).

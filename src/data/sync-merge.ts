@@ -1,5 +1,5 @@
 import { type Backup, snapshot } from "../domain/core";
-import { replay } from "../domain/scheduling";
+import { changesOf, plansOf, replay } from "../domain/scheduling";
 
 // Postgres jsonb may return object fields in a different order.
 export function stable(value: unknown): string {
@@ -193,21 +193,32 @@ export function mergeSnapshots(
     bp?.changes || [],
     rp.changes,
   );
+  // Changes by hand are a history, like attempts: both devices' are kept, so
+  // the latest one decides.
+  const planned = [local, remote, ...(base ? [base] : [])].flatMap(
+    (b) => b.notebook,
+  );
+  const notes = keep(
+    notebook,
+    (v) => v.wordId,
+    ["example"],
+    local.notebook,
+    base?.notebook || [],
+    remote.notebook,
+  ).map((n) => {
+    const plan = changesOf(
+      ...planned.filter((x) => x.wordId === n.wordId).map((x) => x.plan),
+    );
+    return plan.length ? { ...n, plan } : n;
+  });
   return snapshot.parse(
     cloudSnapshot({
       ...local,
       settings: [prefs],
       sessions,
       attempts: restored,
-      notebook: keep(
-        notebook,
-        (v) => v.wordId,
-        ["example"],
-        local.notebook,
-        base?.notebook || [],
-        remote.notebook,
-      ),
-      cards: [...replay(restored).values()],
+      notebook: notes,
+      cards: [...replay(restored, "recall", plansOf(notes)).values()],
     }),
   );
 }
