@@ -1,3 +1,4 @@
+import { readWords } from "../domain/csv";
 import Dexie, { type Table } from "dexie";
 import {
   type Attempt,
@@ -12,11 +13,12 @@ import {
   defaults,
   grade,
   eligible,
-  schedule,
   day,
   find,
   snapshot,
-} from "./core";
+} from "../domain/core";
+import { SCHEDULER, replay, schedule, skillOf } from "../domain/scheduling";
+import { skillFor } from "../domain/exercises";
 export type SyncMetadata = { id: string; owner: string; baseline?: Backup };
 class Store extends Dexie {
   attempts!: Table<Attempt, string>;
@@ -49,6 +51,17 @@ export async function fallback() {
 }
 export async function init() {
   if (!(await db.settings.get("prefs"))) await db.settings.put(defaults);
+  await reschedule();
+}
+/** Replace cards saved by an older scheduler with a replay of the attempts. */
+export function reschedule() {
+  return db.transaction("rw", db.attempts, db.cards, async () => {
+    const stale = await db.cards
+      .filter((c) => c.scheduler !== SCHEDULER)
+      .count();
+    if (!stale) return;
+    await db.cards.bulkPut([...replay(await db.attempts.toArray()).values()]);
+  });
 }
 export async function load() {
   const [attempts, cards, notes, prefs, s] = await Promise.all([
@@ -62,6 +75,8 @@ export async function load() {
   return {
     attempts,
     cards: new Map(cards.map((c) => [c.wordId, c])),
+    // Recognition cards are not stored; the attempt log is their record.
+    recognition: replay(attempts, "recognition"),
     notes: new Map(notes.map((n) => [n.wordId, n])),
     prefs: prefs || defaults,
     s,
@@ -134,7 +149,11 @@ export function act(old: Session, a: Action, at = Date.now()) {
       const next = reduce(s, a, at);
       if (a.kind === "check") {
         const wordId = s.ids[s.position],
-          c = await db.cards.get(wordId),
+          recall = await db.cards.get(wordId),
+          history = await db.attempts.where("wordId").equals(wordId).toArray(),
+          recognition = replay(history, "recognition").get(wordId),
+          skill = skillFor(s, recall, recognition),
+          c = skill === "recall" ? recall : recognition,
           timezone = (await db.settings.get("prefs"))!.timezone,
           studyDay = day(at, timezone);
         const event: Attempt = {
@@ -146,21 +165,31 @@ export function act(old: Session, a: Action, at = Date.now()) {
           at,
           studyDay,
           timezone,
-          result: grade(find(wordId), a.answer, s.hints, a.skip),
+          // A meaning choice answers with the ID of the chosen definition.
+          result:
+            skill === "recognition"
+              ? a.skip
+                ? "Skip"
+                : a.answer === wordId
+                  ? "Target"
+                  : "Miss"
+              : grade(find(wordId), a.answer, s.hints, a.skip),
           hintKinds: s.hints,
           elapsedActiveMs: a.elapsed,
           mode: s.mode,
           schedulerEligible: eligible(s.mode, at, c),
           catalogVersion: 1,
           gradingVersion: 1,
+          skill,
         };
-        if (event.schedulerEligible) {
-          const prior = await db.attempts
-            .where("wordId")
-            .equals(wordId)
-            .filter((x) => x.schedulerEligible && x.studyDay === studyDay)
-            .count();
-          await db.cards.put(schedule(c, event, !prior));
+        if (event.schedulerEligible && skill === "recall") {
+          const first = !history.some(
+            (x) =>
+              x.schedulerEligible &&
+              x.studyDay === studyDay &&
+              skillOf(x) === "recall",
+          );
+          await db.cards.put(schedule(c, event, first));
         }
         await db.attempts.add(event);
       }
@@ -199,7 +228,9 @@ export const backup = () =>
 export function replace(raw?: unknown) {
   const b = raw === undefined ? null : snapshot.parse(raw);
   return db.transaction("rw", db.tables, async () => {
-    for (const t of db.tables.filter((t) => t.name !== "syncMeta")) {
+    // A reset also forgets the sync baseline, so the emptied tables are never
+    // merged into the account as deletions. A restore keeps it.
+    for (const t of db.tables.filter((t) => !b || t.name !== "syncMeta")) {
       await t.clear();
       if (b) await t.bulkAdd(b[t.name as "cards"]);
     }
@@ -208,7 +239,7 @@ export function replace(raw?: unknown) {
 }
 
 export async function importWords(entries: Change[]) {
-  const { editable, norm, words } = await import("./core");
+  const { editable, norm, words } = await import("../domain/core");
   const validated = entries.map((entry) => editable.parse(entry));
   return db.transaction("rw", db.settings, async () => {
     const prefs = (await db.settings.get("prefs"))!;
@@ -220,15 +251,81 @@ export async function importWords(entries: Change[]) {
         norm(entry.definition),
       ]);
     const existing = new Set(words.map(key));
-    const added = validated.filter((entry) => {
-      const signature = key(entry);
-      if (existing.has(signature)) return false;
-      existing.add(signature);
-      return true;
-    });
+    const added = validated
+      .filter((entry) => {
+        const signature = key(entry);
+        if (existing.has(signature)) return false;
+        existing.add(signature);
+        return true;
+      })
+      .map((entry) => ({ addedAt: Date.now(), ...entry }));
     await db.settings.update("prefs", {
       changes: [...(prefs.changes || []), ...added],
     });
     return { added: added.length, duplicates: validated.length - added.length };
+  });
+}
+
+/** The learner says a correct recall was easy; the word is rescheduled. */
+export const markEasy = (attemptId: string) =>
+  db.transaction("rw", db.attempts, db.cards, async () => {
+    const event = await db.attempts.get(attemptId);
+    if (!event || event.result !== "Target") return;
+    await db.attempts.put({ ...event, easy: true });
+    const history = await db.attempts
+      .where("wordId")
+      .equals(event.wordId)
+      .toArray();
+    const card = replay(history, skillOf(event)).get(event.wordId);
+    if (card && skillOf(event) === "recall") await db.cards.put(card);
+  });
+
+/**
+ * Merge a CSV export back in. Words you have edited or removed, and notes you
+ * have written, are never overwritten.
+ */
+export async function importCsv(text: string) {
+  const { rows, invalid } = readWords(text);
+  return db.transaction("rw", db.settings, db.notebook, async () => {
+    const prefs = (await db.settings.get("prefs"))!;
+    const changes = new Map((prefs.changes || []).map((c) => [c.id, c]));
+    refresh([...changes.values()]);
+    let added = 0,
+      updated = 0;
+    const fields = [
+      "target",
+      "topic",
+      "type",
+      "definition",
+      "exampleTemplate",
+      "zhHint",
+      "tags",
+      "aliases",
+    ] as const;
+    for (const { word, saved, note, example } of rows) {
+      const current = find(word.id);
+      if (!current) {
+        changes.set(word.id, { addedAt: Date.now(), ...word });
+        added++;
+      } else if (
+        !changes.has(word.id) &&
+        fields.some(
+          (f) => JSON.stringify(current[f]) !== JSON.stringify(word[f]),
+        )
+      ) {
+        changes.set(word.id, word);
+        updated++;
+      }
+      const entry = await db.notebook.get(word.id);
+      const fill = {
+        ...(saved && !entry?.saved && { saved }),
+        ...(note && !entry?.note && { note }),
+        ...(example && !entry?.example && { example }),
+      };
+      if (Object.keys(fill).length) await edit(word.id, fill);
+    }
+    await db.settings.update("prefs", { changes: [...changes.values()] });
+    refresh([...changes.values()]);
+    return { added, updated, invalid };
   });
 }

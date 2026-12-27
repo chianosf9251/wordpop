@@ -1,0 +1,229 @@
+/* The reading room: a page, a flashlight and a margin for meanings. */
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 56px 24px;
+}
+.shelf > h1,
+.shelf > p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.shelf > h1 + p {
+  margin-top: -36px;
+}
+/* Each cover stands on its own length of plank; together they make a shelf. */
+.shelf button.cover {
+  flex: 0 1 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 360px;
+  padding: var(--space-6) var(--space-4) var(--space-4) 28px;
+  border: 0;
+  border-radius: 3px 8px 8px 3px;
+  box-shadow:
+    inset 8px 0 0 rgb(0 0 0 / 18%),
+    inset 10px 0 0 rgb(255 255 255 / 12%);
+  font-size: 16px;
+  text-align: left;
+  transition:
+    translate 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    rotate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.shelf button.cover:nth-of-type(2) {
+  min-height: 330px;
+}
+.shelf button.cover::after {
+  inset: auto -13px -22px;
+  height: 22px;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(#8a5a33, #6f4424);
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 18%),
+    0 18px 24px -12px rgb(0 0 0 / 55%);
+}
+.shelf button.cover:hover {
+  translate: 0 -10px;
+  rotate: -1.5deg;
+}
+.cover strong {
+  font-size: 34px;
+  line-height: 1.02;
+}
+.cover small {
+  margin-top: auto;
+  color: inherit;
+  font-weight: 700;
+}
+.shelf > .note {
+  margin-top: -20px;
+}
+
+.reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: var(--space-4) var(--space-5);
+}
+.reader > header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.reader > header h1 {
+  margin: 0 auto 0 0;
+}
+.reader > header label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+main article.leaf {
+  --x: 50%;
+  --y: 200px;
+  position: relative;
+  isolation: isolate;
+  padding: var(--space-6) clamp(var(--space-4), 5vw, 64px);
+  border-radius: 3px 10px 10px 3px;
+  font:
+    19px/1.75 var(--book);
+  box-shadow:
+    -8px 0 0 -3px #e9dfcb,
+    -14px 0 0 -6px #dcd0b8,
+    0 30px 60px -20px rgb(0 0 0 / 80%);
+}
+.leaf > * {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+.leaf h2 {
+  font: 400 30px/1.15 var(--book);
+}
+.leaf p {
+  white-space: pre-line;
+}
+.leaf h2 + p::first-letter {
+  float: left;
+  margin: 0.08em 0.1em 0 0;
+  color: var(--teal);
+  font-size: 3.1em;
+  line-height: 0.8;
+}
+/* Page turns stay above the dusk so they can always be read. */
+.leaf > .row {
+  position: relative;
+  z-index: 3;
+}
+.leaf .row button {
+  font-family: var(--sans);
+}
+.leaf.lit .row button {
+  cursor: pointer;
+}
+.leaf .note a {
+  color: inherit;
+}
+/* The room is dark; the page is read by flashlight. */
+.leaf.lit::before,
+.leaf.lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.leaf.lit::before {
+  z-index: 1;
+  background: radial-gradient(
+    circle 210px at var(--x) var(--y),
+    rgb(255 196 84 / 30%),
+    transparent 70%
+  );
+  mix-blend-mode: multiply;
+}
+.leaf.lit::after {
+  z-index: 2;
+  background: #787eb4;
+  mix-blend-mode: multiply;
+  mask: radial-gradient(
+    circle 230px at var(--x) var(--y),
+    transparent 45%,
+    #000 100%
+  );
+}
+@media (hover: hover) {
+  .leaf.lit {
+    cursor: none;
+  }
+  .leaf.lit .word {
+    cursor: none;
+  }
+}
+.word {
+  cursor: help;
+  border-radius: 3px;
+  text-decoration: underline dotted 3px #d99a14;
+  text-underline-offset: 0.28em;
+}
+.word:hover,
+.word[aria-current="true"] {
+  background: rgb(242 182 49 / 50%);
+}
+
+.meaning {
+  position: sticky;
+  top: var(--space-5);
+  margin-top: var(--space-5);
+  min-height: 280px;
+  padding: var(--space-5);
+  border-radius: 6px;
+  rotate: 1.2deg;
+  box-shadow: 0 26px 46px -20px rgb(0 0 0 / 80%);
+}
+.meaning h2 {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.05;
+  color: var(--night);
+  overflow-wrap: anywhere;
+}
+.meaning .shut {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .reader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The margin becomes a slip that rises from the bottom. */
+  .meaning {
+    display: none;
+    position: fixed !important;
+    inset: auto var(--space-3) 84px;
+    z-index: 5;
+    min-height: 0;
+    rotate: none;
+    box-shadow: 0 8px 28px rgb(10 12 30 / 35%);
+  }
+  .meaning.open {
+    display: block;
+  }
+  .meaning .shut {
+    display: inline-flex;
+  }
+  .leaf {
+    grid-row: 2;
+  }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .meaning {
+    inset: auto var(--space-4) var(--space-4) auto;
+    width: 320px;
+  }
+}

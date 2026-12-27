@@ -2,13 +2,30 @@
 
 A local-first English practice app. React and strict TypeScript run under Vite at `/wordpop/`. Hash routes work on static hosting. The desktop study card pairs a large visual with a response panel. Phones stack the panels. Local practice works without an account. Optional Supabase cloud sync requires email sign-in.
 
+## Reading room
+Read holds three US public-domain books (Daddy-Long-Legs, Pygmalion, Democracy), split into chapters. Words from your list and a glossary are underlined; point at or tap one to see its meaning beside the page, hear it, or save it to the Notebook. The flashlight can be switched off. Books work offline after the app is cached. Glossary meanings are AI-drafted.
+
 ## Study
 
-Start with a ten-card diagnostic. Open Session to choose Daily, Review, Saved or Custom, a situation and a type. Starting another round closes the old queue and preserves its grades. Enter checks and then advances. Use Hint for meaning and spelling, or opt into separate Traditional Chinese hints. Speech is supplied by the browser. Flagged clues are saved in the notebook.
+Start with a ten-card diagnostic. Afterwards the app opens on Home, which offers the next step; Learn introduces up to eight new words from a category, and Review runs the practice screen. A new word in a Daily or Review round starts as a meaning choice (press 1–4); recall unlocks once you recognise it. Recall uses a picture, a sentence with a blank, or the definition alone. Open Session to choose Daily, Review, Saved or Custom, a situation and a type. Starting another round closes the old queue and preserves its grades. Enter checks and then advances. Use Hint for meaning and spelling, or opt into separate Traditional Chinese hints. Speech is supplied by the browser. Flagged clues are saved in the notebook.
 
-The Notebook opens with all 287 entries. Everyday selects the original 100. House of Cards selects 187 additional entries, including contrasts and a Top 20 subset. The two senses of curb and drizzle have separate IDs. New series words enter practice through explicit selection. Studied ones can return for review. Search with Cmd/Ctrl+K. Select rows or practice the matching set. Tags in Filters support multiple selections. Add word accepts comma-separated tags and a sentence with a single triple underscore. Open a word to edit, remove, take notes or toggle challenge. Restore removed words in Settings. Edits are browser-local until cloud sync is enabled. Renaming a target keeps its history but switches to a contextual prompt.
+The Notebook opens with all 557 entries. Everyday selects the original 100 and 270 text entries with pronunciation and estimated CEFR level (AI-drafted, not yet reviewed by a person). House of Cards selects 187 additional entries, including contrasts and a Top 20 subset. The two senses of curb and drizzle have separate IDs. New series words enter practice through explicit selection. Studied ones can return for review. Search with Cmd/Ctrl+K. Select rows or practice the matching set. Tags in Filters support multiple selections. Add word accepts comma-separated tags and a sentence with a single triple underscore. Open a word to edit, remove, take notes or toggle challenge. Restore removed words in Settings. Edits are browser-local until cloud sync is enabled. Renaming a target keeps its history but switches to a contextual prompt.
 
-Dexie stores attempts, card projections, sessions, preferences (including local catalog overrides) and notebook records in IndexedDB. Successful eligible recalls schedule 1, 3, 7, 14 and 30 local calendar days. Help or an alternative schedules tomorrow. Misses and skips retry after ten minutes. Early, Saved and Retry rounds don't advance the schedule. The first eligible attempt per word and study day counts toward independent recall.
+Dexie stores attempts, card projections, sessions, preferences (including local catalog overrides) and notebook records in IndexedDB. Reviews are scheduled with FSRS from the attempt log, aiming for 90% retention: a correct recall grows the interval, help grows it less, and a miss or skip comes back in ten minutes. A valid alternative does not change the memory estimate and is asked again. Cards saved by the old fixed intervals are recalculated on first load. Early, Saved and Retry rounds don't advance the schedule. The first eligible attempt per word and study day counts toward independent recall.
+
+The Notebook filters by status, source, date added, type and estimated level, and each word can hold your own example sentence. Settings offers light, dark or system theme and a choice of six soft background colors. It also exports and imports CSV; importing never overwrites your own edits or notes. After one online visit the app opens without a connection.
+
+## Words
+
+| File | IDs | Contents |
+|---|---|---|
+| `src/content/catalog.v1.json` | wp001–wp100 | Everyday objects and actions with pictures, in ten daily topics |
+| `src/content/series.json` | hc001–hc187 | *House of Cards* context cards |
+| `src/content/expansion.json` | ex001–ex270 | Everyday vocabulary and conversation phrases, text only |
+
+For conversation practice, open Learn and pick a daily topic: kitchen, laundry, repairs, campus, errands, restaurants, transit, travel, clothing or devices. Each has lines you would say or hear there, such as ordering or reporting a leak. “Research and lab talk” and “Conversational expressions” cover work and small talk. A topic introduces its picture words first, then its phrases. The phrases also accept other natural wordings, such as “can I have” for “can I get”: the app says it works too, leaves the schedule's memory estimate alone and asks again soon so you learn the stored phrase.
+
+After a release that adds words, reload the app on every device before syncing. An older copy does not recognise the new IDs.
 
 ## Cloud sync and GPT import
 
@@ -16,7 +33,7 @@ Sign in under Settings → Cloud sync using the same email on each device. Exist
 
 Supabase row-level security permits browser access to its own account only. The migration in `supabase/migrations` creates the versioned snapshot table and an administrator-only `wordpop_add_vocabulary` batch function. In Settings → Connect GPT to Wordpop, copy the personalized plugin setup prompt. Connect the Supabase and Plugin Creator connectors to create a personal Wordpop plugin. The function adds vocabulary to the signed-in account without exposing the server key to the frontend. The browser will pick up GPT-added entries during its next sync.
 
-The frontend includes only the project's public publishable API key. The free Supabase plan may pause the project after inactivity. The local cache remains available and sync can resume when the project is active. Sign-out retains offline data in the browser; a different account must use a different browser profile.
+The frontend includes only the project's public publishable API key. The free Supabase plan may pause the project after inactivity. The local cache remains available and sync can resume when the project is active. Sign-out retains offline data in the browser; a different account must use a different browser profile, or reset this one first. Settings → Reset data clears only this browser and signs it out. The account's cloud snapshot is kept and returns at the next sign-in.
 
 ## Backups
 
@@ -27,11 +44,11 @@ Storage belongs to the browser profile and origin. Other projects on that origin
 ## Media coverage
 
 - wp001–wp100 each have local cues. 58 are still illustrations, 40 animated SVGs with separate before/after views, and two photographs (wp004 and wp062). No text-only fallback IDs in the original deck. Some illustrations are schematic and rely on sentence context.
-- hc001–hc187 and custom entries are contextual text cards with definitions and sentence blanks. No show footage is used.
-- See [credits](public/credits.html) and [asset metadata](src/catalog.v1.json). Vector assets and stills are original CC0 drawings. The photographs retain their individual licenses.
+- hc001–hc187, ex001–ex270 and custom entries are contextual text cards with definitions and sentence blanks. No show footage is used.
+- See [credits](public/credits.html) and [asset metadata](src/content/catalog.v1.json). Vector assets and stills are original CC0 drawings. The photographs retain their individual licenses.
 
 ## Development
 
-Use the Node version in .nvmrc. Run `npm ci`, `npm run dev`, `npm run typecheck`, `npm run lint` (format check), `npm run validate:content`, `npm test`, `npm run build` and `npm run preview`. For browser coverage install `npx playwright install chromium webkit`, then run `npm run test:e2e` after building. The suite starts its own local preview.
+Use the Node version in .nvmrc. Run `npm ci`, `npm run dev`, `npm run typecheck`, `npm run lint` (format check), `npm run validate:content`, `npm test`, `npm run test:db` (needs a local Postgres; set `PG_BIN` if it is not Homebrew's version 18), `npm run build` and `npm run preview`. For browser coverage install `npx playwright install chromium webkit`, then run `npm run test:e2e` after building. The suite starts its own local preview.
 
 Pages builds on main or manual dispatch. To roll back, revert the application commit and redeploy while keeping database compatibility. Never clear browser storage as a deployment step.

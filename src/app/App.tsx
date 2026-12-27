@@ -1,0 +1,100 @@
+import { useState, useEffect } from "react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { Layers } from "lucide-react";
+import { Nav } from "./Nav";
+import { Home } from "../features/home/Home";
+import { Learn } from "../features/learn/Learn";
+import { Read } from "../features/read/Read";
+import { temporary, load } from "../data/db";
+import { CloudSync } from "../features/settings/CloudSync";
+import { Context } from "./context";
+import { synth } from "../ui/speech";
+import { Practice } from "../features/practice/Practice";
+import { Notebook } from "../features/notebook/Notebook";
+import { Progress } from "../features/progress/Progress";
+import { exportData } from "../features/settings/export";
+import { Preferences } from "../features/settings/Preferences";
+import css from "../ui/ui.module.css";
+
+export function App() {
+  const data = useLiveQuery(load),
+    [hash, H] = useState(location.hash),
+    [, tick] = useState(0);
+  useEffect(() => {
+    const f = () => {
+      synth?.cancel();
+      H(location.hash);
+      scrollTo(0, 0);
+    };
+    addEventListener("hashchange", f);
+    const t = setInterval(() => tick(Date.now()), 30000);
+    return () => {
+      removeEventListener("hashchange", f);
+      clearInterval(t);
+    };
+  }, []);
+  const [, route = "home", id, chapter] = hash.split("/");
+  if (!data) return null;
+  return (
+    <Context.Provider value={data}>
+      <div
+        className={css.app}
+        data-theme={data.prefs.theme}
+        data-background={data.prefs.background}
+      >
+        <div className="bunting" aria-hidden="true">
+          {Array.from({ length: 32 }, (_, i) => (
+            <span key={i} />
+          ))}
+        </div>
+        <div className="shell">
+          <header className="side">
+            <a className="brand" href="#/home">
+              <Layers aria-hidden="true" />
+              Wordpop
+            </a>
+            <Nav route={route} />
+          </header>
+          <main data-route={route}>
+            {route === "settings" && (
+              <h1 className="detail settings-heading">Settings</h1>
+            )}
+            <CloudSync expanded={route === "settings"} />
+            {temporary && (
+              <p role="alert">
+                Temporary mode · Browser storage is unavailable. Export before
+                closing or refreshing.
+              </p>
+            )}
+            {new Set(
+              data.attempts
+                .filter(
+                  (a) => a.at > data.prefs.exportedAt && a.result !== "Skip",
+                )
+                .map((a) => a.studyDay),
+            ).size >= 7 && (
+              <button onClick={exportData}>
+                Seven active days · Back up progress
+              </button>
+            )}
+            {route === "notebook" ? (
+              <Notebook id={id} />
+            ) : route === "progress" ? (
+              <Progress />
+            ) : route === "settings" ? (
+              <Preferences />
+            ) : route === "learn" ? (
+              <Learn />
+            ) : route === "read" ? (
+              <Read id={id} chapter={chapter} />
+            ) : route === "practice" ? (
+              <Practice />
+            ) : (
+              <Home />
+            )}
+          </main>
+        </div>
+      </div>
+    </Context.Provider>
+  );
+}

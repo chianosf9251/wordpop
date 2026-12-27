@@ -3,7 +3,11 @@ export default defineConfig({
   timeout: 60000,
   workers: 3,
   expect: { timeout: 6500 },
-  use: { baseURL: "http://127.0.0.1:4173/wordpop/" },
+  use: {
+    baseURL: "http://127.0.0.1:4173/wordpop/",
+    // Cached responses would bypass request interception; one test opts in.
+    serviceWorkers: "block",
+  },
   projects: (["chromium", "webkit"] as const).flatMap((browserName) =>
     [1280, 360].map((width) => ({
       name: browserName + width,

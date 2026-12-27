@@ -1,0 +1,57 @@
+# Roadmap and checklist
+
+Sizes are relative: S, M, L. Each milestone ends with format check, type check, tests, a browser check, doc updates and a summary.
+
+## Phase 0: planning
+- [x] Review the reference landing page and existing repository
+- [x] Draft the planning documents
+- [x] Owner approval
+
+## Before Phase 1
+- [ ] Commit the local-only Reset fix (done in the working folder, uncommitted) — S
+- [ ] Disable new signups in Supabase (owner) — S
+
+## Phase 1: functional MVP
+
+| # | Milestone | Size | Done when |
+|---|---|---|---|
+| 1.1 ✅ | Split `main.tsx` into `app/`, `features/`, `domain/`, `data/` with no behaviour change | M | existing tests pass |
+| 1.2 ✅ | FSRS with recognition and recall, replayed from attempts | M | same log gives same schedule |
+| 1.3 ◐ | New schema, migrations, row-level security | L | policy tests reject another user |
+| 1.4 | Row-level sync and data migration | L | counts match; two devices converge offline and online |
+| 1.5 ✅ | Exercise interface and four exercise types | M | no answer leaks before an attempt |
+| 1.6 ✅ | Design tokens, navigation, Home | M | keyboard and mobile checks pass |
+| 1.7 ✅ | Notebook filters, status, CSV and JSON | M | export then import round-trips |
+| 1.8 ✅ | PWA and offline load | S | airplane-mode test passes |
+| 1.9 ◐ | Content: richer fields, about 200 new entries, reviewed in batches | L | validator passes; owner spot-check |
+
+### Open items in Phase 1
+- 1.3: migration written and tested on local Postgres; **not applied** to Supabase (owner).
+- 1.4: not started. It moves the app onto the new tables, so it needs 1.3 applied and a backup from every device first.
+- 1.9: 270 entries added and machine-checked; **owner spot-check** of definitions, Chinese hints, pronunciation and levels is pending. The older 287 entries have no pronunciation or level.
+- 1.6: navigation does not hide during a session.
+- 1.8: checked in desktop Chrome only, not on an iPhone.
+
+## Phase 2: AI
+- [ ] Edge Function, adapters, owner check, spend cap — M
+- [ ] AI-drafted entries with review — M
+- [ ] Sentence evaluation and rewrite, with a fixed test set — M
+- [ ] Explanations, similar words, personalised exercises — M
+- [ ] Tutor conversation — M
+
+## Phase 3: speaking and media
+- [ ] Listening exercises — S
+- [ ] Recording, transcription, speaking feedback — L
+- [ ] SRT, VTT and text import — M
+- [ ] Expression extraction, preparation and review modes — M
+
+## Phase 4: refinement
+- [ ] Recurring-mistake and confusion analytics — M
+- [ ] Charts and heatmap — S
+- [ ] Fit FSRS parameters once there is enough history — S
+- [ ] Personalised daily plan — M
+- [ ] Accessibility and performance pass (main bundle is about 1 MB; load word lists separately) — M
+
+## Order note
+
+1.2 comes before 1.3 so FSRS can be tried on the current storage. If usefulness matters more than the rebuild, 1.5 can also move ahead of 1.3.

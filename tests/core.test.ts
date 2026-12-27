@@ -1,5 +1,5 @@
 import "fake-indexeddb/auto";
-import { it, expect } from "vitest";
+import { it, expect, vi } from "vitest";
 import { DateTime } from "luxon";
 import {
   day,
@@ -9,15 +9,25 @@ import {
   almost,
   metrics,
   select,
-  schedule,
   eligible,
+  state,
   diagnostic,
   words,
   type Attempt,
   type Backup,
   defaults,
-} from "../src/core";
-import { init, act, begin, load, backup, replace, edit, db } from "../src/db";
+} from "../src/domain/core";
+import { replay, schedule, SCHEDULER } from "../src/domain/scheduling";
+import {
+  init,
+  act,
+  begin,
+  load,
+  backup,
+  replace,
+  edit,
+  db,
+} from "../src/data/db";
 const timezone = "America/New_York",
   at = DateTime.fromISO("2026-03-07T12:00", { zone: timezone }).toMillis();
 const a = {
@@ -44,16 +54,83 @@ it("searches literally across languages and fields", () => {
   expect(rank(find("wp001"), "[.*")).toBe(4);
   expect(rank(find("wp001"), "drain pasta")).toBe(3);
 });
-it("uses wall dates and guards same-day advances", () => {
-  const c = schedule(undefined, a, true);
-  expect(c.dueAt - at).toBe(23 * 3600000);
-  expect(day(at, "Asia/Taipei")).not.toBe(a.studyDay);
-  const lost = schedule(c, { ...a, result: "Miss" }, false);
+it("schedules by rating with FSRS", () => {
+  const days = (c: { dueAt: number }) => (c.dueAt - at) / 86400000;
+  const good = schedule(undefined, a, true);
+  const hard = schedule(undefined, { ...a, result: "Assisted" }, true);
+  const easy = schedule(undefined, { ...a, easy: true }, true);
+  expect(days(good)).toBe(2);
+  expect(days(hard)).toBeLessThan(days(good));
+  expect(days(easy)).toBeGreaterThan(days(good));
+  const lost = schedule(good, { ...a, at: good.dueAt, result: "Miss" }, true);
   expect(lost.lapses).toBe(1);
-  expect(lost.dueAt - at).toBe(600000);
-  expect(schedule(lost, a, false).stage).toBe(0);
+  expect(lost.dueAt - good.dueAt).toBe(600000);
+  expect(lost.stage).toBe(0);
   expect(eligible("Retry", at)).toBe(false);
-  expect(eligible("Daily", at, c)).toBe(false);
+  expect(eligible("Daily", at, good)).toBe(false);
+  expect(day(at, "Asia/Taipei")).not.toBe(a.studyDay);
+});
+it("leaves memory unchanged for a valid alternative", () => {
+  const good = schedule(undefined, a, true);
+  const other = schedule(
+    good,
+    { ...a, at: good.dueAt, result: "Alternative" },
+    true,
+  );
+  expect(other.stability).toBe(good.stability);
+  expect(other.dueAt - good.dueAt).toBe(600000);
+  const unseen = schedule(undefined, { ...a, result: "Alternative" }, true);
+  expect(state(unseen)).toBe("Learning");
+  expect(schedule(unseen, a, false).stability).toBe(good.stability);
+});
+it("reaches mastered only through spaced unaided recall", () => {
+  let c = schedule(undefined, a, true);
+  expect(state(c)).toBe("Review");
+  while (c.stability! < 30) c = schedule(c, { ...a, at: c.dueAt }, true);
+  expect(state(c)).toBe("Mastered");
+  expect(
+    state(schedule(c, { ...a, at: c.dueAt, result: "Assisted" }, true)),
+  ).toBe("Review");
+});
+it("replays a log identically in any order, one skill at a time", () => {
+  const log = (["Target", "Miss", "Target", "Assisted"] as const).map(
+    (result, i) => ({
+      ...a,
+      id: String(i),
+      at: at + i * 5 * 86400000,
+      studyDay: day(at + i * 5 * 86400000, timezone),
+      result,
+    }),
+  );
+  let step;
+  for (const x of log) step = schedule(step, x, true);
+  expect(replay([...log].reverse()).get("wp001")).toEqual(step);
+  expect(replay(log, "recognition").size).toBe(0);
+  const mixed = [...log, { ...log[0], id: "r", skill: "recognition" as const }];
+  expect(replay(mixed).get("wp001")).toEqual(step);
+  expect(replay(mixed, "recognition").get("wp001")!.reps).toBe(1);
+});
+it("rebuilds cards saved by the old intervals, and keeps FSRS fields", async () => {
+  await replace();
+  await init();
+  await begin(["wp001", "wp002"], "Custom");
+  let s = (await load()).s!;
+  await act(
+    s,
+    { kind: "check", answer: "colander", skip: false, elapsed: 1 },
+    at,
+  );
+  const stored = (await db.cards.get("wp001"))!;
+  expect(stored.scheduler).toBe(SCHEDULER);
+  expect(replay((await load()).attempts).get("wp001")).toEqual(stored);
+  // A backup round trip must not strip the memory state.
+  await replace(await backup());
+  expect(await db.cards.get("wp001")).toEqual(stored);
+  const { scheduler, stability, difficulty, state: _s, ...old } = stored;
+  await db.cards.put({ ...old, stage: 1, dueAt: at + 1 });
+  await init();
+  expect(await db.cards.get("wp001")).toEqual(stored);
+  await replace();
 });
 it("counts daily activity and streak separately from first attempts", () => {
   const m = metrics(
@@ -102,8 +179,8 @@ it("commits once, resumes feedback and rejects destructive malformed imports", a
   expect((await backup()).cards).toEqual(b.cards);
 });
 
-import { parseVocabulary } from "../src/bulk";
-import { importWords } from "../src/db";
+import { parseVocabulary } from "../src/domain/bulk";
+import { importWords } from "../src/data/db";
 it("parses GPT tables and lists, skips comparison tables and templates examples", () => {
   const { rows } = parseVocabulary(
     [
@@ -148,7 +225,8 @@ it("imports atomically, skips repeated entries and keeps separate categories", a
   expect(saved.settings[0].changes?.some((c) => c.id === first.id)).toBe(true);
 });
 
-import { cloudSnapshot, mergeSnapshots } from "../src/sync-merge";
+import { cloudSnapshot, mergeSnapshots } from "../src/data/sync-merge";
+import { cloud, resetBrowser, synchronize } from "../src/data/cloud";
 it("merges cloud changes and offline attempts without overwriting independent device edits", async () => {
   const make = (): Backup => ({
     schemaVersion: 1 as const,
@@ -233,4 +311,48 @@ it("merges cloud changes and offline attempts without overwriting independent de
   expect(merged.attempts).toHaveLength(2);
   expect(merged.cards).toHaveLength(2);
   expect(merged.sessions.every((s) => s.status === "closed")).toBe(true);
+});
+
+it("reset clears this browser without deleting the cloud copy", async () => {
+  await replace();
+  await init();
+  await edit("wp001", { note: "keep me" });
+  const remote = cloudSnapshot(await backup());
+  await db.syncMeta.put({ id: "account", owner: "me", baseline: remote });
+  let session: unknown = { user: { id: "me" } };
+  vi.spyOn(cloud.auth, "getSession").mockImplementation(
+    async () => ({ data: { session }, error: null }) as never,
+  );
+  const signOut = vi
+    .spyOn(cloud.auth, "signOut")
+    .mockImplementation(async () => {
+      session = null;
+      return { error: null };
+    });
+  // Hold a sync at its cloud read while the reset is requested.
+  let respond!: () => void;
+  const response = new Promise<void>((resolve) => (respond = resolve));
+  const update = vi.fn();
+  const query = {
+    select: () => query,
+    eq: () => query,
+    update,
+    maybeSingle: async () => {
+      await response;
+      return { data: { revision: 1, snapshot: remote }, error: null };
+    },
+  };
+  vi.spyOn(cloud, "from").mockReturnValue(query as never);
+  const syncing = synchronize("me");
+  const resetting = resetBrowser();
+  respond();
+  await Promise.all([syncing, resetting]);
+  expect(signOut).toHaveBeenCalledWith({ scope: "local" });
+  expect(update).not.toHaveBeenCalled();
+  expect(await db.notebook.count()).toBe(0);
+  expect(await db.syncMeta.count()).toBe(0);
+  // Signing in again merges without a baseline, so the cloud data returns.
+  const merged = mergeSnapshots(cloudSnapshot(await backup()), remote);
+  expect(merged.notebook[0].note).toBe("keep me");
+  vi.restoreAllMocks();
 });

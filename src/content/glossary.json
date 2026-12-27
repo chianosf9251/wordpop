@@ -1,0 +1,670 @@
+{
+ "dread": [
+  "fear about something that is coming",
+  "畏懼"
+ ],
+ "endure": [
+  "to suffer something without giving up",
+  "忍受"
+ ],
+ "spotless": [
+  "completely clean",
+  "一塵不染的"
+ ],
+ "squirm": [
+  "to twist the body because you are uncomfortable",
+  "扭動"
+ ],
+ "distressing": [
+  "upsetting",
+  "令人苦惱的"
+ ],
+ "brunt": [
+  "the worst part of something unpleasant",
+  "首當其衝"
+ ],
+ "pantry": [
+  "a small room where food is kept",
+  "食品儲藏室"
+ ],
+ "frock": [
+  "a dress",
+  "連身裙"
+ ],
+ "matron": [
+  "a woman in charge of an institution",
+  "女舍監"
+ ],
+ "pompous": [
+  "acting as if you are very important",
+  "浮誇自大的"
+ ],
+ "dignity": [
+  "a calm manner that earns respect",
+  "尊嚴"
+ ],
+ "undulating": [
+  "rising and falling like waves",
+  "起伏的"
+ ],
+ "wistful": [
+  "sadly wishing for something",
+  "惆悵的"
+ ],
+ "nonchalant": [
+  "calm and not seeming to care",
+  "若無其事的"
+ ],
+ "corridor": [
+  "a long passage in a building",
+  "走廊"
+ ],
+ "malicious": [
+  "wanting to hurt someone",
+  "惡意的"
+ ],
+ "affable": [
+  "friendly and easy to talk to",
+  "和藹的"
+ ],
+ "eccentricity": [
+  "unusual behaviour",
+  "古怪行為"
+ ],
+ "philanthropy": [
+  "giving money to help people",
+  "慈善"
+ ],
+ "stipulate": [
+  "to state as a condition",
+  "明訂"
+ ],
+ "placid": [
+  "calm and quiet",
+  "平靜的"
+ ],
+ "impertinent": [
+  "rude and not showing respect",
+  "無禮的"
+ ],
+ "gratitude": [
+  "the feeling of being thankful",
+  "感激"
+ ],
+ "tuition": [
+  "money paid for classes",
+  "學費"
+ ],
+ "correspond": [
+  "to exchange letters",
+  "通信"
+ ],
+ "obligatory": [
+  "required",
+  "必須的"
+ ],
+ "infirmary": [
+  "a room or building for sick people",
+  "醫務室"
+ ],
+ "registrar": [
+  "the official who keeps student records",
+  "註冊組長"
+ ],
+ "amiable": [
+  "friendly and pleasant",
+  "親切的"
+ ],
+ "irregular": [
+  "not following the usual pattern",
+  "不規則的"
+ ],
+ "physiology": [
+  "the study of how the body works",
+  "生理學"
+ ],
+ "charitable": [
+  "helping people in need",
+  "慈善的"
+ ],
+ "miserable": [
+  "very unhappy",
+  "悲慘的"
+ ],
+ "tranquil": [
+  "calm and peaceful",
+  "寧靜的"
+ ],
+ "horizon": [
+  "the line where the sky meets the land",
+  "地平線"
+ ],
+ "hesitation": [
+  "a pause before doing something",
+  "猶豫"
+ ],
+ "superior": [
+  "better or higher in rank",
+  "優越的"
+ ],
+ "benevolent": [
+  "kind and helpful",
+  "仁慈的"
+ ],
+ "companionable": [
+  "friendly to be with",
+  "好相處的"
+ ],
+ "orchard": [
+  "a field of fruit trees",
+  "果園"
+ ],
+ "intrigue": [
+  "secret plotting",
+  "陰謀"
+ ],
+ "chemistry": [
+  "the science of substances",
+  "化學"
+ ],
+ "convent": [
+  "a home for nuns",
+  "修道院"
+ ],
+ "stoical": [
+  "bearing pain without complaining",
+  "堅忍的"
+ ],
+ "luncheon": [
+  "a formal lunch",
+  "午餐會"
+ ],
+ "millinery": [
+  "hats, or the business of making them",
+  "女帽"
+ ],
+ "chaperon": [
+  "an adult who watches over young people",
+  "監護陪同人"
+ ],
+ "peremptory": [
+  "expecting to be obeyed at once",
+  "專橫的"
+ ],
+ "arbitrary": [
+  "decided without a fair reason",
+  "任意的"
+ ],
+ "providence": [
+  "care believed to come from God",
+  "天意"
+ ],
+ "disrespectful": [
+  "showing no respect",
+  "不尊重的"
+ ],
+ "embroidery": [
+  "decoration sewn onto cloth",
+  "刺繡"
+ ],
+ "resignation": [
+  "accepting something you cannot change; giving up a job",
+  "認命；辭職"
+ ],
+ "phonetic": [
+  "relating to speech sounds",
+  "語音的"
+ ],
+ "accessible": [
+  "easy to reach or understand",
+  "易接近的"
+ ],
+ "presentable": [
+  "clean and tidy enough to be seen",
+  "體面的"
+ ],
+ "shorthand": [
+  "a fast way of writing speech",
+  "速記"
+ ],
+ "remarkable": [
+  "unusual and worth noticing",
+  "出色的"
+ ],
+ "legible": [
+  "clear enough to read",
+  "字跡清楚的"
+ ],
+ "didactic": [
+  "meant to teach a lesson",
+  "說教的"
+ ],
+ "dialect": [
+  "a regional form of a language",
+  "方言"
+ ],
+ "tiresome": [
+  "annoying and boring",
+  "煩人的"
+ ],
+ "draught": [
+  "a current of cold air indoors",
+  "穿堂風"
+ ],
+ "proximity": [
+  "being near",
+  "鄰近"
+ ],
+ "sarcastic": [
+  "saying the opposite to mock someone",
+  "挖苦的"
+ ],
+ "kerbstone": [
+  "the stone edge of a pavement",
+  "路緣石"
+ ],
+ "mendacity": [
+  "lying",
+  "說謊"
+ ],
+ "genteel": [
+  "trying to seem polite and upper class",
+  "斯文做作的"
+ ],
+ "blackguard": [
+  "a dishonest, unpleasant man",
+  "惡棍"
+ ],
+ "prudery": [
+  "being too easily shocked",
+  "假正經"
+ ],
+ "guttersnipe": [
+  "a poor, rough street child (insult)",
+  "街頭野孩子"
+ ],
+ "incorrigible": [
+  "too bad or fixed in habits to change",
+  "屢教不改的"
+ ],
+ "reproach": [
+  "blame or criticism",
+  "責備"
+ ],
+ "snobbery": [
+  "looking down on lower classes",
+  "勢利"
+ ],
+ "cynical": [
+  "believing people act only for themselves",
+  "憤世嫉俗的"
+ ],
+ "inspector": [
+  "an official who checks things",
+  "督察"
+ ],
+ "disentangle": [
+  "to separate from something tangled",
+  "解開糾葛"
+ ],
+ "procedure": [
+  "the set way of doing something",
+  "程序"
+ ],
+ "humiliation": [
+  "being made to feel ashamed",
+  "羞辱"
+ ],
+ "billet-doux": [
+  "a love letter",
+  "情書"
+ ],
+ "impudence": [
+  "rude boldness",
+  "放肆"
+ ],
+ "incapable": [
+  "not able to",
+  "沒有能力的"
+ ],
+ "predestinate": [
+  "to decide in advance by fate",
+  "命中註定"
+ ],
+ "flirtation": [
+  "playful romantic behaviour",
+  "調情"
+ ],
+ "literary": [
+  "relating to literature",
+  "文學的"
+ ],
+ "sanctity": [
+  "being holy or deserving great respect",
+  "神聖"
+ ],
+ "prophet": [
+  "a person who speaks for God or predicts",
+  "先知"
+ ],
+ "grievance": [
+  "a complaint about unfair treatment",
+  "不滿"
+ ],
+ "praiseworthy": [
+  "deserving praise",
+  "值得稱讚的"
+ ],
+ "doctrine": [
+  "a set of beliefs",
+  "信條"
+ ],
+ "statesman": [
+  "a wise and respected political leader",
+  "政治家"
+ ],
+ "legislative": [
+  "relating to making laws",
+  "立法的"
+ ],
+ "discontent": [
+  "unhappiness with a situation",
+  "不滿"
+ ],
+ "illiterate": [
+  "unable to read or write",
+  "文盲的"
+ ],
+ "mastery": [
+  "complete control or skill",
+  "精通；掌控"
+ ],
+ "orthodox": [
+  "following accepted beliefs",
+  "正統的"
+ ],
+ "manoeuvre": [
+  "a clever move to gain advantage",
+  "手段"
+ ],
+ "divergence": [
+  "a moving apart",
+  "分歧"
+ ],
+ "gallery": [
+  "the public seating above a legislature",
+  "旁聽席"
+ ],
+ "patronage": [
+  "giving jobs or favours for political support",
+  "政治酬庸"
+ ],
+ "convention": [
+  "a large meeting of a party",
+  "黨代表大會"
+ ],
+ "counsel": [
+  "advice",
+  "忠告"
+ ],
+ "oratory": [
+  "skill in public speaking",
+  "演說術"
+ ],
+ "allegiance": [
+  "loyalty to a leader or group",
+  "效忠"
+ ],
+ "currency": [
+  "the money a country uses",
+  "貨幣"
+ ],
+ "reputation": [
+  "what people think of you",
+  "名聲"
+ ],
+ "delegation": [
+  "a group sent to represent others",
+  "代表團"
+ ],
+ "impassive": [
+  "showing no feeling",
+  "面無表情的"
+ ],
+ "earnest": [
+  "serious and sincere",
+  "認真的"
+ ],
+ "solitude": [
+  "being alone",
+  "獨處"
+ ],
+ "audible": [
+  "loud enough to hear",
+  "聽得見的"
+ ],
+ "distrust": [
+  "lack of trust",
+  "不信任"
+ ],
+ "hostile": [
+  "unfriendly or against",
+  "敵意的"
+ ],
+ "suffrage": [
+  "the right to vote",
+  "投票權"
+ ],
+ "inevitable": [
+  "certain to happen",
+  "無可避免的"
+ ],
+ "acquaintance": [
+  "someone you know slightly",
+  "點頭之交"
+ ],
+ "magistrate": [
+  "a judge in a lower court",
+  "地方法官"
+ ],
+ "indignant": [
+  "angry because something is unfair",
+  "憤慨的"
+ ],
+ "indifference": [
+  "lack of interest",
+  "漠不關心"
+ ],
+ "languid": [
+  "slow and without energy",
+  "懶洋洋的"
+ ],
+ "malignity": [
+  "strong wish to harm",
+  "惡毒"
+ ],
+ "venerable": [
+  "old and respected",
+  "德高望重的"
+ ],
+ "exasperate": [
+  "to annoy very much",
+  "激怒"
+ ],
+ "deference": [
+  "polite respect for someone's wishes",
+  "敬重"
+ ],
+ "coquette": [
+  "a person who flirts",
+  "賣弄風情的人"
+ ],
+ "trample": [
+  "to crush under your feet",
+  "踐踏"
+ ],
+ "audacity": [
+  "boldness that shocks",
+  "大膽放肆"
+ ],
+ "disunion": [
+  "a breaking apart of a union",
+  "分裂"
+ ],
+ "patriot": [
+  "someone who loves their country",
+  "愛國者"
+ ],
+ "prejudice": [
+  "an unfair opinion formed in advance",
+  "偏見"
+ ],
+ "allusion": [
+  "an indirect mention",
+  "暗指"
+ ],
+ "ingenuity": [
+  "cleverness at solving problems",
+  "巧思"
+ ],
+ "excursion": [
+  "a short trip for pleasure",
+  "短途出遊"
+ ],
+ "blunder": [
+  "a careless mistake",
+  "大錯"
+ ],
+ "executor": [
+  "the person who carries out a will",
+  "遺囑執行人"
+ ],
+ "profane": [
+  "not respecting holy things",
+  "褻瀆的"
+ ],
+ "abstract": [
+  "about ideas, not physical things",
+  "抽象的"
+ ],
+ "deliberation": [
+  "careful thought or discussion",
+  "審議"
+ ],
+ "endorse": [
+  "to publicly support",
+  "背書"
+ ],
+ "pretence": [
+  "a false show",
+  "偽裝"
+ ],
+ "countenance": [
+  "a face or its expression",
+  "面容"
+ ],
+ "persistence": [
+  "continuing despite difficulty",
+  "堅持"
+ ],
+ "banishment": [
+  "being sent away as punishment",
+  "放逐"
+ ],
+ "inaugural": [
+  "relating to the start of a term of office",
+  "就職的"
+ ],
+ "vindictive": [
+  "wanting revenge",
+  "報復心重的"
+ ],
+ "loyalty": [
+  "faithful support",
+  "忠誠"
+ ],
+ "potentate": [
+  "a powerful ruler",
+  "掌權者"
+ ],
+ "antipathy": [
+  "strong dislike",
+  "反感"
+ ],
+ "alliance": [
+  "an agreement to work together",
+  "聯盟"
+ ],
+ "scourge": [
+  "a cause of great suffering",
+  "禍害"
+ ],
+ "coercion": [
+  "forcing someone to do something",
+  "脅迫"
+ ],
+ "traitor": [
+  "someone who betrays their country or friends",
+  "叛徒"
+ ],
+ "obstinacy": [
+  "stubbornness",
+  "固執"
+ ],
+ "alacrity": [
+  "quick, cheerful readiness",
+  "欣然迅速"
+ ],
+ "expedient": [
+  "useful for now, though perhaps not right",
+  "權宜之計"
+ ],
+ "consternation": [
+  "shocked worry",
+  "驚慌"
+ ],
+ "fortnight": [
+  "two weeks",
+  "兩星期"
+ ],
+ "irrepressible": [
+  "impossible to hold back",
+  "壓抑不住的"
+ ],
+ "perplexity": [
+  "being confused",
+  "困惑"
+ ],
+ "dictatorial": [
+  "ordering people in a bossy way",
+  "獨裁的"
+ ],
+ "paroxysm": [
+  "a sudden strong attack of feeling",
+  "一陣發作"
+ ],
+ "vehemence": [
+  "great force of feeling",
+  "激烈"
+ ],
+ "forbearance": [
+  "patient self-control",
+  "寬容忍耐"
+ ],
+ "subsidy": [
+  "money a government pays to support something",
+  "補助"
+ ],
+ "dogmatic": [
+  "sure your opinions are facts",
+  "武斷的"
+ ],
+ "harangue": [
+  "a long, angry speech",
+  "長篇訓斥"
+ ],
+ "ennui": [
+  "boredom and dissatisfaction",
+  "倦怠"
+ ]
+}

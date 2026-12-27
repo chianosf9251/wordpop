@@ -1,0 +1,213 @@
+import { useState } from "react";
+import { SlidersHorizontal, Clock, Target } from "lucide-react";
+import {
+  type Mode,
+  words,
+  topics,
+  select,
+  metrics,
+  accuracy,
+  results,
+} from "../../domain/core";
+import { queue } from "../../domain/exercises";
+import { begin } from "../../data/db";
+import { useData } from "../../app/context";
+import { openList } from "../../app/navigation";
+import { today, date } from "../../ui/format";
+import { start, startReview } from "./round";
+import { dueWords } from "../../domain/plan";
+import { Question } from "./Question";
+
+export function Practice() {
+  const { s, prefs, attempts, notes, ...data } = useData(),
+    [show, toggle] = useState(false),
+    [mode, M] = useState<Mode>("Daily"),
+    [topic, T] = useState(""),
+    [type, Y] = useState("");
+  const cards = queue(data.cards, data.recognition);
+  const { first, count } = metrics(attempts, today(prefs)),
+    round = attempts.filter((a) => a.sessionId === s?.id),
+    now = Date.now();
+  const due = dueWords(words, cards, now),
+    pool = words.filter(
+      (w) =>
+        (!topic
+          ? mode !== "Daily" || !w.id.startsWith("hc") || cards.has(w.id)
+          : topic === w.topic) &&
+        (!type || type === w.type) &&
+        (mode !== "Saved" || notes.get(w.id)?.saved),
+    );
+  const studied = new Set(
+    attempts
+      .filter((a) => a.studyDay === today(prefs) && a.result !== "Skip")
+      .map((a) => a.wordId),
+  );
+  const remaining =
+    mode === "Daily" ? Math.max(0, prefs.goal - count) : prefs.goal;
+  const ids = select(
+    pool.filter((w) => mode !== "Daily" || !studied.has(w.id)),
+    cards,
+    first,
+    now,
+    remaining,
+    mode,
+  );
+  const upcoming = pool
+    .map((w) => cards.get(w.id)?.dueAt || Infinity)
+    .sort((a, b) => a - b)[0];
+  const subset = (rs: string[]) =>
+    round.filter((a) => rs.includes(a.result)).map((a) => a.wordId);
+  return (
+    <section className="practice">
+      <div className="between heading">
+        <div>
+          <h2>
+            {s?.diagnostic ? "Daily practice" : (s?.mode || mode) + " practice"}
+          </h2>
+        </div>
+        <div className="row">
+          <b>
+            <Target /> Today {count}/{prefs.goal}
+          </b>
+          <small>
+            <Clock /> {due.length} due
+          </small>
+          <button
+            className="filter"
+            aria-expanded={show}
+            onClick={() => toggle(!show)}
+          >
+            <SlidersHorizontal />
+            Session
+          </button>
+        </div>
+      </div>
+      <div className="segments">
+        {s && s.ids.length > 20 ? (
+          <span
+            style={{
+              background:
+                "linear-gradient(90deg,var(--primary) " +
+                (100 * round.length) / s.ids.length +
+                "%,var(--line) 0)",
+            }}
+          />
+        ) : (
+          s?.ids.map((id, i) => (
+            <span
+              key={id}
+              className={
+                i < round.length ? "done" : s.position === i ? "current" : ""
+              }
+            />
+          ))
+        )}
+      </div>
+      {(show || !s) && (
+        <article className="row">
+          <select
+            aria-label="Mode"
+            value={mode}
+            onChange={(e) => M(e.target.value as Mode)}
+          >
+            {["Daily", "Review", "Saved", "Custom"].map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Situation"
+            value={topic}
+            onChange={(e) => T(e.target.value)}
+          >
+            <option value="">All situations</option>
+            {topics.map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Type"
+            value={type}
+            onChange={(e) => Y(e.target.value)}
+          >
+            <option value="">Mixed</option>
+            {[...new Set(words.map((w) => w.type))].map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </select>
+          <button
+            className="primary"
+            disabled={!ids.length}
+            onClick={() => {
+              start(ids, mode);
+              toggle(false);
+            }}
+          >
+            Start new round · {ids.length}
+          </button>
+          {!ids.length && (
+            <p>
+              {count >= prefs.goal && mode === "Daily"
+                ? "Daily goal reached."
+                : "No matches ready."}{" "}
+              {Number.isFinite(upcoming) &&
+                "Next review · " + date(upcoming, prefs)}{" "}
+              Try Custom for extra practice.
+            </p>
+          )}
+        </article>
+      )}
+      {s && s.phase !== "summary" ? (
+        <>
+          <Question s={s} key={s.id + s.position} />
+          <div className="between foot">
+            <small>
+              Card {s.position + 1} of {s.ids.length}
+            </small>
+            <small>
+              {accuracy(round)}{" "}
+              {s.mode === "Retry" ? "correct this retry" : "first try"}
+            </small>
+          </div>
+        </>
+      ) : s ? (
+        <article>
+          <h1>Round complete</h1>
+          {results.map((r) => (
+            <p key={r}>
+              {r} · {subset([r]).length}
+            </p>
+          ))}
+          <div className="row">
+            <button
+              disabled={!subset(["Miss", "Skip", "Assisted"]).length}
+              onClick={() =>
+                start(subset(["Miss", "Skip", "Assisted"]), "Retry")
+              }
+            >
+              Retry missed
+            </button>
+            <button
+              disabled={!subset(["Alternative"]).length}
+              onClick={() => start(subset(["Alternative"]), "Retry")}
+            >
+              Review alternatives
+            </button>
+            <button onClick={() => openList(s.ids)}>
+              Open these in Notebook
+            </button>
+            <button className="primary" onClick={() => begin([], "Daily")}>
+              Finish
+            </button>
+          </div>
+        </article>
+      ) : (
+        <h2>Choose your next round</h2>
+      )}
+      {due.length > 0 && (
+        <button onClick={() => startReview(cards, first, prefs.goal)}>
+          Continue reviews · {due.length}
+        </button>
+      )}
+    </section>
+  );
+}

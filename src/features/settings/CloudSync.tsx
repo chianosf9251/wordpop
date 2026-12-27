@@ -2,8 +2,8 @@ import { useEffect, useState, useRef } from "react";
 import { liveQuery } from "dexie";
 import { Cloud, Copy, RefreshCw } from "lucide-react";
 import type { Session } from "@supabase/supabase-js";
-import { cloud, synchronize } from "./cloud";
-import { backup, temporary } from "./db";
+import { cloud, synchronize } from "../../data/cloud";
+import { backup, temporary } from "../../data/db";
 
 export function CloudSync({ expanded }: { expanded: boolean }) {
   const [session, S] = useState<Session | null>(null);

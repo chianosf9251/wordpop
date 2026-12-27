@@ -1,0 +1,4489 @@
+[
+ {
+  "id": "ex001",
+  "target": "frown",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "B2",
+  "ipa": "/fraʊn/",
+  "definition": "Pull your eyebrows together to show displeasure or confusion",
+  "zhHint": "皺眉",
+  "exampleTemplate": "I saw the professor ___ at the last slide.",
+  "collocation": "frown at something",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex002",
+  "target": "wink",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "B2",
+  "ipa": "/wɪŋk/",
+  "definition": "Close one eye briefly as a playful signal",
+  "zhHint": "眨一隻眼示意",
+  "exampleTemplate": "Did you just ___ at me?",
+  "collocation": "give someone a wink",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex003",
+  "target": "smirk",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "C1",
+  "ipa": "/smɝk/",
+  "definition": "Smile in a smug or self-satisfied way",
+  "zhHint": "得意地假笑",
+  "exampleTemplate": "Don't ___ just because you were right.",
+  "collocation": "smirk at someone",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex004",
+  "target": "pout",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "C1",
+  "ipa": "/paʊt/",
+  "definition": "Push out your lips to show you are unhappy",
+  "zhHint": "嘟嘴",
+  "exampleTemplate": "The toddler began to ___ when the game ended.",
+  "collocation": "pout about something",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex005",
+  "target": "wince",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "C1",
+  "ipa": "/wɪns/",
+  "definition": "Tighten your face suddenly because of pain or embarrassment",
+  "zhHint": "（因痛或尷尬）皺臉瑟縮",
+  "exampleTemplate": "The loud feedback made everyone ___.",
+  "collocation": "wince in pain",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex006",
+  "target": "grimace",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "C1",
+  "ipa": "/ˈɡrɪməs/",
+  "definition": "Twist your face to show pain or disgust",
+  "zhHint": "扮痛苦表情",
+  "exampleTemplate": "I saw him ___ when he tasted the medicine.",
+  "collocation": "pull a grimace",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex007",
+  "target": "beam",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "B2",
+  "ipa": "/bim/",
+  "definition": "Smile very widely because you are proud or happy",
+  "zhHint": "眉開眼笑",
+  "exampleTemplate": "Her parents started to ___ when she walked on stage.",
+  "collocation": "beam with pride",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex008",
+  "target": "blush",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "B2",
+  "ipa": "/blʌʃ/",
+  "definition": "Turn red in the face from embarrassment",
+  "zhHint": "臉紅",
+  "exampleTemplate": "Compliments always make me ___.",
+  "collocation": "blush easily",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex009",
+  "target": "yawn",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "B1",
+  "ipa": "/jɔn/",
+  "definition": "Open your mouth wide and breathe in because you are tired",
+  "zhHint": "打呵欠",
+  "exampleTemplate": "Try not to ___ during the meeting.",
+  "collocation": "stifle a yawn",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex010",
+  "target": "nod off",
+  "type": "Phrase",
+  "topic": "Facial expressions and body language",
+  "cefr": "C1",
+  "ipa": "/nɑd ɔf/",
+  "definition": "Fall asleep briefly without meaning to",
+  "zhHint": "打瞌睡",
+  "exampleTemplate": "I always ___ on long bus rides.",
+  "collocation": "nod off in class",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex011",
+  "target": "slouch",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "C1",
+  "ipa": "/slaʊtʃ/",
+  "definition": "Sit or stand with your shoulders bent forward",
+  "zhHint": "彎腰駝背",
+  "exampleTemplate": "Try not to ___ at your desk.",
+  "collocation": "slouch in a chair",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex012",
+  "target": "fidget",
+  "type": "Verb",
+  "topic": "Facial expressions and body language",
+  "cefr": "C1",
+  "ipa": "/ˈfɪdʒɪt/",
+  "definition": "Make small restless movements because you are nervous or bored",
+  "zhHint": "坐立不安、小動作不斷",
+  "exampleTemplate": "Children often ___ when they have to wait.",
+  "collocation": "fidget with something",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex013",
+  "target": "raise an eyebrow",
+  "type": "Phrase",
+  "topic": "Facial expressions and body language",
+  "cefr": "C1",
+  "ipa": "/reɪz ən ˈaɪbraʊ/",
+  "definition": "Show mild surprise or doubt with your face",
+  "zhHint": "挑眉表示懷疑",
+  "exampleTemplate": "A price that low should make you ___.",
+  "collocation": "raise an eyebrow at",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex014",
+  "target": "cross your arms",
+  "type": "Phrase",
+  "topic": "Facial expressions and body language",
+  "cefr": "B2",
+  "ipa": "/krɔs jʊr ɑrmz/",
+  "definition": "Fold one arm over the other in front of your chest",
+  "zhHint": "雙臂交叉抱胸",
+  "exampleTemplate": "If you ___, you may look defensive.",
+  "collocation": "cross your arms tightly",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex015",
+  "target": "make eye contact",
+  "type": "Phrase",
+  "topic": "Facial expressions and body language",
+  "cefr": "B2",
+  "ipa": "/meɪk aɪ ˈkɑntækt/",
+  "definition": "Look directly into another person's eyes",
+  "zhHint": "眼神接觸",
+  "exampleTemplate": "Remember to ___ with the interviewer.",
+  "collocation": "avoid eye contact",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex016",
+  "target": "stick out your tongue",
+  "type": "Phrase",
+  "topic": "Facial expressions and body language",
+  "cefr": "B2",
+  "ipa": "/stɪk aʊt jʊr tʌŋ/",
+  "definition": "Push your tongue out of your mouth",
+  "zhHint": "吐舌頭",
+  "exampleTemplate": "Please ___ and say ah.",
+  "collocation": "stick your tongue out at",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex017",
+  "target": "clench your jaw",
+  "type": "Phrase",
+  "topic": "Facial expressions and body language",
+  "cefr": "C1",
+  "ipa": "/klɛntʃ jʊr dʒɔ/",
+  "definition": "Press your teeth tightly together from stress or anger",
+  "zhHint": "咬緊牙關",
+  "exampleTemplate": "Try not to ___ when you're stressed.",
+  "collocation": "clench your jaw tightly",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex018",
+  "target": "tilt your head",
+  "type": "Phrase",
+  "topic": "Facial expressions and body language",
+  "cefr": "B2",
+  "ipa": "/tɪlt jʊr hɛd/",
+  "definition": "Lean your head to one side",
+  "zhHint": "歪頭",
+  "exampleTemplate": "If you ___, the picture looks a little different.",
+  "collocation": "tilt your head to one side",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex019",
+  "target": "grab",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "B1",
+  "ipa": "/ɡræb/",
+  "definition": "Take hold of something quickly",
+  "zhHint": "一把抓住",
+  "exampleTemplate": "Let me ___ my jacket before we go.",
+  "collocation": "grab a coffee",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex020",
+  "target": "clutch",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "C1",
+  "ipa": "/klʌtʃ/",
+  "definition": "Hold something very tightly, often from fear",
+  "zhHint": "緊抓",
+  "exampleTemplate": "I watched him ___ the railing on the steep stairs.",
+  "collocation": "clutch your bag",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex021",
+  "target": "poke",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "B2",
+  "ipa": "/poʊk/",
+  "definition": "Push a finger or pointed thing into something",
+  "zhHint": "戳",
+  "exampleTemplate": "Don't ___ the cake to see if it is done.",
+  "collocation": "poke someone in the ribs",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex022",
+  "target": "nudge",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "C1",
+  "ipa": "/nʌdʒ/",
+  "definition": "Push someone gently, often with your elbow, to get attention",
+  "zhHint": "用手肘輕推",
+  "exampleTemplate": "Please ___ me if I fall asleep.",
+  "collocation": "give someone a nudge",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex023",
+  "target": "shove",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "B2",
+  "ipa": "/ʃʌv/",
+  "definition": "Push someone or something roughly",
+  "zhHint": "猛推",
+  "exampleTemplate": "Please don't ___ people in the line.",
+  "collocation": "shove past someone",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex024",
+  "target": "flick",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "C1",
+  "ipa": "/flɪk/",
+  "definition": "Hit or move something with a quick snap of a finger or wrist",
+  "zhHint": "彈、輕彈",
+  "exampleTemplate": "Just ___ the switch by the door.",
+  "collocation": "flick through pages",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex025",
+  "target": "crouch",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "C1",
+  "ipa": "/kraʊtʃ/",
+  "definition": "Lower your body by bending your knees so you are close to the ground",
+  "zhHint": "蹲伏",
+  "exampleTemplate": "You have to ___ to get under the low beam.",
+  "collocation": "crouch down",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex026",
+  "target": "kneel",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "B2",
+  "ipa": "/nil/",
+  "definition": "Go down and rest on one or both knees",
+  "zhHint": "跪下",
+  "exampleTemplate": "I had to ___ to look under the bed.",
+  "collocation": "kneel down",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex027",
+  "target": "tiptoe",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "C1",
+  "ipa": "/ˈtɪptoʊ/",
+  "definition": "Walk quietly on the front of your feet",
+  "zhHint": "躡手躡腳",
+  "exampleTemplate": "We had to ___ past the baby's room.",
+  "collocation": "on tiptoes",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex028",
+  "target": "lean",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "B2",
+  "ipa": "/lin/",
+  "definition": "Bend or rest your body at an angle",
+  "zhHint": "傾身、倚靠",
+  "exampleTemplate": "Please don't ___ against the glass.",
+  "collocation": "lean forward",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex029",
+  "target": "stoop",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "C1",
+  "ipa": "/stup/",
+  "definition": "Bend your upper body forward and down",
+  "zhHint": "俯身",
+  "exampleTemplate": "He had to ___ to get through the doorway.",
+  "collocation": "stoop down",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex030",
+  "target": "sprawl",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "C2",
+  "ipa": "/sprɔl/",
+  "definition": "Sit or lie with your arms and legs spread out",
+  "zhHint": "攤開四肢躺坐",
+  "exampleTemplate": "After the exam I just want to ___ on the couch.",
+  "collocation": "sprawl across",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex031",
+  "target": "fumble",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "C1",
+  "ipa": "/ˈfʌmbəl/",
+  "definition": "Use your hands clumsily while trying to find or hold something",
+  "zhHint": "笨手笨腳地摸找",
+  "exampleTemplate": "I always ___ for my keys in the dark.",
+  "collocation": "fumble with",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex032",
+  "target": "juggle",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "C1",
+  "ipa": "/ˈdʒʌɡəl/",
+  "definition": "Keep several things going at once, in your hands or your life",
+  "zhHint": "雜耍、同時兼顧",
+  "exampleTemplate": "It is hard to ___ classes and a part-time job.",
+  "collocation": "juggle responsibilities",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex033",
+  "target": "trip",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "B1",
+  "ipa": "/trɪp/",
+  "definition": "Catch your foot on something and nearly fall",
+  "zhHint": "絆倒",
+  "exampleTemplate": "Watch the cable so you don't ___.",
+  "collocation": "trip over something",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex034",
+  "target": "slip",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "B1",
+  "ipa": "/slɪp/",
+  "definition": "Slide accidentally on a smooth or wet surface",
+  "zhHint": "滑倒",
+  "exampleTemplate": "The floor is wet, so you might ___.",
+  "collocation": "slip on ice",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex035",
+  "target": "tug",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "C1",
+  "ipa": "/tʌɡ/",
+  "definition": "Pull something with a short, quick movement",
+  "zhHint": "猛拉",
+  "exampleTemplate": "I felt the dog ___ at my sleeve.",
+  "collocation": "tug at",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex036",
+  "target": "sip",
+  "type": "Verb",
+  "topic": "Physical actions",
+  "cefr": "B2",
+  "ipa": "/sɪp/",
+  "definition": "Drink a very small amount at a time",
+  "zhHint": "小口啜飲",
+  "exampleTemplate": "This tea is hot, so just ___ it.",
+  "collocation": "take a sip",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex037",
+  "target": "tidy up",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "B1",
+  "ipa": "/ˈtaɪdi ʌp/",
+  "definition": "Make a place neat by putting things away",
+  "zhHint": "收拾整理",
+  "exampleTemplate": "We should ___ before the guests arrive.",
+  "collocation": "tidy up the room",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex038",
+  "target": "take out the trash",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "B1",
+  "ipa": "/teɪk aʊt ðə træʃ/",
+  "definition": "Carry the household garbage outside",
+  "zhHint": "倒垃圾",
+  "exampleTemplate": "It's your turn to ___ tonight.",
+  "collocation": "take out the recycling",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex039",
+  "target": "do the dishes",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "A2",
+  "ipa": "/du ðə ˈdɪʃɪz/",
+  "definition": "Wash the plates and cups after a meal",
+  "zhHint": "洗碗",
+  "exampleTemplate": "I'll cook if you ___.",
+  "collocation": "do the dishes after dinner",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex040",
+  "target": "make the bed",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "A2",
+  "ipa": "/meɪk ðə bɛd/",
+  "definition": "Arrange the sheets and blankets neatly after sleeping",
+  "zhHint": "鋪床",
+  "exampleTemplate": "I never have time to ___ in the morning.",
+  "collocation": "strip the bed",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex041",
+  "target": "run a load of laundry",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "B2",
+  "ipa": "/rʌn ə loʊd əv ˈlɔndri/",
+  "definition": "Wash one batch of clothes in the machine",
+  "zhHint": "洗一批衣服",
+  "exampleTemplate": "I need to ___ before the weekend.",
+  "collocation": "do laundry",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex042",
+  "target": "vacuum",
+  "type": "Verb",
+  "topic": "Household activities",
+  "cefr": "B1",
+  "ipa": "/ˈvækjum/",
+  "definition": "Clean a floor with a machine that sucks up dirt",
+  "zhHint": "用吸塵器清掃",
+  "exampleTemplate": "Can you ___ the living room rug?",
+  "collocation": "vacuum cleaner",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex043",
+  "target": "mop",
+  "type": "Verb",
+  "topic": "Household activities",
+  "cefr": "B2",
+  "ipa": "/mɑp/",
+  "definition": "Wash a floor using a long-handled tool",
+  "zhHint": "拖地",
+  "exampleTemplate": "I'll ___ the kitchen after dinner.",
+  "collocation": "mop the floor",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex044",
+  "target": "declutter",
+  "type": "Verb",
+  "topic": "Household activities",
+  "cefr": "C1",
+  "ipa": "/diˈklʌtər/",
+  "definition": "Get rid of things you no longer need to create space",
+  "zhHint": "斷捨離、清雜物",
+  "exampleTemplate": "I want to ___ my closet this month.",
+  "collocation": "declutter your desk",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex045",
+  "target": "descale",
+  "type": "Verb",
+  "topic": "Household activities",
+  "cefr": "C2",
+  "ipa": "/diˈskeɪl/",
+  "definition": "Remove mineral buildup from a kettle or coffee machine",
+  "zhHint": "除水垢",
+  "exampleTemplate": "You should ___ the kettle with vinegar.",
+  "collocation": "descale a coffee maker",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex046",
+  "target": "replace the filter",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "B2",
+  "ipa": "/rɪˈpleɪs ðə ˈfɪltər/",
+  "definition": "Put a new cleaning screen into a machine",
+  "zhHint": "更換濾網",
+  "exampleTemplate": "Remember to ___ in the air purifier.",
+  "collocation": "change the filter",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex047",
+  "target": "unclog",
+  "type": "Verb",
+  "topic": "Household activities",
+  "cefr": "C1",
+  "ipa": "/ʌnˈklɑɡ/",
+  "definition": "Remove whatever is blocking a pipe or drain",
+  "zhHint": "疏通堵塞",
+  "exampleTemplate": "This tool can ___ the shower drain.",
+  "collocation": "unclog a toilet",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex048",
+  "target": "defrost",
+  "type": "Verb",
+  "topic": "Household activities",
+  "cefr": "B2",
+  "ipa": "/diˈfrɔst/",
+  "definition": "Remove ice from a freezer or a windshield",
+  "zhHint": "除霜、解凍",
+  "exampleTemplate": "Turn on the heater to ___ the windshield.",
+  "collocation": "defrost the freezer",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex049",
+  "target": "air out",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "C1",
+  "ipa": "/ɛr aʊt/",
+  "definition": "Let fresh air move through a room or clothes",
+  "zhHint": "通風晾一晾",
+  "exampleTemplate": "Open the windows to ___ the bedroom.",
+  "collocation": "air out a jacket",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex050",
+  "target": "put away",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "B1",
+  "ipa": "/pʊt əˈweɪ/",
+  "definition": "Return things to where they are kept",
+  "zhHint": "收好、歸位",
+  "exampleTemplate": "Please ___ the groceries.",
+  "collocation": "put away clothes",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex051",
+  "target": "water the plants",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "A2",
+  "ipa": "/ˈwɔtər ðə plænts/",
+  "definition": "Give your houseplants what they need to drink",
+  "zhHint": "澆花",
+  "exampleTemplate": "Could you ___ while I'm away?",
+  "collocation": "water the garden",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex052",
+  "target": "change the sheets",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "B1",
+  "ipa": "/tʃeɪndʒ ðə ʃits/",
+  "definition": "Put clean bedding on a mattress",
+  "zhHint": "換床單",
+  "exampleTemplate": "I ___ every two weeks.",
+  "collocation": "fitted sheet",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex053",
+  "target": "sort the recycling",
+  "type": "Phrase",
+  "topic": "Household activities",
+  "cefr": "B2",
+  "ipa": "/sɔrt ðə riˈsaɪklɪŋ/",
+  "definition": "Separate paper, plastic and glass for collection",
+  "zhHint": "回收分類",
+  "exampleTemplate": "We ___ before collection day.",
+  "collocation": "recycling bin",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex054",
+  "target": "dust",
+  "type": "Verb",
+  "topic": "Household activities",
+  "cefr": "B1",
+  "ipa": "/dʌst/",
+  "definition": "Wipe the fine dirt off furniture",
+  "zhHint": "撣灰塵",
+  "exampleTemplate": "I need to ___ the bookshelves.",
+  "collocation": "dust the furniture",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex055",
+  "target": "leftovers",
+  "type": "Noun",
+  "topic": "Food and dining",
+  "cefr": "B1",
+  "ipa": "/ˈlɛftˌoʊvərz/",
+  "definition": "Food that remains after a meal and is saved for later",
+  "zhHint": "剩菜",
+  "exampleTemplate": "We can have the ___ for lunch.",
+  "collocation": "heat up leftovers",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex056",
+  "target": "takeout",
+  "type": "Noun",
+  "topic": "Food and dining",
+  "cefr": "B1",
+  "ipa": "/ˈteɪkaʊt/",
+  "definition": "Restaurant food that you eat somewhere else",
+  "zhHint": "外帶餐點",
+  "exampleTemplate": "Let's just order ___ tonight.",
+  "collocation": "order takeout",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex057",
+  "target": "appetizer",
+  "type": "Noun",
+  "topic": "Food and dining",
+  "cefr": "B1",
+  "ipa": "/ˈæpəˌtaɪzər/",
+  "definition": "A small dish served before the main course",
+  "zhHint": "開胃菜",
+  "exampleTemplate": "We shared an ___ before the pasta.",
+  "collocation": "order an appetizer",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex058",
+  "target": "entrée",
+  "type": "Noun",
+  "topic": "Food and dining",
+  "cefr": "B2",
+  "ipa": "/ˈɑnˌtreɪ/",
+  "definition": "The main dish of a meal in American restaurants",
+  "zhHint": "主菜",
+  "exampleTemplate": "Each ___ comes with a salad.",
+  "collocation": "choose an entrée",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex059",
+  "target": "reservation",
+  "type": "Noun",
+  "topic": "Food and dining",
+  "cefr": "B1",
+  "ipa": "/ˌrɛzərˈveɪʃən/",
+  "definition": "A table or room held for you in advance",
+  "zhHint": "訂位",
+  "exampleTemplate": "Do we need a ___ for Friday night?",
+  "collocation": "make a reservation",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex060",
+  "target": "tip",
+  "type": "Noun",
+  "topic": "Food and dining",
+  "cefr": "A2",
+  "ipa": "/tɪp/",
+  "definition": "Extra money given to a server for good service",
+  "zhHint": "小費",
+  "exampleTemplate": "I usually leave a twenty percent ___.",
+  "collocation": "leave a tip",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex061",
+  "target": "tap water",
+  "type": "Noun",
+  "topic": "Food and dining",
+  "cefr": "B1",
+  "ipa": "/tæp ˈwɔtər/",
+  "definition": "Drinking water straight from the faucet",
+  "zhHint": "自來水",
+  "exampleTemplate": "Just ___ is fine for me, thanks.",
+  "collocation": "a glass of tap water",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex062",
+  "target": "dressing",
+  "type": "Noun",
+  "topic": "Food and dining",
+  "cefr": "B2",
+  "ipa": "/ˈdrɛsɪŋ/",
+  "definition": "The sauce poured over a salad",
+  "zhHint": "沙拉醬",
+  "exampleTemplate": "Could I get the ___ separately?",
+  "collocation": "salad dressing",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex063",
+  "target": "seasoning",
+  "type": "Noun",
+  "topic": "Food and dining",
+  "cefr": "B2",
+  "ipa": "/ˈsizənɪŋ/",
+  "definition": "Salt, herbs or spices added for flavor",
+  "zhHint": "調味料",
+  "exampleTemplate": "This soup needs more ___.",
+  "collocation": "add seasoning",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex064",
+  "target": "bland",
+  "type": "Adjective",
+  "topic": "Food and dining",
+  "cefr": "C1",
+  "ipa": "/blænd/",
+  "definition": "Having very little flavor",
+  "zhHint": "淡而無味",
+  "exampleTemplate": "The sauce tastes ___ without garlic.",
+  "collocation": "bland food",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex065",
+  "target": "stale",
+  "type": "Adjective",
+  "topic": "Food and dining",
+  "cefr": "C1",
+  "ipa": "/steɪl/",
+  "definition": "No longer fresh, especially bread or snacks",
+  "zhHint": "不新鮮、走味",
+  "exampleTemplate": "The chips went ___ because the bag was open.",
+  "collocation": "stale bread",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex066",
+  "target": "soggy",
+  "type": "Adjective",
+  "topic": "Food and dining",
+  "cefr": "C1",
+  "ipa": "/ˈsɑɡi/",
+  "definition": "Unpleasantly wet and soft",
+  "zhHint": "濕軟的",
+  "exampleTemplate": "The fries got ___ on the way home.",
+  "collocation": "soggy cereal",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex067",
+  "target": "crunchy",
+  "type": "Adjective",
+  "topic": "Food and dining",
+  "cefr": "B2",
+  "ipa": "/ˈkrʌntʃi/",
+  "definition": "Making a crisp noise when you bite it",
+  "zhHint": "脆的",
+  "exampleTemplate": "I like my peanut butter ___.",
+  "collocation": "crunchy vegetables",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex068",
+  "target": "grab a bite",
+  "type": "Phrase",
+  "topic": "Food and dining",
+  "cefr": "B2",
+  "ipa": "/ɡræb ə baɪt/",
+  "definition": "Eat something quickly and casually",
+  "zhHint": "隨便吃點東西",
+  "exampleTemplate": "Do you want to ___ after class?",
+  "collocation": "grab a bite to eat",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex069",
+  "target": "eat out",
+  "type": "Phrase",
+  "topic": "Food and dining",
+  "cefr": "B1",
+  "ipa": "/it aʊt/",
+  "definition": "Have a meal at a restaurant instead of at home",
+  "zhHint": "外食",
+  "exampleTemplate": "We only ___ on weekends.",
+  "collocation": "eat out often",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex070",
+  "target": "pig out",
+  "type": "Phrase",
+  "topic": "Food and dining",
+  "cefr": "C1",
+  "ipa": "/pɪɡ aʊt/",
+  "definition": "Eat a very large amount with enjoyment",
+  "zhHint": "大吃特吃",
+  "exampleTemplate": "We always ___ on snacks during movie night.",
+  "collocation": "pig out on pizza",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex071",
+  "target": "whip up",
+  "type": "Phrase",
+  "topic": "Food and dining",
+  "cefr": "C1",
+  "ipa": "/wɪp ʌp/",
+  "definition": "Make food quickly and easily",
+  "zhHint": "快速做出（餐點）",
+  "exampleTemplate": "I can ___ an omelet in five minutes.",
+  "collocation": "whip up a meal",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex072",
+  "target": "food coma",
+  "type": "Noun",
+  "topic": "Food and dining",
+  "cefr": "C1",
+  "ipa": "/fud ˈkoʊmə/",
+  "definition": "The sleepy feeling after a very big meal",
+  "zhHint": "飯後昏睡感",
+  "exampleTemplate": "That buffet put me in a ___.",
+  "collocation": "slip into a food coma",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex073",
+  "target": "small talk",
+  "type": "Noun",
+  "topic": "Social interactions",
+  "cefr": "B2",
+  "ipa": "/smɔl tɔk/",
+  "definition": "Light conversation about unimportant things",
+  "zhHint": "寒暄閒聊",
+  "exampleTemplate": "I'm not good at ___ at networking events.",
+  "collocation": "make small talk",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex074",
+  "target": "hit it off",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "C1",
+  "ipa": "/hɪt ɪt ɔf/",
+  "definition": "Become friendly right away",
+  "zhHint": "一見如故",
+  "exampleTemplate": "I could tell the two of them would ___.",
+  "collocation": "hit it off with someone",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex075",
+  "target": "catch up",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "B1",
+  "ipa": "/kætʃ ʌp/",
+  "definition": "Talk to learn what has happened since you last met",
+  "zhHint": "敘舊、聊近況",
+  "exampleTemplate": "Let's get coffee and ___.",
+  "collocation": "catch up with a friend",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex076",
+  "target": "drop by",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "B2",
+  "ipa": "/drɑp baɪ/",
+  "definition": "Visit briefly without a formal plan",
+  "zhHint": "順道拜訪",
+  "exampleTemplate": "Feel free to ___ this afternoon.",
+  "collocation": "drop by the office",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex077",
+  "target": "flake",
+  "type": "Verb",
+  "topic": "Social interactions",
+  "cefr": "C1",
+  "ipa": "/fleɪk/",
+  "definition": "Cancel or fail to show up at the last minute, informally",
+  "zhHint": "放鴿子",
+  "exampleTemplate": "Please don't ___ on us again.",
+  "collocation": "flake on someone",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex078",
+  "target": "third wheel",
+  "type": "Noun",
+  "topic": "Social interactions",
+  "cefr": "C1",
+  "ipa": "/θɝd wil/",
+  "definition": "An extra person who feels awkward with a couple",
+  "zhHint": "電燈泡",
+  "exampleTemplate": "I don't want to be the ___ on your date.",
+  "collocation": "feel like a third wheel",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex079",
+  "target": "rain check",
+  "type": "Noun",
+  "topic": "Social interactions",
+  "cefr": "C1",
+  "ipa": "/reɪn tʃɛk/",
+  "definition": "A promise to accept an invitation another time",
+  "zhHint": "改天再約",
+  "exampleTemplate": "I can't tonight, but can I take a ___?",
+  "collocation": "take a rain check",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex080",
+  "target": "break the ice",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "B2",
+  "ipa": "/breɪk ði aɪs/",
+  "definition": "Do something to make strangers feel relaxed",
+  "zhHint": "打破僵局",
+  "exampleTemplate": "A short game can help ___.",
+  "collocation": "an icebreaker",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex081",
+  "target": "keep in touch",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "B1",
+  "ipa": "/kip ɪn tʌtʃ/",
+  "definition": "Continue to communicate after parting",
+  "zhHint": "保持聯絡",
+  "exampleTemplate": "Let's ___ after graduation.",
+  "collocation": "keep in touch with",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex082",
+  "target": "stand someone up",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "C1",
+  "ipa": "/stænd ˈsʌmwʌn ʌp/",
+  "definition": "Fail to appear for a date or meeting without warning",
+  "zhHint": "爽約",
+  "exampleTemplate": "It's rude to ___ without a message.",
+  "collocation": "get stood up",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex083",
+  "target": "butt in",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "C1",
+  "ipa": "/bʌt ɪn/",
+  "definition": "Interrupt a conversation rudely",
+  "zhHint": "插嘴",
+  "exampleTemplate": "I hate to ___, but we're out of time.",
+  "collocation": "butt into a conversation",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex084",
+  "target": "vent",
+  "type": "Verb",
+  "topic": "Social interactions",
+  "cefr": "C1",
+  "ipa": "/vɛnt/",
+  "definition": "Talk about something that upsets you to release the feeling",
+  "zhHint": "吐苦水",
+  "exampleTemplate": "Sometimes I just need to ___.",
+  "collocation": "vent about work",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex085",
+  "target": "bail",
+  "type": "Verb",
+  "topic": "Social interactions",
+  "cefr": "C1",
+  "ipa": "/beɪl/",
+  "definition": "Leave or cancel suddenly, informally",
+  "zhHint": "臨時落跑",
+  "exampleTemplate": "If the party is boring, we can ___.",
+  "collocation": "bail on plans",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex086",
+  "target": "get along",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "B1",
+  "ipa": "/ɡɛt əˈlɔŋ/",
+  "definition": "Have a friendly relationship",
+  "zhHint": "相處融洽",
+  "exampleTemplate": "My roommates and I ___ well.",
+  "collocation": "get along with",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex087",
+  "target": "have someone over",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "B2",
+  "ipa": "/hæv ˈsʌmwʌn ˈoʊvər/",
+  "definition": "Invite a person to your home",
+  "zhHint": "邀人來家裡",
+  "exampleTemplate": "We should ___ for dinner sometime.",
+  "collocation": "have friends over",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex088",
+  "target": "hang out",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "B1",
+  "ipa": "/hæŋ aʊt/",
+  "definition": "Spend relaxed time with someone",
+  "zhHint": "一起消磨時間",
+  "exampleTemplate": "Do you want to ___ this weekend?",
+  "collocation": "hang out with friends",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex089",
+  "target": "ghost",
+  "type": "Verb",
+  "topic": "Social interactions",
+  "cefr": "C1",
+  "ipa": "/ɡoʊst/",
+  "definition": "Suddenly stop replying to someone without explanation",
+  "zhHint": "已讀不回、人間蒸發",
+  "exampleTemplate": "It's kinder to say no than to ___ someone.",
+  "collocation": "get ghosted",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex090",
+  "target": "chime in",
+  "type": "Phrase",
+  "topic": "Social interactions",
+  "cefr": "C1",
+  "ipa": "/tʃaɪm ɪn/",
+  "definition": "Join a discussion to add a comment",
+  "zhHint": "插話補充",
+  "exampleTemplate": "Feel free to ___ if you have ideas.",
+  "collocation": "chime in with",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex091",
+  "target": "overwhelmed",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B2",
+  "ipa": "/ˌoʊvərˈwɛlmd/",
+  "definition": "Feeling that there is too much to handle",
+  "zhHint": "不堪負荷",
+  "exampleTemplate": "I feel ___ during finals week.",
+  "collocation": "completely overwhelmed",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex092",
+  "target": "frustrated",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B1",
+  "ipa": "/ˈfrʌstreɪtɪd/",
+  "definition": "Annoyed because you cannot do or get what you want",
+  "zhHint": "挫折煩躁",
+  "exampleTemplate": "I get ___ when my code won't run.",
+  "collocation": "frustrated with",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex093",
+  "target": "relieved",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B2",
+  "ipa": "/rɪˈlivd/",
+  "definition": "Glad that something bad did not happen or has ended",
+  "zhHint": "鬆一口氣",
+  "exampleTemplate": "I was so ___ that the exam was over.",
+  "collocation": "feel relieved",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex094",
+  "target": "anxious",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B2",
+  "ipa": "/ˈæŋkʃəs/",
+  "definition": "Worried and uneasy about what might happen",
+  "zhHint": "焦慮",
+  "exampleTemplate": "She gets ___ before presentations.",
+  "collocation": "anxious about",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex095",
+  "target": "awkward",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B2",
+  "ipa": "/ˈɔkwərd/",
+  "definition": "Socially uncomfortable",
+  "zhHint": "尷尬、彆扭",
+  "exampleTemplate": "There was an ___ silence after the joke.",
+  "collocation": "an awkward moment",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex096",
+  "target": "embarrassed",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B1",
+  "ipa": "/ɪmˈbærəst/",
+  "definition": "Ashamed or self-conscious about something you did",
+  "zhHint": "難為情",
+  "exampleTemplate": "I was ___ when I forgot her name.",
+  "collocation": "feel embarrassed",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex097",
+  "target": "grumpy",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B2",
+  "ipa": "/ˈɡrʌmpi/",
+  "definition": "Easily annoyed, often because of tiredness",
+  "zhHint": "脾氣暴躁",
+  "exampleTemplate": "I'm always ___ before coffee.",
+  "collocation": "a grumpy mood",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex098",
+  "target": "cranky",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "C1",
+  "ipa": "/ˈkræŋki/",
+  "definition": "Irritable and likely to complain, like a tired child",
+  "zhHint": "鬧脾氣",
+  "exampleTemplate": "The kids get ___ without a nap.",
+  "collocation": "a cranky toddler",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex099",
+  "target": "thrilled",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "C1",
+  "ipa": "/θrɪld/",
+  "definition": "Extremely happy and excited",
+  "zhHint": "欣喜若狂",
+  "exampleTemplate": "We were ___ to hear the news.",
+  "collocation": "thrilled about",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex100",
+  "target": "bummed",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "C1",
+  "ipa": "/bʌmd/",
+  "definition": "Disappointed, informally",
+  "zhHint": "沮喪（口語）",
+  "exampleTemplate": "I was really ___ that the show got cancelled.",
+  "collocation": "bummed out",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex101",
+  "target": "on edge",
+  "type": "Phrase",
+  "topic": "Emotions and personality",
+  "cefr": "C1",
+  "ipa": "/ɑn ɛdʒ/",
+  "definition": "Nervous and unable to relax",
+  "zhHint": "緊繃不安",
+  "exampleTemplate": "Everyone was ___ before the results came out.",
+  "collocation": "feel on edge",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex102",
+  "target": "easygoing",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B2",
+  "ipa": "/ˌiziˈɡoʊɪŋ/",
+  "definition": "Relaxed and not easily bothered",
+  "zhHint": "隨和",
+  "exampleTemplate": "My advisor is pretty ___ about deadlines.",
+  "collocation": "an easygoing person",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex103",
+  "target": "outgoing",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B2",
+  "ipa": "/ˈaʊtˌɡoʊɪŋ/",
+  "definition": "Friendly and keen to meet people",
+  "zhHint": "外向",
+  "exampleTemplate": "He is much more ___ than his brother.",
+  "collocation": "an outgoing personality",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex104",
+  "target": "stubborn",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B2",
+  "ipa": "/ˈstʌbərn/",
+  "definition": "Refusing to change your mind",
+  "zhHint": "固執",
+  "exampleTemplate": "Don't be so ___ about asking for help.",
+  "collocation": "stubborn as a mule",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex105",
+  "target": "picky",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B2",
+  "ipa": "/ˈpɪki/",
+  "definition": "Hard to please because you only like certain things",
+  "zhHint": "挑剔",
+  "exampleTemplate": "I'm a ___ eater.",
+  "collocation": "picky about",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex106",
+  "target": "clingy",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "C1",
+  "ipa": "/ˈklɪŋi/",
+  "definition": "Wanting to be with someone all the time",
+  "zhHint": "黏人",
+  "exampleTemplate": "The puppy gets ___ at night.",
+  "collocation": "a clingy child",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex107",
+  "target": "thoughtful",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "B2",
+  "ipa": "/ˈθɔtfəl/",
+  "definition": "Showing care for what others need",
+  "zhHint": "體貼周到",
+  "exampleTemplate": "It was so ___ of you to bring soup.",
+  "collocation": "a thoughtful gift",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex108",
+  "target": "petty",
+  "type": "Adjective",
+  "topic": "Emotions and personality",
+  "cefr": "C1",
+  "ipa": "/ˈpɛti/",
+  "definition": "Caring too much about small, unimportant wrongs",
+  "zhHint": "小心眼",
+  "exampleTemplate": "It seems ___ to argue over one dollar.",
+  "collocation": "petty complaints",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex109",
+  "target": "office hours",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "B1",
+  "ipa": "/ˈɔfɪs ˌaʊərz/",
+  "definition": "Set times when a teacher is available for questions",
+  "zhHint": "答疑時間",
+  "exampleTemplate": "I'll ask about it during ___.",
+  "collocation": "attend office hours",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex110",
+  "target": "syllabus",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "B2",
+  "ipa": "/ˈsɪləbəs/",
+  "definition": "The document describing a course, its schedule and grading",
+  "zhHint": "課程大綱",
+  "exampleTemplate": "The late policy is in the ___.",
+  "collocation": "course syllabus",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex111",
+  "target": "extension",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "B2",
+  "ipa": "/ɪkˈstɛnʃən/",
+  "definition": "Extra time granted past a deadline",
+  "zhHint": "延期繳交",
+  "exampleTemplate": "Can I ask for an ___ on the paper?",
+  "collocation": "request an extension",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex112",
+  "target": "prerequisite",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "C1",
+  "ipa": "/ˌpriˈrɛkwəzɪt/",
+  "definition": "A course you must finish before taking another",
+  "zhHint": "先修課",
+  "exampleTemplate": "Linear algebra is a ___ for this class.",
+  "collocation": "meet the prerequisite",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex113",
+  "target": "audit a class",
+  "type": "Phrase",
+  "topic": "University life",
+  "cefr": "C1",
+  "ipa": "/ˈɔdɪt ə klæs/",
+  "definition": "Attend a course without receiving a grade",
+  "zhHint": "旁聽",
+  "exampleTemplate": "I might ___ on databases this fall.",
+  "collocation": "audit a course",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex114",
+  "target": "drop a class",
+  "type": "Phrase",
+  "topic": "University life",
+  "cefr": "B2",
+  "ipa": "/drɑp ə klæs/",
+  "definition": "Officially stop taking a course",
+  "zhHint": "退選",
+  "exampleTemplate": "I had to ___ because of a conflict.",
+  "collocation": "add or drop",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex115",
+  "target": "pull an all-nighter",
+  "type": "Phrase",
+  "topic": "University life",
+  "cefr": "C1",
+  "ipa": "/pʊl ən ˌɔlˈnaɪtər/",
+  "definition": "Stay awake the whole night to work or study",
+  "zhHint": "熬通宵",
+  "exampleTemplate": "I don't want to ___ before the exam.",
+  "collocation": "an all-nighter",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex116",
+  "target": "cram",
+  "type": "Verb",
+  "topic": "University life",
+  "cefr": "B2",
+  "ipa": "/kræm/",
+  "definition": "Study a lot in a short time right before a test",
+  "zhHint": "臨時抱佛腳",
+  "exampleTemplate": "I always end up having to ___.",
+  "collocation": "cram for an exam",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex117",
+  "target": "thesis defense",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "C1",
+  "ipa": "/ˈθisɪs dɪˈfɛns/",
+  "definition": "The oral exam where a graduate student justifies their research",
+  "zhHint": "論文口試",
+  "exampleTemplate": "Her ___ is scheduled for May.",
+  "collocation": "defend a thesis",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex118",
+  "target": "advisor",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "B2",
+  "ipa": "/ədˈvaɪzər/",
+  "definition": "The professor who guides a student's studies",
+  "zhHint": "指導教授",
+  "exampleTemplate": "I meet my ___ every other week.",
+  "collocation": "academic advisor",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex119",
+  "target": "assistantship",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "C1",
+  "ipa": "/əˈsɪstəntˌʃɪp/",
+  "definition": "A paid university position for a graduate student",
+  "zhHint": "助理獎學金職位",
+  "exampleTemplate": "A research ___ covers my tuition.",
+  "collocation": "teaching assistantship",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex120",
+  "target": "curve",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "C1",
+  "ipa": "/kɝv/",
+  "definition": "A grading adjustment based on how the whole class performed",
+  "zhHint": "成績曲線調整",
+  "exampleTemplate": "The midterm was graded on a ___.",
+  "collocation": "grade on a curve",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex121",
+  "target": "lecture hall",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "B1",
+  "ipa": "/ˈlɛktʃər hɔl/",
+  "definition": "A large room where classes are taught to many students",
+  "zhHint": "階梯教室",
+  "exampleTemplate": "The ___ seats three hundred people.",
+  "collocation": "a packed lecture hall",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex122",
+  "target": "study group",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "A2",
+  "ipa": "/ˈstʌdi ɡrup/",
+  "definition": "Students who meet to review material together",
+  "zhHint": "讀書會",
+  "exampleTemplate": "Our ___ meets on Sundays.",
+  "collocation": "join a study group",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex123",
+  "target": "peer review",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "C1",
+  "ipa": "/pɪr rɪˈvju/",
+  "definition": "Evaluation of work by others in the same field or class",
+  "zhHint": "同儕審查",
+  "exampleTemplate": "The draft is due for ___ on Monday.",
+  "collocation": "submit for peer review",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex124",
+  "target": "office supplies",
+  "type": "Noun",
+  "topic": "University life",
+  "cefr": "B1",
+  "ipa": "/ˈɔfɪs səˌplaɪz/",
+  "definition": "Things such as pens, paper and folders used for work",
+  "zhHint": "文具用品",
+  "exampleTemplate": "The department pays for ___.",
+  "collocation": "order office supplies",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex125",
+  "target": "swamped",
+  "type": "Adjective",
+  "topic": "University life",
+  "cefr": "C1",
+  "ipa": "/swɑmpt/",
+  "definition": "Extremely busy with too much to do",
+  "zhHint": "忙到不行",
+  "exampleTemplate": "I'm ___ with grading this week.",
+  "collocation": "swamped with work",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex126",
+  "target": "wing it",
+  "type": "Phrase",
+  "topic": "University life",
+  "cefr": "C1",
+  "ipa": "/wɪŋ ɪt/",
+  "definition": "Do something without preparing",
+  "zhHint": "臨場發揮",
+  "exampleTemplate": "I didn't rehearse, so I'll have to ___.",
+  "collocation": "just wing it",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex127",
+  "target": "circle back",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/ˈsɝkəl bæk/",
+  "definition": "Return to a topic later",
+  "zhHint": "稍後再回來討論",
+  "exampleTemplate": "Let's ___ to the budget tomorrow.",
+  "collocation": "circle back on",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex128",
+  "target": "touch base",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/tʌtʃ beɪs/",
+  "definition": "Contact someone briefly to share an update",
+  "zhHint": "簡短聯繫一下",
+  "exampleTemplate": "I wanted to ___ about the schedule.",
+  "collocation": "touch base with",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex129",
+  "target": "follow up",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "B2",
+  "ipa": "/ˈfɑloʊ ʌp/",
+  "definition": "Contact someone again to continue a matter",
+  "zhHint": "後續追蹤",
+  "exampleTemplate": "I'll ___ with an email this afternoon.",
+  "collocation": "follow up on",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex130",
+  "target": "loop someone in",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/lup ˈsʌmwʌn ɪn/",
+  "definition": "Include a person in a discussion so they stay informed",
+  "zhHint": "把某人加入討論",
+  "exampleTemplate": "Don't forget to ___ before you make big changes.",
+  "collocation": "keep in the loop",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex131",
+  "target": "push back",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/pʊʃ bæk/",
+  "definition": "Disagree with or resist a request or plan",
+  "zhHint": "提出異議",
+  "exampleTemplate": "It's fine to ___ on an unrealistic deadline.",
+  "collocation": "pushback from the team",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex132",
+  "target": "table it",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/ˈteɪbəl ɪt/",
+  "definition": "Postpone discussion of something, in American usage",
+  "zhHint": "暫緩討論",
+  "exampleTemplate": "We're out of time, so let's ___.",
+  "collocation": "table a proposal",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex133",
+  "target": "bandwidth",
+  "type": "Noun",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/ˈbændˌwɪdθ/",
+  "definition": "The time and energy available to take on work",
+  "zhHint": "餘力、心力",
+  "exampleTemplate": "I don't have the ___ for another project.",
+  "collocation": "have the bandwidth",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex134",
+  "target": "deliverable",
+  "type": "Noun",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/dɪˈlɪvərəbəl/",
+  "definition": "A concrete result that must be handed over",
+  "zhHint": "交付成果",
+  "exampleTemplate": "The first ___ is due in June.",
+  "collocation": "key deliverables",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex135",
+  "target": "action item",
+  "type": "Noun",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/ˈækʃən ˌaɪtəm/",
+  "definition": "A task assigned during a meeting",
+  "zhHint": "待辦事項",
+  "exampleTemplate": "Each ___ needs an owner.",
+  "collocation": "review action items",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex136",
+  "target": "on the same page",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "B2",
+  "ipa": "/ɑn ðə seɪm peɪdʒ/",
+  "definition": "Sharing the same understanding",
+  "zhHint": "共識一致",
+  "exampleTemplate": "Before we start, let's make sure we're ___.",
+  "collocation": "get on the same page",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex137",
+  "target": "heads-down",
+  "type": "Adjective",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/ˌhɛdz ˈdaʊn/",
+  "definition": "Fully concentrated on work without interruption",
+  "zhHint": "埋頭專注",
+  "exampleTemplate": "I'll be ___ until the release.",
+  "collocation": "heads-down time",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex138",
+  "target": "wiggle room",
+  "type": "Noun",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/ˈwɪɡəl rum/",
+  "definition": "A little freedom to change a plan or limit",
+  "zhHint": "彈性空間",
+  "exampleTemplate": "Is there any ___ on the price?",
+  "collocation": "leave some wiggle room",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex139",
+  "target": "sign off on",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/saɪn ɔf ɑn/",
+  "definition": "Give official approval to something",
+  "zhHint": "核准",
+  "exampleTemplate": "My manager has to ___ the purchase.",
+  "collocation": "sign-off",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex140",
+  "target": "take the lead",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "B2",
+  "ipa": "/teɪk ðə lid/",
+  "definition": "Accept responsibility for directing something",
+  "zhHint": "主導",
+  "exampleTemplate": "Who wants to ___ on testing?",
+  "collocation": "take the lead on",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex141",
+  "target": "run it by",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/rʌn ɪt baɪ/",
+  "definition": "Ask a person's opinion before acting",
+  "zhHint": "先讓某人看過",
+  "exampleTemplate": "I'd like to ___ my advisor first.",
+  "collocation": "run an idea by someone",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex142",
+  "target": "keep me posted",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "B2",
+  "ipa": "/kip mi ˈpoʊstɪd/",
+  "definition": "Continue to send me news about something",
+  "zhHint": "有消息告訴我",
+  "exampleTemplate": "Good luck, and ___.",
+  "collocation": "keep someone posted",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex143",
+  "target": "ballpark figure",
+  "type": "Noun",
+  "topic": "Workplace communication",
+  "cefr": "C1",
+  "ipa": "/ˈbɔlˌpɑrk ˈfɪɡjər/",
+  "definition": "A rough estimate of a number",
+  "zhHint": "大概數字",
+  "exampleTemplate": "Can you give me a ___ for the cost?",
+  "collocation": "in the ballpark",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex144",
+  "target": "step out",
+  "type": "Phrase",
+  "topic": "Workplace communication",
+  "cefr": "B2",
+  "ipa": "/stɛp aʊt/",
+  "definition": "Leave a room or office for a short time",
+  "zhHint": "暫時離開",
+  "exampleTemplate": "I need to ___ for a call.",
+  "collocation": "step out for a minute",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex145",
+  "target": "figure out",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B1",
+  "ipa": "/ˈfɪɡjər aʊt/",
+  "definition": "Understand or solve something by thinking",
+  "zhHint": "弄清楚",
+  "exampleTemplate": "I can't ___ why the test fails.",
+  "collocation": "figure out how",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex146",
+  "target": "come up with",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B2",
+  "ipa": "/kʌm ʌp wɪð/",
+  "definition": "Produce an idea or plan",
+  "zhHint": "想出",
+  "exampleTemplate": "We need to ___ a better name.",
+  "collocation": "come up with an idea",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex147",
+  "target": "put off",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B2",
+  "ipa": "/pʊt ɔf/",
+  "definition": "Delay doing something",
+  "zhHint": "拖延",
+  "exampleTemplate": "Don't ___ your application.",
+  "collocation": "put off doing",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex148",
+  "target": "call off",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B2",
+  "ipa": "/kɔl ɔf/",
+  "definition": "Cancel a planned event",
+  "zhHint": "取消",
+  "exampleTemplate": "They may ___ the game because of rain.",
+  "collocation": "call off a meeting",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex149",
+  "target": "look into",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B2",
+  "ipa": "/lʊk ˈɪntu/",
+  "definition": "Investigate something",
+  "zhHint": "調查了解",
+  "exampleTemplate": "I'll ___ the billing error.",
+  "collocation": "look into the matter",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex150",
+  "target": "bring up",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B2",
+  "ipa": "/brɪŋ ʌp/",
+  "definition": "Mention a topic",
+  "zhHint": "提起（話題）",
+  "exampleTemplate": "I didn't want to ___ money at dinner.",
+  "collocation": "bring up an issue",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex151",
+  "target": "turn out",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B2",
+  "ipa": "/tɝn aʊt/",
+  "definition": "Prove to be in the end",
+  "zhHint": "結果是",
+  "exampleTemplate": "These rumors often ___ to be false.",
+  "collocation": "turns out that",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex152",
+  "target": "end up",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B1",
+  "ipa": "/ɛnd ʌp/",
+  "definition": "Finally be in a place or situation, often unplanned",
+  "zhHint": "最後竟然",
+  "exampleTemplate": "If we miss the bus, we'll ___ walking.",
+  "collocation": "end up doing",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex153",
+  "target": "show up",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B1",
+  "ipa": "/ʃoʊ ʌp/",
+  "definition": "Arrive or appear",
+  "zhHint": "出現、到場",
+  "exampleTemplate": "Only five people bothered to ___.",
+  "collocation": "show up late",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex154",
+  "target": "put up with",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "C1",
+  "ipa": "/pʊt ʌp wɪð/",
+  "definition": "Tolerate something unpleasant",
+  "zhHint": "忍受",
+  "exampleTemplate": "I can't ___ the noise any longer.",
+  "collocation": "put up with someone",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex155",
+  "target": "cut back on",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B2",
+  "ipa": "/kʌt bæk ɑn/",
+  "definition": "Reduce the amount of something you use or do",
+  "zhHint": "減少",
+  "exampleTemplate": "I'm trying to ___ caffeine.",
+  "collocation": "cut back on spending",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex156",
+  "target": "run into",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B2",
+  "ipa": "/rʌn ˈɪntu/",
+  "definition": "Meet someone or meet a problem by chance",
+  "zhHint": "偶遇、遇到（問題）",
+  "exampleTemplate": "You might ___ a few bugs at first.",
+  "collocation": "run into trouble",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex157",
+  "target": "back out",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "C1",
+  "ipa": "/bæk aʊt/",
+  "definition": "Withdraw from an agreement or plan",
+  "zhHint": "打退堂鼓",
+  "exampleTemplate": "It's too late to ___ now.",
+  "collocation": "back out of a deal",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex158",
+  "target": "pass out",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "B2",
+  "ipa": "/pæs aʊt/",
+  "definition": "Lose consciousness",
+  "zhHint": "昏倒",
+  "exampleTemplate": "Drink water or you might ___ in this heat.",
+  "collocation": "pass out from exhaustion",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex159",
+  "target": "chip in",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "C1",
+  "ipa": "/tʃɪp ɪn/",
+  "definition": "Contribute money or help with others",
+  "zhHint": "湊錢、幫忙",
+  "exampleTemplate": "Everyone can ___ for the gift.",
+  "collocation": "chip in ten dollars",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex160",
+  "target": "zone out",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "C1",
+  "ipa": "/zoʊn aʊt/",
+  "definition": "Stop paying attention without noticing",
+  "zhHint": "放空恍神",
+  "exampleTemplate": "I tend to ___ after an hour of lectures.",
+  "collocation": "zone out in class",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex161",
+  "target": "brush up on",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "C1",
+  "ipa": "/brʌʃ ʌp ɑn/",
+  "definition": "Practice a skill you have partly forgotten",
+  "zhHint": "複習溫故",
+  "exampleTemplate": "I should ___ my statistics.",
+  "collocation": "brush up on skills",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex162",
+  "target": "get away with",
+  "type": "Phrase",
+  "topic": "Phrasal verbs",
+  "cefr": "C1",
+  "ipa": "/ɡɛt əˈweɪ wɪð/",
+  "definition": "Do something wrong without being punished",
+  "zhHint": "逃過懲罰",
+  "exampleTemplate": "You can't ___ skipping every class.",
+  "collocation": "get away with it",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex163",
+  "target": "get cold feet",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/ɡɛt koʊld fit/",
+  "definition": "Become nervous and hesitate just before a big step",
+  "zhHint": "臨陣退縮",
+  "exampleTemplate": "Some people ___ right before the wedding.",
+  "collocation": "cold feet about",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex164",
+  "target": "under the weather",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "B2",
+  "ipa": "/ˈʌndər ðə ˈwɛðər/",
+  "definition": "Feeling slightly ill",
+  "zhHint": "身體不太舒服",
+  "exampleTemplate": "I'm a bit ___, so I'll stay home.",
+  "collocation": "feel under the weather",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex165",
+  "target": "hit the books",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/hɪt ðə bʊks/",
+  "definition": "Start studying seriously",
+  "zhHint": "開始苦讀",
+  "exampleTemplate": "Break is over, so it's time to ___.",
+  "collocation": "hit the books hard",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex166",
+  "target": "call it a day",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "B2",
+  "ipa": "/kɔl ɪt ə deɪ/",
+  "definition": "Stop working for the rest of the day",
+  "zhHint": "今天到此為止",
+  "exampleTemplate": "It's almost midnight, so let's ___.",
+  "collocation": "call it a night",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex167",
+  "target": "piece of cake",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "B1",
+  "ipa": "/pis əv keɪk/",
+  "definition": "Something very easy",
+  "zhHint": "小事一樁",
+  "exampleTemplate": "The quiz was a ___.",
+  "collocation": "a piece of cake",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex168",
+  "target": "cost an arm and a leg",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/kɔst ən ɑrm ənd ə lɛɡ/",
+  "definition": "Be extremely expensive",
+  "zhHint": "貴得要命",
+  "exampleTemplate": "Textbooks can ___.",
+  "collocation": "charge an arm and a leg",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex169",
+  "target": "once in a blue moon",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/wʌns ɪn ə blu mun/",
+  "definition": "Very rarely",
+  "zhHint": "千載難逢、難得一次",
+  "exampleTemplate": "I only see a movie in a theater ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex170",
+  "target": "on the fence",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/ɑn ðə fɛns/",
+  "definition": "Undecided between two choices",
+  "zhHint": "猶豫不決",
+  "exampleTemplate": "I'm still ___ about the internship.",
+  "collocation": "sit on the fence",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex171",
+  "target": "spill the beans",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/spɪl ðə binz/",
+  "definition": "Reveal a secret",
+  "zhHint": "洩漏祕密",
+  "exampleTemplate": "Please don't ___ about the party.",
+  "collocation": "spill the beans about",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex172",
+  "target": "hit the sack",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/hɪt ðə sæk/",
+  "definition": "Go to bed",
+  "zhHint": "上床睡覺",
+  "exampleTemplate": "I'm exhausted, so I'm going to ___.",
+  "collocation": "time to hit the sack",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex173",
+  "target": "ring a bell",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "B2",
+  "ipa": "/rɪŋ ə bɛl/",
+  "definition": "Sound familiar",
+  "zhHint": "聽起來耳熟",
+  "exampleTemplate": "Does the name Alex ___?",
+  "collocation": "ring any bells",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex174",
+  "target": "in a nutshell",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/ɪn ə ˈnʌtˌʃɛl/",
+  "definition": "Summarized very briefly",
+  "zhHint": "簡而言之",
+  "exampleTemplate": "That's our project ___.",
+  "collocation": "put it in a nutshell",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex175",
+  "target": "get the hang of",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/ɡɛt ðə hæŋ əv/",
+  "definition": "Learn how to do something through practice",
+  "zhHint": "掌握訣竅",
+  "exampleTemplate": "You'll soon ___ the new software.",
+  "collocation": "get the hang of it",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex176",
+  "target": "bite off more than you can chew",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/baɪt ɔf mɔr ðən ju kæn tʃu/",
+  "definition": "Take on more than you are able to handle",
+  "zhHint": "貪多嚼不爛",
+  "exampleTemplate": "Don't ___ by taking five courses at once.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex177",
+  "target": "play it by ear",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/pleɪ ɪt baɪ ɪr/",
+  "definition": "Decide what to do as things happen",
+  "zhHint": "見機行事",
+  "exampleTemplate": "We have no plan, so let's ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex178",
+  "target": "the last straw",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/ðə læst strɔ/",
+  "definition": "The final annoyance that makes you lose patience",
+  "zhHint": "最後一根稻草",
+  "exampleTemplate": "The third cancelled flight was ___.",
+  "collocation": "that was the last straw",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex179",
+  "target": "up in the air",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "B2",
+  "ipa": "/ʌp ɪn ði ɛr/",
+  "definition": "Not yet decided",
+  "zhHint": "懸而未決",
+  "exampleTemplate": "Our travel dates are still ___.",
+  "collocation": "leave up in the air",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex180",
+  "target": "miss the boat",
+  "type": "Phrase",
+  "topic": "Everyday idioms",
+  "cefr": "C1",
+  "ipa": "/mɪs ðə boʊt/",
+  "definition": "Lose a chance by acting too late",
+  "zhHint": "錯失良機",
+  "exampleTemplate": "Apply early or you'll ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex181",
+  "target": "I'm down",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "C1",
+  "ipa": "/aɪm daʊn/",
+  "definition": "A casual way to say you want to join",
+  "zhHint": "我可以、算我一份",
+  "exampleTemplate": "Tacos tonight? Sure, ___.",
+  "collocation": "I'm down for that",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex182",
+  "target": "my bad",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B2",
+  "ipa": "/maɪ bæd/",
+  "definition": "A casual way to admit a small mistake",
+  "zhHint": "我的錯",
+  "exampleTemplate": "I took your chair; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex183",
+  "target": "no worries",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B1",
+  "ipa": "/noʊ ˈwɝiz/",
+  "definition": "A relaxed reply meaning something is not a problem",
+  "zhHint": "沒關係",
+  "exampleTemplate": "Sorry I'm late. Oh, ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex184",
+  "target": "fair enough",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B2",
+  "ipa": "/fɛr ɪˈnʌf/",
+  "definition": "A way to accept that someone's point is reasonable",
+  "zhHint": "有道理",
+  "exampleTemplate": "You'd rather stay in? ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex185",
+  "target": "that makes sense",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B1",
+  "ipa": "/ðæt meɪks sɛns/",
+  "definition": "A way to say you understand the reasoning",
+  "zhHint": "合理、懂了",
+  "exampleTemplate": "Oh, the store closes early on Sundays; ___.",
+  "collocation": "makes sense to me",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex186",
+  "target": "I'm good",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B2",
+  "ipa": "/aɪm ɡʊd/",
+  "definition": "A casual way to politely decline an offer",
+  "zhHint": "不用了謝謝",
+  "exampleTemplate": "More coffee? No thanks, ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex187",
+  "target": "sounds like a plan",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B2",
+  "ipa": "/saʊndz laɪk ə plæn/",
+  "definition": "A way to agree to a suggestion",
+  "zhHint": "就這麼說定",
+  "exampleTemplate": "Meet at noon by the library? ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex188",
+  "target": "it's up to you",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B1",
+  "ipa": "/ɪts ʌp tə ju/",
+  "definition": "A way to let the other person decide",
+  "zhHint": "你決定",
+  "exampleTemplate": "Pizza or sushi? ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex189",
+  "target": "I'll pass",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B2",
+  "ipa": "/aɪl pæs/",
+  "definition": "A casual way to say you will not take part",
+  "zhHint": "我就不了",
+  "exampleTemplate": "Karaoke? I think ___.",
+  "collocation": "take a pass",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex190",
+  "target": "what are you up to",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B1",
+  "ipa": "/wət ər ju ʌp tu/",
+  "definition": "An informal way to ask about someone's plans or activity",
+  "zhHint": "你在忙什麼",
+  "exampleTemplate": "Hey, ___ this weekend?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex191",
+  "target": "long story short",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "C1",
+  "ipa": "/lɔŋ ˈstɔri ʃɔrt/",
+  "definition": "A way to skip details and give the outcome",
+  "zhHint": "長話短說",
+  "exampleTemplate": "___, we missed the flight.",
+  "collocation": "to make a long story short",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex192",
+  "target": "you bet",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "C1",
+  "ipa": "/ju bɛt/",
+  "definition": "A friendly way to say yes or you're welcome",
+  "zhHint": "當然、不客氣",
+  "exampleTemplate": "Can you save me a seat? ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex193",
+  "target": "I hear you",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "C1",
+  "ipa": "/aɪ hɪr ju/",
+  "definition": "A way to show you understand someone's concern",
+  "zhHint": "我懂你的意思",
+  "exampleTemplate": "___, but we still have to finish today.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex194",
+  "target": "not a big deal",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B1",
+  "ipa": "/nɑt ə bɪɡ dil/",
+  "definition": "A way to say something is unimportant",
+  "zhHint": "沒什麼大不了",
+  "exampleTemplate": "Spilled a little water? It's ___.",
+  "collocation": "no big deal",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex195",
+  "target": "give me a sec",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "B2",
+  "ipa": "/ɡɪv mi ə sɛk/",
+  "definition": "A casual request for a brief wait",
+  "zhHint": "等我一下",
+  "exampleTemplate": "___, I'm just saving the file.",
+  "collocation": "hang on a sec",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex196",
+  "target": "I'm not following",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "C1",
+  "ipa": "/aɪm nɑt ˈfɑloʊɪŋ/",
+  "definition": "A polite way to say you don't understand the explanation",
+  "zhHint": "我沒聽懂",
+  "exampleTemplate": "Sorry, ___; could you say that again?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex197",
+  "target": "for what it's worth",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "C1",
+  "ipa": "/fər wət ɪts wɝθ/",
+  "definition": "A modest way to introduce your opinion",
+  "zhHint": "僅供參考",
+  "exampleTemplate": "___, I thought your talk was clear.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex198",
+  "target": "speaking of which",
+  "type": "Phrase",
+  "topic": "Conversational expressions",
+  "cefr": "C1",
+  "ipa": "/ˈspikɪŋ əv wɪtʃ/",
+  "definition": "A way to move to a related topic",
+  "zhHint": "說到這個",
+  "exampleTemplate": "___, did you finish the reading?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ]
+ },
+ {
+  "id": "ex199",
+  "target": "what's for dinner",
+  "type": "Phrase",
+  "topic": "Kitchen",
+  "cefr": "A2",
+  "ipa": "/wəts fər ˈdɪnər/",
+  "definition": "A way to ask what the evening meal will be",
+  "zhHint": "晚餐吃什麼",
+  "exampleTemplate": "I'm starving, so ___ tonight?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "what is for dinner",
+   "what are we having for dinner",
+   "what are we eating"
+  ]
+ },
+ {
+  "id": "ex200",
+  "target": "we're out of",
+  "type": "Phrase",
+  "topic": "Kitchen",
+  "cefr": "B1",
+  "ipa": "/wɪr aʊt əv/",
+  "definition": "Used to say there is none left of something at home",
+  "zhHint": "……用完了",
+  "exampleTemplate": "Can you buy milk? ___ it.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "we are out of",
+   "we've run out of",
+   "we ran out of",
+   "we're all out of",
+   "we have no"
+  ]
+ },
+ {
+  "id": "ex201",
+  "target": "help yourself",
+  "type": "Phrase",
+  "topic": "Kitchen",
+  "cefr": "B1",
+  "ipa": "/hɛlp jʊrˈsɛlf/",
+  "definition": "A way to invite a guest to take food or drink freely",
+  "zhHint": "自己來、別客氣",
+  "exampleTemplate": "There's fruit on the table, so please ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "help yourselves",
+   "have some",
+   "take some"
+  ]
+ },
+ {
+  "id": "ex202",
+  "target": "it's still good",
+  "type": "Phrase",
+  "topic": "Kitchen",
+  "cefr": "B2",
+  "ipa": "/ɪts stɪl ɡʊd/",
+  "definition": "Used to say that food has not gone bad yet",
+  "zhHint": "還能吃、沒壞",
+  "exampleTemplate": "Don't throw that yogurt away; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it is still good",
+   "it's still fine",
+   "it's still okay",
+   "it's still ok",
+   "it's still edible"
+  ]
+ },
+ {
+  "id": "ex203",
+  "target": "it went bad",
+  "type": "Phrase",
+  "topic": "Kitchen",
+  "cefr": "B1",
+  "ipa": "/ɪt wɛnt bæd/",
+  "definition": "Used to say that food has spoiled",
+  "zhHint": "壞掉了",
+  "exampleTemplate": "I forgot the chicken in the fridge and ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it's gone bad",
+   "it has gone bad",
+   "it spoiled",
+   "it's spoiled",
+   "it went off"
+  ]
+ },
+ {
+  "id": "ex204",
+  "target": "heat it up",
+  "type": "Phrase",
+  "topic": "Kitchen",
+  "cefr": "B1",
+  "ipa": "/hit ɪt ʌp/",
+  "definition": "Make cold food warm again",
+  "zhHint": "把它加熱",
+  "exampleTemplate": "The soup is in the fridge; just ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "warm it up",
+   "reheat it",
+   "heat it",
+   "microwave it"
+  ]
+ },
+ {
+  "id": "ex205",
+  "target": "I'll do the cooking",
+  "type": "Phrase",
+  "topic": "Kitchen",
+  "cefr": "B1",
+  "ipa": "/aɪl du ðə ˈkʊkɪŋ/",
+  "definition": "An offer to prepare the meal",
+  "zhHint": "我來煮",
+  "exampleTemplate": "You clean up, and ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I will do the cooking",
+   "I'll cook",
+   "let me cook",
+   "I can cook",
+   "I'll make dinner"
+  ]
+ },
+ {
+  "id": "ex206",
+  "target": "smells good",
+  "type": "Phrase",
+  "topic": "Kitchen",
+  "cefr": "A2",
+  "ipa": "/smɛlz ɡʊd/",
+  "definition": "A compliment about the scent of food",
+  "zhHint": "聞起來好香",
+  "exampleTemplate": "Wow, that ___! What are you making?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "smells great",
+   "smells amazing",
+   "smells delicious",
+   "smells so good",
+   "smells really good",
+   "smells nice"
+  ]
+ },
+ {
+  "id": "ex207",
+  "target": "are you done with",
+  "type": "Phrase",
+  "topic": "Laundry and cleaning",
+  "cefr": "B1",
+  "ipa": "/ɑr ju dʌn wɪð/",
+  "definition": "A way to ask whether someone has finished using something",
+  "zhHint": "你……用完了嗎",
+  "exampleTemplate": "___ the washer? I have a load waiting.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "are you finished with",
+   "are you through with",
+   "have you finished with"
+  ]
+ },
+ {
+  "id": "ex208",
+  "target": "it's your turn",
+  "type": "Phrase",
+  "topic": "Laundry and cleaning",
+  "cefr": "A2",
+  "ipa": "/ɪts jʊr tɝn/",
+  "definition": "Used to tell someone that now they should do something",
+  "zhHint": "輪到你了",
+  "exampleTemplate": "I cleaned last week, so ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it is your turn",
+   "it's your turn now",
+   "it's your go"
+  ]
+ },
+ {
+  "id": "ex209",
+  "target": "can you give me a hand",
+  "type": "Phrase",
+  "topic": "Laundry and cleaning",
+  "cefr": "B1",
+  "ipa": "/kæn ju ɡɪv mi ə hænd/",
+  "definition": "A request for help",
+  "zhHint": "可以幫我一下嗎",
+  "exampleTemplate": "These sheets are huge; ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "could you give me a hand",
+   "can you help me",
+   "could you help me",
+   "can you help me out",
+   "can you lend me a hand"
+  ]
+ },
+ {
+  "id": "ex210",
+  "target": "it won't come out",
+  "type": "Phrase",
+  "topic": "Laundry and cleaning",
+  "cefr": "B2",
+  "ipa": "/ɪt woʊnt kʌm aʊt/",
+  "definition": "Used to say that a stain cannot be removed",
+  "zhHint": "洗不掉",
+  "exampleTemplate": "I washed it twice, but ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it will not come out",
+   "it isn't coming out",
+   "it's not coming out",
+   "it still won't come out",
+   "it didn't come out",
+   "the stain won't come out"
+  ]
+ },
+ {
+  "id": "ex211",
+  "target": "I'll take care of it",
+  "type": "Phrase",
+  "topic": "Laundry and cleaning",
+  "cefr": "B1",
+  "ipa": "/aɪl teɪk kɛr əv ɪt/",
+  "definition": "A promise to handle a task yourself",
+  "zhHint": "我來處理",
+  "exampleTemplate": "Don't worry about the mess; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I will take care of it",
+   "I'll handle it",
+   "I've got it",
+   "I got it",
+   "leave it to me",
+   "I'll deal with it"
+  ]
+ },
+ {
+  "id": "ex212",
+  "target": "whenever you get a chance",
+  "type": "Phrase",
+  "topic": "Laundry and cleaning",
+  "cefr": "B2",
+  "ipa": "/wɛnˈɛvər ju ɡɛt ə tʃæns/",
+  "definition": "A polite way to say something is not urgent",
+  "zhHint": "你有空的時候",
+  "exampleTemplate": "Could you move your clothes ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "when you get a chance",
+   "when you have a chance",
+   "whenever you can",
+   "when you get a moment",
+   "when you have time",
+   "whenever you have time"
+  ]
+ },
+ {
+  "id": "ex213",
+  "target": "is not working",
+  "type": "Phrase",
+  "topic": "Apartment repairs",
+  "cefr": "A2",
+  "ipa": "/ɪz nɑt ˈwɝkɪŋ/",
+  "definition": "Used to report that a machine or device is broken",
+  "zhHint": "壞了、不能用",
+  "exampleTemplate": "Hi, the heater in my unit ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "isn't working",
+   "doesn't work",
+   "does not work",
+   "is broken",
+   "stopped working",
+   "has stopped working"
+  ]
+ },
+ {
+  "id": "ex214",
+  "target": "keeps running",
+  "type": "Phrase",
+  "topic": "Apartment repairs",
+  "cefr": "B2",
+  "ipa": "/kips ˈrʌnɪŋ/",
+  "definition": "Used to say that water or a machine does not stop",
+  "zhHint": "一直流、停不下來",
+  "exampleTemplate": "The toilet ___ after I flush.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "keeps on running",
+   "won't stop running",
+   "is still running",
+   "doesn't stop running"
+  ]
+ },
+ {
+  "id": "ex215",
+  "target": "there's a leak",
+  "type": "Phrase",
+  "topic": "Apartment repairs",
+  "cefr": "B1",
+  "ipa": "/ðɛrz ə lik/",
+  "definition": "Used to report that water is coming through somewhere",
+  "zhHint": "漏水了",
+  "exampleTemplate": "I think ___ under the sink.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "there is a leak",
+   "there's a water leak",
+   "something is leaking",
+   "there's something leaking"
+  ]
+ },
+ {
+  "id": "ex216",
+  "target": "could you send someone",
+  "type": "Phrase",
+  "topic": "Apartment repairs",
+  "cefr": "B1",
+  "ipa": "/kʊd ju sɛnd ˈsʌmwʌn/",
+  "definition": "A polite request for a worker to come",
+  "zhHint": "可以派人來嗎",
+  "exampleTemplate": "The window is stuck. ___ to look at it?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "can you send someone",
+   "would you send someone",
+   "could you send somebody",
+   "can you send somebody",
+   "could you send someone over"
+  ]
+ },
+ {
+  "id": "ex217",
+  "target": "when would be a good time",
+  "type": "Phrase",
+  "topic": "Apartment repairs",
+  "cefr": "B1",
+  "ipa": "/wɛn wʊd bi ə ɡʊd taɪm/",
+  "definition": "A way to arrange a convenient visit",
+  "zhHint": "什麼時候方便",
+  "exampleTemplate": "___ for the plumber to come?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "what time would be good",
+   "what would be a good time",
+   "when is a good time",
+   "when's a good time",
+   "when would be convenient"
+  ]
+ },
+ {
+  "id": "ex218",
+  "target": "it's been like this since",
+  "type": "Phrase",
+  "topic": "Apartment repairs",
+  "cefr": "B2",
+  "ipa": "/ɪts bɪn laɪk ðɪs sɪns/",
+  "definition": "Used to say when a problem started",
+  "zhHint": "從……就這樣了",
+  "exampleTemplate": "___ yesterday morning.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it has been like this since",
+   "it's been this way since",
+   "it's been like that since"
+  ]
+ },
+ {
+  "id": "ex219",
+  "target": "do you have a minute",
+  "type": "Phrase",
+  "topic": "Campus and study",
+  "cefr": "A2",
+  "ipa": "/du ju hæv ə ˈmɪnɪt/",
+  "definition": "A polite way to ask for a short conversation",
+  "zhHint": "你有空嗎",
+  "exampleTemplate": "Professor, ___? I have a quick question.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "do you have a moment",
+   "do you have a second",
+   "do you have a sec",
+   "got a minute",
+   "have you got a minute"
+  ]
+ },
+ {
+  "id": "ex220",
+  "target": "just to clarify",
+  "type": "Phrase",
+  "topic": "Campus and study",
+  "cefr": "B2",
+  "ipa": "/dʒʌst tə ˈklɛrəˌfaɪ/",
+  "definition": "Used before checking that you understood correctly",
+  "zhHint": "我確認一下",
+  "exampleTemplate": "___, is the report due Friday or Monday?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "just to confirm",
+   "to clarify",
+   "just to make sure",
+   "just to double check",
+   "just so I'm clear"
+  ]
+ },
+ {
+  "id": "ex221",
+  "target": "could you go over that again",
+  "type": "Phrase",
+  "topic": "Campus and study",
+  "cefr": "B1",
+  "ipa": "/kʊd ju ɡoʊ ˈoʊvər ðæt əˈɡɛn/",
+  "definition": "A request to repeat an explanation",
+  "zhHint": "可以再講一次嗎",
+  "exampleTemplate": "I got lost at the second step; ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "can you go over that again",
+   "could you explain that again",
+   "can you explain that again",
+   "could you repeat that",
+   "can you say that again"
+  ]
+ },
+ {
+  "id": "ex222",
+  "target": "how's your semester going",
+  "type": "Phrase",
+  "topic": "Campus and study",
+  "cefr": "B1",
+  "ipa": "/haʊz jʊr səˈmɛstər ˈɡoʊɪŋ/",
+  "definition": "A friendly question about how the term has been",
+  "zhHint": "你這學期還好嗎",
+  "exampleTemplate": "Hey, good to see you! ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "how is your semester going",
+   "how's the semester going",
+   "how is the semester going",
+   "how has your semester been",
+   "how's your semester been"
+  ]
+ },
+ {
+  "id": "ex223",
+  "target": "I'm working on",
+  "type": "Phrase",
+  "topic": "Campus and study",
+  "cefr": "B1",
+  "ipa": "/aɪm ˈwɝkɪŋ ɑn/",
+  "definition": "Used to describe your current project",
+  "zhHint": "我正在做……",
+  "exampleTemplate": "Right now ___ a scheduling paper.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I am working on",
+   "I'm currently working on",
+   "I'm writing"
+  ]
+ },
+ {
+  "id": "ex224",
+  "target": "does this time work for you",
+  "type": "Phrase",
+  "topic": "Campus and study",
+  "cefr": "B1",
+  "ipa": "/dʌz ðɪs taɪm wɝk fər ju/",
+  "definition": "A way to check whether a meeting time suits someone",
+  "zhHint": "這個時間你可以嗎",
+  "exampleTemplate": "I suggested 3 p.m. ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "does that time work for you",
+   "does this work for you",
+   "does that work for you",
+   "is this time okay for you",
+   "is this time ok for you"
+  ]
+ },
+ {
+  "id": "ex225",
+  "target": "I'll get back to you",
+  "type": "Phrase",
+  "topic": "Campus and study",
+  "cefr": "B2",
+  "ipa": "/aɪl ɡɛt bæk tə ju/",
+  "definition": "A promise to reply later",
+  "zhHint": "我再回覆你",
+  "exampleTemplate": "I'm not sure yet, so ___ tomorrow.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I will get back to you",
+   "I'll let you know",
+   "I'll follow up"
+  ]
+ },
+ {
+  "id": "ex226",
+  "target": "it's still running",
+  "type": "Phrase",
+  "topic": "Research and lab talk",
+  "cefr": "B1",
+  "ipa": "/ɪts stɪl ˈrʌnɪŋ/",
+  "definition": "Used to say a program or experiment has not finished",
+  "zhHint": "還在跑",
+  "exampleTemplate": "No results yet; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it is still running",
+   "it's still going"
+  ]
+ },
+ {
+  "id": "ex227",
+  "target": "I ran into an issue",
+  "type": "Phrase",
+  "topic": "Research and lab talk",
+  "cefr": "B2",
+  "ipa": "/aɪ ræn ˈɪntu ən ˈɪʃu/",
+  "definition": "A way to report that a problem came up",
+  "zhHint": "我遇到一個問題",
+  "exampleTemplate": "___ with the build last night.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I ran into a problem",
+   "I ran into a bug",
+   "I hit an issue",
+   "I hit a snag",
+   "I had an issue",
+   "I had a problem"
+  ]
+ },
+ {
+  "id": "ex228",
+  "target": "as far as I can tell",
+  "type": "Phrase",
+  "topic": "Research and lab talk",
+  "cefr": "C1",
+  "ipa": "/əz fɑr əz aɪ kən tɛl/",
+  "definition": "Used to give your judgment while admitting limits",
+  "zhHint": "就我看來",
+  "exampleTemplate": "___, the bug is in the cache.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "from what I can tell",
+   "as far as I know",
+   "from what I can see",
+   "as far as I can see"
+  ]
+ },
+ {
+  "id": "ex229",
+  "target": "let me double-check",
+  "type": "Phrase",
+  "topic": "Research and lab talk",
+  "cefr": "B2",
+  "ipa": "/lɛt mi ˌdʌbəl ˈtʃɛk/",
+  "definition": "Used before verifying something once more",
+  "zhHint": "我再確認一下",
+  "exampleTemplate": "I think it's 2x faster, but ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "let me check again",
+   "let me verify",
+   "let me make sure",
+   "I'll double check"
+  ]
+ },
+ {
+  "id": "ex230",
+  "target": "it doesn't add up",
+  "type": "Phrase",
+  "topic": "Research and lab talk",
+  "cefr": "C1",
+  "ipa": "/ɪt ˈdʌzənt æd ʌp/",
+  "definition": "Used to say that numbers or facts do not make sense",
+  "zhHint": "對不上、說不通",
+  "exampleTemplate": "The latency went down but so did throughput; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it does not add up",
+   "that doesn't add up",
+   "this doesn't add up",
+   "it doesn't make sense",
+   "that doesn't make sense"
+  ]
+ },
+ {
+  "id": "ex231",
+  "target": "I'm stuck on",
+  "type": "Phrase",
+  "topic": "Research and lab talk",
+  "cefr": "B1",
+  "ipa": "/aɪm stʌk ɑn/",
+  "definition": "Used to say you cannot make progress on something",
+  "zhHint": "我卡在……",
+  "exampleTemplate": "___ the second experiment.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I am stuck on",
+   "I got stuck on",
+   "I'm struggling with"
+  ]
+ },
+ {
+  "id": "ex232",
+  "target": "the short version is",
+  "type": "Phrase",
+  "topic": "Research and lab talk",
+  "cefr": "B2",
+  "ipa": "/ðə ʃɔrt ˈvɝʒən ɪz/",
+  "definition": "A way to begin a brief summary",
+  "zhHint": "簡單說就是",
+  "exampleTemplate": "___ that memory is the bottleneck.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "the short answer is",
+   "the short of it is",
+   "the gist is",
+   "basically"
+  ]
+ },
+ {
+  "id": "ex233",
+  "target": "does that answer your question",
+  "type": "Phrase",
+  "topic": "Research and lab talk",
+  "cefr": "B1",
+  "ipa": "/dʌz ðæt ˈænsər jʊr ˈkwɛstʃən/",
+  "definition": "A way to check that your reply was enough",
+  "zhHint": "這樣有回答到你嗎",
+  "exampleTemplate": "So we reuse the blocks. ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "did that answer your question",
+   "does this answer your question",
+   "did I answer your question",
+   "does that help"
+  ]
+ },
+ {
+  "id": "ex234",
+  "target": "do you carry",
+  "type": "Phrase",
+  "topic": "Groceries and errands",
+  "cefr": "B2",
+  "ipa": "/du ju ˈkæri/",
+  "definition": "A way to ask whether a shop sells something",
+  "zhHint": "你們有賣……嗎",
+  "exampleTemplate": "Excuse me, ___ soy milk?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "do you sell",
+   "do you have",
+   "do you stock"
+  ]
+ },
+ {
+  "id": "ex235",
+  "target": "I'm just looking",
+  "type": "Phrase",
+  "topic": "Groceries and errands",
+  "cefr": "A2",
+  "ipa": "/aɪm dʒʌst ˈlʊkɪŋ/",
+  "definition": "A polite way to say you do not need help in a shop",
+  "zhHint": "我看看就好",
+  "exampleTemplate": "No thanks, ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I am just looking",
+   "just looking",
+   "I'm just browsing",
+   "just browsing"
+  ]
+ },
+ {
+  "id": "ex236",
+  "target": "can I return this",
+  "type": "Phrase",
+  "topic": "Groceries and errands",
+  "cefr": "A2",
+  "ipa": "/kæn aɪ rɪˈtɝn ðɪs/",
+  "definition": "A way to ask if you may bring a purchase back",
+  "zhHint": "這個可以退嗎",
+  "exampleTemplate": "It doesn't fit. ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "could I return this",
+   "may I return this",
+   "can I return it",
+   "can I bring this back"
+  ]
+ },
+ {
+  "id": "ex237",
+  "target": "I'm all set",
+  "type": "Phrase",
+  "topic": "Groceries and errands",
+  "cefr": "B2",
+  "ipa": "/aɪm ɔl sɛt/",
+  "definition": "Used to say you need nothing more",
+  "zhHint": "不用了、都好了",
+  "exampleTemplate": "Do you need a bag? No, ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I am all set",
+   "I'm good",
+   "I'm fine",
+   "I'm okay",
+   "I'm ok"
+  ]
+ },
+ {
+  "id": "ex238",
+  "target": "where can I find",
+  "type": "Phrase",
+  "topic": "Groceries and errands",
+  "cefr": "A2",
+  "ipa": "/wɛr kæn aɪ faɪnd/",
+  "definition": "A way to ask where an item is",
+  "zhHint": "請問……在哪裡",
+  "exampleTemplate": "Sorry, ___ the batteries?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "where are",
+   "where do you keep",
+   "where would I find"
+  ]
+ },
+ {
+  "id": "ex239",
+  "target": "is this on sale",
+  "type": "Phrase",
+  "topic": "Groceries and errands",
+  "cefr": "A2",
+  "ipa": "/ɪz ðɪs ɑn seɪl/",
+  "definition": "A way to ask whether the price is reduced",
+  "zhHint": "這個有特價嗎",
+  "exampleTemplate": "The sign is confusing. ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "is it on sale",
+   "is this discounted",
+   "is this one on sale"
+  ]
+ },
+ {
+  "id": "ex240",
+  "target": "do I need to sign",
+  "type": "Phrase",
+  "topic": "Groceries and errands",
+  "cefr": "B1",
+  "ipa": "/du aɪ nid tə saɪn/",
+  "definition": "A way to ask whether your signature is required",
+  "zhHint": "我需要簽名嗎",
+  "exampleTemplate": "Here's the package; ___ for it?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "do I have to sign",
+   "should I sign",
+   "do you need me to sign"
+  ]
+ },
+ {
+  "id": "ex241",
+  "target": "can I get",
+  "type": "Phrase",
+  "topic": "Restaurants and coffee",
+  "cefr": "A2",
+  "ipa": "/kæn aɪ ɡɛt/",
+  "definition": "A casual, polite way to order",
+  "zhHint": "我要點……",
+  "exampleTemplate": "___ a medium latte, please?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "can I have",
+   "could I get",
+   "could I have",
+   "may I have"
+  ]
+ },
+ {
+  "id": "ex242",
+  "target": "for here or to go",
+  "type": "Phrase",
+  "topic": "Restaurants and coffee",
+  "cefr": "A2",
+  "ipa": "/fər hɪr ər tə ɡoʊ/",
+  "definition": "A question about whether you will eat inside",
+  "zhHint": "內用還是外帶",
+  "exampleTemplate": "The cashier asked, \"___?\"",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "is that for here or to go",
+   "here or to go",
+   "to stay or to go",
+   "dine in or take out",
+   "for here or takeaway"
+  ]
+ },
+ {
+  "id": "ex243",
+  "target": "what do you recommend",
+  "type": "Phrase",
+  "topic": "Restaurants and coffee",
+  "cefr": "B1",
+  "ipa": "/wət du ju ˌrɛkəˈmɛnd/",
+  "definition": "A way to ask for a suggestion",
+  "zhHint": "你推薦什麼",
+  "exampleTemplate": "It's my first time here. ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "what would you recommend",
+   "what do you suggest",
+   "what would you suggest",
+   "what's good here"
+  ]
+ },
+ {
+  "id": "ex244",
+  "target": "could we get the check",
+  "type": "Phrase",
+  "topic": "Restaurants and coffee",
+  "cefr": "B1",
+  "ipa": "/kʊd wi ɡɛt ðə tʃɛk/",
+  "definition": "A request for the bill",
+  "zhHint": "可以結帳嗎",
+  "exampleTemplate": "We're finished. ___, please?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "can we get the check",
+   "could we have the check",
+   "can we have the check",
+   "could we get the bill",
+   "can we get the bill",
+   "could I get the check"
+  ]
+ },
+ {
+  "id": "ex245",
+  "target": "I'm allergic to",
+  "type": "Phrase",
+  "topic": "Restaurants and coffee",
+  "cefr": "B1",
+  "ipa": "/aɪm əˈlɝdʒɪk tu/",
+  "definition": "Used to warn that a food makes you ill",
+  "zhHint": "我對……過敏",
+  "exampleTemplate": "___ peanuts, so no sauce, please.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I am allergic to",
+   "I have an allergy to"
+  ]
+ },
+ {
+  "id": "ex246",
+  "target": "can I get this to go",
+  "type": "Phrase",
+  "topic": "Restaurants and coffee",
+  "cefr": "B1",
+  "ipa": "/kæn aɪ ɡɛt ðɪs tə ɡoʊ/",
+  "definition": "A request to pack your food to take away",
+  "zhHint": "這個可以打包嗎",
+  "exampleTemplate": "I can't finish it. ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "could I get this to go",
+   "can I take this to go",
+   "can you box this up",
+   "could you box this up",
+   "can I get a box"
+  ]
+ },
+ {
+  "id": "ex247",
+  "target": "it's on me",
+  "type": "Phrase",
+  "topic": "Restaurants and coffee",
+  "cefr": "B2",
+  "ipa": "/ɪts ɑn mi/",
+  "definition": "Used to say that you will pay",
+  "zhHint": "我請客",
+  "exampleTemplate": "Put your wallet away; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it's my treat",
+   "my treat",
+   "this one's on me",
+   "I've got this",
+   "I got this",
+   "I'll pay"
+  ]
+ },
+ {
+  "id": "ex248",
+  "target": "does this bus go to",
+  "type": "Phrase",
+  "topic": "Transit and streets",
+  "cefr": "A2",
+  "ipa": "/dʌz ðɪs bʌs ɡoʊ tu/",
+  "definition": "A way to check a route before boarding",
+  "zhHint": "這班公車有到……嗎",
+  "exampleTemplate": "Excuse me, ___ campus?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "is this bus going to",
+   "does this bus stop at"
+  ]
+ },
+ {
+  "id": "ex249",
+  "target": "how long does it take",
+  "type": "Phrase",
+  "topic": "Transit and streets",
+  "cefr": "A2",
+  "ipa": "/haʊ lɔŋ dʌz ɪt teɪk/",
+  "definition": "A way to ask about duration",
+  "zhHint": "要多久",
+  "exampleTemplate": "___ to get downtown?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "how long will it take",
+   "how much time does it take"
+  ]
+ },
+ {
+  "id": "ex250",
+  "target": "I'm running late",
+  "type": "Phrase",
+  "topic": "Transit and streets",
+  "cefr": "B1",
+  "ipa": "/aɪm ˈrʌnɪŋ leɪt/",
+  "definition": "Used to warn that you will arrive after the planned time",
+  "zhHint": "我快遲到了",
+  "exampleTemplate": "Start without me; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I am running late",
+   "I'm going to be late",
+   "I'll be late"
+  ]
+ },
+ {
+  "id": "ex251",
+  "target": "I'm on my way",
+  "type": "Phrase",
+  "topic": "Transit and streets",
+  "cefr": "A2",
+  "ipa": "/aɪm ɑn maɪ weɪ/",
+  "definition": "Used to say you have left and are coming",
+  "zhHint": "我在路上了",
+  "exampleTemplate": "___, so give me ten minutes.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I am on my way",
+   "I'm on the way",
+   "on my way",
+   "I'm coming",
+   "I'm heading over"
+  ]
+ },
+ {
+  "id": "ex252",
+  "target": "stuck in traffic",
+  "type": "Phrase",
+  "topic": "Transit and streets",
+  "cefr": "B1",
+  "ipa": "/stʌk ɪn ˈtræfɪk/",
+  "definition": "Unable to move because of too many cars",
+  "zhHint": "塞車中",
+  "exampleTemplate": "Sorry, I'm ___ on the highway.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "stuck in a traffic jam",
+   "caught in traffic"
+  ]
+ },
+ {
+  "id": "ex253",
+  "target": "can you give me a ride",
+  "type": "Phrase",
+  "topic": "Transit and streets",
+  "cefr": "B1",
+  "ipa": "/kæn ju ɡɪv mi ə raɪd/",
+  "definition": "A request to be driven somewhere",
+  "zhHint": "可以載我一程嗎",
+  "exampleTemplate": "My car is in the shop. ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "could you give me a ride",
+   "can you drive me",
+   "could I get a ride",
+   "can I get a ride",
+   "can you give me a lift"
+  ]
+ },
+ {
+  "id": "ex254",
+  "target": "is this seat taken",
+  "type": "Phrase",
+  "topic": "Travel and luggage",
+  "cefr": "B1",
+  "ipa": "/ɪz ðɪs sit ˈteɪkən/",
+  "definition": "A way to ask whether you may sit somewhere",
+  "zhHint": "這位子有人嗎",
+  "exampleTemplate": "Excuse me, ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "is this seat free",
+   "is this seat open",
+   "is anyone sitting here",
+   "is someone sitting here"
+  ]
+ },
+ {
+  "id": "ex255",
+  "target": "my flight got delayed",
+  "type": "Phrase",
+  "topic": "Travel and luggage",
+  "cefr": "B1",
+  "ipa": "/maɪ flaɪt ɡɑt dɪˈleɪd/",
+  "definition": "Used to say your plane will leave later than planned",
+  "zhHint": "我的班機延誤了",
+  "exampleTemplate": "I'll be late because ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "my flight was delayed",
+   "my flight is delayed",
+   "my flight's delayed",
+   "my flight has been delayed",
+   "my flight got pushed back"
+  ]
+ },
+ {
+  "id": "ex256",
+  "target": "could you take a picture of us",
+  "type": "Phrase",
+  "topic": "Travel and luggage",
+  "cefr": "B1",
+  "ipa": "/kʊd ju teɪk ə ˈpɪktʃər əv ʌs/",
+  "definition": "A request to be photographed",
+  "zhHint": "可以幫我們拍照嗎",
+  "exampleTemplate": "Sorry to bother you. ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "can you take a picture of us",
+   "could you take a photo of us",
+   "can you take a photo of us",
+   "could you take our picture",
+   "would you mind taking a picture of us"
+  ]
+ },
+ {
+  "id": "ex257",
+  "target": "have a safe flight",
+  "type": "Phrase",
+  "topic": "Travel and luggage",
+  "cefr": "A2",
+  "ipa": "/hæv ə seɪf flaɪt/",
+  "definition": "A goodbye wish for someone about to fly",
+  "zhHint": "一路順風",
+  "exampleTemplate": "See you in January, and ___!",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "safe flight",
+   "have a safe trip",
+   "safe travels",
+   "have a good flight"
+  ]
+ },
+ {
+  "id": "ex258",
+  "target": "I'm traveling for",
+  "type": "Phrase",
+  "topic": "Travel and luggage",
+  "cefr": "B1",
+  "ipa": "/aɪm ˈtrævəlɪŋ fər/",
+  "definition": "Used to explain the purpose of a trip",
+  "zhHint": "我這趟是為了……",
+  "exampleTemplate": "___ a conference.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I am traveling for",
+   "I'm travelling for"
+  ]
+ },
+ {
+  "id": "ex259",
+  "target": "it doesn't fit",
+  "type": "Phrase",
+  "topic": "Clothing and movement",
+  "cefr": "A2",
+  "ipa": "/ɪt ˈdʌzənt fɪt/",
+  "definition": "Used to say something is the wrong size",
+  "zhHint": "尺寸不合",
+  "exampleTemplate": "I love the jacket, but ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it does not fit",
+   "it doesn't fit me",
+   "it's the wrong size"
+  ]
+ },
+ {
+  "id": "ex260",
+  "target": "can I try this on",
+  "type": "Phrase",
+  "topic": "Clothing and movement",
+  "cefr": "A2",
+  "ipa": "/kæn aɪ traɪ ðɪs ɑn/",
+  "definition": "A way to ask to wear something before buying",
+  "zhHint": "我可以試穿嗎",
+  "exampleTemplate": "___ in a smaller size?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "could I try this on",
+   "may I try this on",
+   "can I try it on"
+  ]
+ },
+ {
+  "id": "ex261",
+  "target": "it looks good on you",
+  "type": "Phrase",
+  "topic": "Clothing and movement",
+  "cefr": "B1",
+  "ipa": "/ɪt lʊks ɡʊd ɑn ju/",
+  "definition": "A compliment about someone's clothes",
+  "zhHint": "你穿起來很好看",
+  "exampleTemplate": "That color is great; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it looks great on you",
+   "it looks nice on you",
+   "that looks good on you",
+   "it suits you"
+  ]
+ },
+ {
+  "id": "ex262",
+  "target": "it's chilly out",
+  "type": "Phrase",
+  "topic": "Clothing and movement",
+  "cefr": "B2",
+  "ipa": "/ɪts ˈtʃɪli aʊt/",
+  "definition": "Used to say the weather outside is rather cold",
+  "zhHint": "外面有點冷",
+  "exampleTemplate": "Bring a sweater, because ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "it is chilly out",
+   "it's chilly outside",
+   "it's cold out",
+   "it's cold outside",
+   "it's a bit chilly"
+  ]
+ },
+ {
+  "id": "ex263",
+  "target": "my leg fell asleep",
+  "type": "Phrase",
+  "topic": "Clothing and movement",
+  "cefr": "B2",
+  "ipa": "/maɪ lɛɡ fɛl əˈslip/",
+  "definition": "Used to say a limb feels numb from staying still",
+  "zhHint": "我腳麻了",
+  "exampleTemplate": "Wait, I can't stand up; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "my leg's asleep",
+   "my leg is asleep",
+   "my leg has fallen asleep",
+   "my leg went numb"
+  ]
+ },
+ {
+  "id": "ex264",
+  "target": "I pulled a muscle",
+  "type": "Phrase",
+  "topic": "Clothing and movement",
+  "cefr": "B2",
+  "ipa": "/aɪ pʊld ə ˈmʌsəl/",
+  "definition": "Used to say you strained part of your body",
+  "zhHint": "我拉傷了",
+  "exampleTemplate": "___ at the gym yesterday.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "I strained a muscle",
+   "I think I pulled a muscle"
+  ]
+ },
+ {
+  "id": "ex265",
+  "target": "you're on mute",
+  "type": "Phrase",
+  "topic": "Desk and devices",
+  "cefr": "B1",
+  "ipa": "/jʊr ɑn mjut/",
+  "definition": "Used in a call when nobody can hear the speaker",
+  "zhHint": "你開靜音了",
+  "exampleTemplate": "We can't hear you; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "you are on mute",
+   "you're muted",
+   "your mic is muted",
+   "you're still on mute"
+  ]
+ },
+ {
+  "id": "ex266",
+  "target": "can you hear me",
+  "type": "Phrase",
+  "topic": "Desk and devices",
+  "cefr": "A2",
+  "ipa": "/kæn ju hɪr mi/",
+  "definition": "A way to test whether your sound works",
+  "zhHint": "聽得到我嗎",
+  "exampleTemplate": "Hello? ___ now?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "do you hear me",
+   "are you able to hear me",
+   "can you all hear me"
+  ]
+ },
+ {
+  "id": "ex267",
+  "target": "you're breaking up",
+  "type": "Phrase",
+  "topic": "Desk and devices",
+  "cefr": "B2",
+  "ipa": "/jʊr ˈbreɪkɪŋ ʌp/",
+  "definition": "Used when a caller's voice keeps cutting off",
+  "zhHint": "你的聲音斷斷續續",
+  "exampleTemplate": "Sorry, ___; could you repeat that?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "you are breaking up",
+   "you're cutting out"
+  ]
+ },
+ {
+  "id": "ex268",
+  "target": "can you share your screen",
+  "type": "Phrase",
+  "topic": "Desk and devices",
+  "cefr": "B1",
+  "ipa": "/kæn ju ʃɛr jʊr skrin/",
+  "definition": "A request to show your display in a meeting",
+  "zhHint": "可以分享畫面嗎",
+  "exampleTemplate": "I want to see the error. ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "could you share your screen",
+   "can you screen share",
+   "would you mind sharing your screen"
+  ]
+ },
+ {
+  "id": "ex269",
+  "target": "have you tried restarting it",
+  "type": "Phrase",
+  "topic": "Desk and devices",
+  "cefr": "B1",
+  "ipa": "/hæv ju traɪd riˈstɑrtɪŋ ɪt/",
+  "definition": "A common first suggestion for a device problem",
+  "zhHint": "你有試過重開嗎",
+  "exampleTemplate": "The app froze? ___?",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "did you try restarting it",
+   "have you tried rebooting it",
+   "did you try turning it off and on",
+   "have you tried turning it off and on again"
+  ]
+ },
+ {
+  "id": "ex270",
+  "target": "my battery is about to die",
+  "type": "Phrase",
+  "topic": "Desk and devices",
+  "cefr": "B1",
+  "ipa": "/maɪ ˈbætəri ɪz əˈbaʊt tə daɪ/",
+  "definition": "Used to say your device has almost no power",
+  "zhHint": "我快沒電了",
+  "exampleTemplate": "I have to go; ___.",
+  "collocation": "",
+  "tags": [
+   "Everyday"
+  ],
+  "aliases": [
+   "my battery's about to die",
+   "my battery is dying",
+   "my battery is almost dead",
+   "my battery is running out",
+   "my phone is about to die"
+  ]
+ }
+]

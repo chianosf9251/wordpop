@@ -1,0 +1,335 @@
+h1,
+h2,
+.cloze,
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+button,
+nav a,
+summary {
+  transition: background var(--motion);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Without a width, the centred page area shrinks to fit short content. */
+.shell > main {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.shell-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.shell-nav a,
+.shell-nav summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shell-nav a[aria-current] {
+  color: var(--primary);
+  background: var(--tint);
+}
+.shell-nav .more {
+  display: none;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .side {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    width: min(100% - 2 * var(--gutter), 1320px);
+    margin-inline: auto;
+    padding-top: var(--space-4);
+  }
+  .brand {
+    margin: 0;
+    padding-inline: 0;
+  }
+  .shell-nav {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(4px, 1.6vw, 24px);
+  }
+  .shell-nav a svg {
+    display: none;
+  }
+  /* Review is the main action, sewn on at the far end. */
+  .shell-nav a[href="#/practice"] {
+    order: 1;
+    margin-left: auto;
+    padding-inline: var(--space-5);
+    border-radius: 999px;
+    background: #12152b;
+    color: var(--paper);
+    outline: 1.5px dashed rgb(246 239 226 / 45%);
+    outline-offset: -5px;
+    box-shadow: 0 10px 24px -8px rgb(0 0 0 / 55%);
+  }
+  .shell-nav a[href="#/practice"] svg {
+    display: block;
+  }
+}
+@media (max-width: 899px) {
+  .side {
+    padding: var(--space-2) var(--space-4) 0;
+  }
+  .brand {
+    margin: 0;
+    padding: var(--space-2) 0;
+  }
+  .shell-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    flex-direction: row;
+    gap: 0;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    padding: var(--space-1) var(--space-1)
+      calc(var(--space-1) + env(safe-area-inset-bottom));
+  }
+  .shell-nav > a,
+  .shell-nav .more {
+    flex: 1;
+    display: block;
+  }
+  .shell-nav > a,
+  .shell-nav summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    padding: var(--space-1) 0;
+    font-size: 12px;
+  }
+  .shell-nav > a.secondary {
+    display: none;
+  }
+  .more {
+    position: relative;
+  }
+  .more > div {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    min-width: 160px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sheet);
+    padding: var(--space-2);
+  }
+  @media (pointer: coarse) and (max-height: 550px) {
+    body:has(input:focus) .shell-nav {
+      display: none;
+    }
+  }
+}
+
+.home h1 {
+  font-size: 40px;
+  margin: 0 0 var(--space-4);
+}
+.home section {
+  border-top: 1px solid var(--line);
+  padding-block: var(--space-4);
+}
+.home h2 {
+  font-size: 20px;
+  margin: 0 0 var(--space-3);
+}
+.week {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  height: 80px;
+}
+.week > div {
+  flex: 1;
+  min-height: 3px;
+  background: var(--primary);
+}
+.home {
+  max-width: 1024px;
+  margin: auto;
+}
+.board,
+.learn {
+  display: grid;
+  gap: var(--space-2);
+}
+.board {
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+  margin-bottom: var(--space-5);
+}
+/* Learn uses the full page width, like Notebook and Progress. */
+.learn {
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+.learn > h1,
+.learn > p {
+  grid-column: 1 / -1;
+}
+.board small,
+.learn small {
+  white-space: nowrap;
+}
+
+/* Show-more rows ("How these numbers work") look like the other controls. */
+main details {
+  margin-block: var(--space-3);
+}
+main summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+}
+main summary::-webkit-details-marker {
+  display: none;
+}
+main summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: -4px 2px 0 var(--space-1);
+  border: solid var(--primary);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+main details[open] > summary {
+  margin-bottom: var(--space-2);
+}
+main details[open] > summary::after {
+  margin-top: 4px;
+  rotate: 225deg;
+}
+
+/* Background choice in Settings. */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+}
+.swatches legend {
+  font-size: 14px;
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+.swatches button::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 1px solid rgb(0 0 0 / 25%);
+}
+.swatches button[aria-pressed="true"] {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+[data-swatch="mist"] {
+  --swatch: #d9dde8;
+}
+[data-swatch="sage"] {
+  --swatch: #cbd8cb;
+}
+[data-swatch="sand"] {
+  --swatch: #ded5c4;
+}
+[data-swatch="rose"] {
+  --swatch: #e2cfd3;
+}
+[data-swatch="lavender"] {
+  --swatch: #d5cee4;
+}
+[data-swatch="slate"] {
+  --swatch: #c8d0d8;
+}
+
+/* File pickers look like buttons; the input stays focusable but unseen. */
+label.file-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.file-button input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.file-button:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Settings uses the full page width; its short fields sit side by side. */
+main[data-route="settings"] .detail,
+main[data-route="settings"] .editor {
+  max-width: none;
+}
+main[data-route="settings"] .editor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  column-gap: var(--space-4);
+  align-items: end;
+}
+main[data-route="settings"] .editor .swatches,
+main[data-route="settings"] .editor > .row {
+  grid-column: 1 / -1;
+}
+
+main[data-route="settings"] .cloud-panel {
+  max-width: none;
+  margin-inline: 0;
+}

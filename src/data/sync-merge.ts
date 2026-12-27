@@ -1,10 +1,5 @@
-import {
-  type Backup,
-  type Attempt,
-  type Card,
-  schedule,
-  snapshot,
-} from "./core";
+import { type Backup, snapshot } from "../domain/core";
+import { replay } from "../domain/scheduling";
 
 // Postgres jsonb may return object fields in a different order.
 export function stable(value: unknown): string {
@@ -74,18 +69,28 @@ function mergeRecords<T>(
   }
   return result;
 }
-function replayCards(attempts: Attempt[]) {
-  const cards = new Map<string, Card>(),
-    seen = new Set<string>();
-  for (const a of [...attempts].sort(
-    (a, b) => a.at - b.at || a.id.localeCompare(b.id),
-  )) {
-    if (!a.schedulerEligible) continue;
-    const key = a.wordId + ":" + a.studyDay;
-    cards.set(a.wordId, schedule(cards.get(a.wordId), a, !seen.has(key)));
-    seen.add(key);
-  }
-  return [...cards.values()].sort((a, b) => a.wordId.localeCompare(b.wordId));
+/**
+ * A device on an older release drops fields it does not know when it syncs.
+ * Take them back from whichever copy still has them. None of these fields is
+ * ever removed on purpose, only changed.
+ */
+function keep<T extends object>(
+  merged: T[],
+  key: (v: T) => string,
+  fields: (keyof T)[],
+  ...sources: T[][]
+) {
+  const maps = sources.map((s) => new Map(s.map((v) => [key(v), v])));
+  return merged.map((value) => {
+    const result = { ...value };
+    for (const field of fields)
+      for (const map of maps) {
+        if (result[field] !== undefined) break;
+        const found = map.get(key(value))?.[field];
+        if (found !== undefined) result[field] = found;
+      }
+    return result;
+  });
 }
 export function mergeSnapshots(
   local: Backup,
@@ -102,6 +107,8 @@ export function mergeSnapshots(
       Object.assign(prefs, { [key]: lp[key] });
   }
   prefs.diagnosed = lp.diagnosed || rp.diagnosed;
+  // An older release drops this too; see keep() above.
+  prefs.background ??= lp.background ?? bp?.background;
   prefs.changes = mergeRecords(
     lp.changes,
     rp.changes,
@@ -131,7 +138,13 @@ export function mergeSnapshots(
       const latest = l.updatedAt >= r.updatedAt ? l : r;
       if (!b) return latest;
       const result = { ...latest };
-      for (const key of ["saved", "note", "challenge", "ambiguous"] as const) {
+      for (const key of [
+        "saved",
+        "note",
+        "challenge",
+        "ambiguous",
+        "example",
+      ] as const) {
         if (equal(l[key], b[key])) Object.assign(result, { [key]: r[key] });
         else if (equal(r[key], b[key]))
           Object.assign(result, { [key]: l[key] });
@@ -164,14 +177,37 @@ export function mergeSnapshots(
       wordIds.add(c.id);
     }
   }
+  const restored = keep(
+    attempts,
+    (v) => v.id,
+    ["skill", "easy"],
+    local.attempts,
+    base?.attempts || [],
+    remote.attempts,
+  );
+  prefs.changes = keep(
+    prefs.changes,
+    (v) => v.id,
+    ["addedAt"],
+    lp.changes,
+    bp?.changes || [],
+    rp.changes,
+  );
   return snapshot.parse(
     cloudSnapshot({
       ...local,
       settings: [prefs],
       sessions,
-      attempts,
-      notebook,
-      cards: replayCards(attempts),
+      attempts: restored,
+      notebook: keep(
+        notebook,
+        (v) => v.wordId,
+        ["example"],
+        local.notebook,
+        base?.notebook || [],
+        remote.notebook,
+      ),
+      cards: [...replay(restored).values()],
     }),
   );
 }

@@ -6,10 +6,11 @@
     "dev": "vite",
     "preview": "vite preview",
     "build": "tsc && vite build",
-    "lint": "prettier --check src/*.ts* tests/*.ts",
+    "lint": "prettier --check 'src/**/*.{ts,tsx}' tests/*.ts",
     "typecheck": "tsc",
-    "test": "vitest run tests/core.test.ts",
-    "test:e2e": "playwright test tests/browser.spec.ts",
+    "test": "vitest run tests/core.test.ts tests/exercises.test.ts tests/reading.test.ts",
+    "test:db": "tests/db/run.sh",
+    "test:e2e": "playwright test tests/browser.spec.ts tests/offline.spec.ts",
     "validate:content": "node validate.mjs"
   },
   "dependencies": {
@@ -20,6 +21,7 @@
     "luxon": "^3.7.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "ts-fsrs": "^5.4.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -1,16 +1,12 @@
-import seed from "./catalog.v1.json";
+import seed from "../content/catalog.v1.json";
 import { DateTime } from "luxon";
 import { z } from "zod";
-import series from "./series.json";
+import series from "../content/series.json";
+import expansion from "../content/expansion.json";
+// IDs of the entries shipped with the app.
+const curated = new Set([...seed, ...series, ...expansion].map((w) => w.id));
 export const editable = z.object({
-  id: z
-    .string()
-    .refine(
-      (x) =>
-        seed.some((w) => w.id === x) ||
-        series.some((w) => w.id === x) ||
-        z.uuid().safeParse(x).success,
-    ),
+  id: z.string().refine((x) => curated.has(x) || z.uuid().safeParse(x).success),
   target: z.string().trim().min(1).max(120),
   topic: z.string().trim().min(1).max(120),
   type: z.enum(["Noun", "Verb", "Phrase", "Adjective", "Adverb", "Other"]),
@@ -23,10 +19,15 @@ export const editable = z.object({
     .max(500)
     .refine((x) => x.split("___").length === 2),
   removed: z.boolean(),
+  addedAt: z.number().int().nonnegative().optional(),
 });
 export type Change = z.infer<typeof editable>;
 export type Word = Omit<(typeof seed)[number], "zhHint"> & {
   zhHint: string | null;
+  addedAt?: number;
+  // Estimates, present on curated entries only.
+  cefr?: string;
+  ipa?: string;
 };
 export const words: Word[] = [];
 export const topics: string[] = [];
@@ -38,6 +39,7 @@ export function refresh(changes: Change[]) {
     w: Omit<Change, "removed" | "type"> & { type: string },
     second = "",
     contrast = "",
+    extra: Partial<Word> = {},
   ) =>
     index.set(w.id, {
       ...w,
@@ -53,8 +55,11 @@ export function refresh(changes: Change[]) {
         poster: "",
         kind: "Context",
       },
+      ...extra,
     });
   for (const w of series) add({ ...w, aliases: [] }, w.second, w.contrast);
+  for (const { collocation, cefr, ipa, ...w } of expansion)
+    add({ aliases: [], ...w }, "", "", { collocation, cefr, ipa });
   for (const c of changes) {
     const w = index.get(c.id);
     if (w && w.target === c.target) index.set(c.id, { ...w, ...c });
@@ -178,6 +183,8 @@ const attempt = z.object({
   schedulerEligible: z.boolean(),
   catalogVersion: version,
   gradingVersion: version,
+  skill: z.enum(["recognition", "recall"]).optional(),
+  easy: z.boolean().optional(),
 });
 const card = z.object({
   wordId: id,
@@ -189,6 +196,15 @@ const card = z.object({
   firstCount: num,
   lapses: num,
   lastResult: result,
+  // FSRS memory state. Absent on cards saved before FSRS; they are rebuilt.
+  scheduler: z.string().optional(),
+  stability: z.number().optional(),
+  difficulty: z.number().optional(),
+  state: num.max(3).optional(),
+  reps: num.optional(),
+  learningSteps: num.optional(),
+  scheduledDays: num.optional(),
+  reviewedAt: num.optional(),
 });
 const entry = z.object({
   wordId: id,
@@ -196,6 +212,7 @@ const entry = z.object({
   note: z.string().max(4000),
   challenge: z.boolean().optional(),
   ambiguous: z.boolean(),
+  example: z.string().max(500).optional(),
   updatedAt: num,
 });
 const unique = (xs: string[]) => new Set(xs).size === xs.length;
@@ -214,11 +231,21 @@ const session = z
     diagnostic: z.boolean(),
   })
   .refine((s) => s.position < s.ids.length);
+export const backgrounds = [
+  "mist",
+  "sage",
+  "sand",
+  "rose",
+  "lavender",
+  "slate",
+] as const;
 const settings = z.object({
   changes: z.array(editable).default([]),
   key: z.literal("prefs"),
   goal: num.refine((n) => [5, 10, 15, 20].includes(n)),
   theme: z.enum(["light", "dark", "system"]),
+  // Absent means mist.
+  background: z.enum(backgrounds).optional(),
   timezone: zone,
   mandarin: z.boolean(),
   motion: z.boolean(),
@@ -231,6 +258,7 @@ const settings = z.object({
 });
 export type Attempt = z.infer<typeof attempt>;
 export type Card = z.infer<typeof card>;
+export type Skill = NonNullable<Attempt["skill"]>;
 export type Entry = z.infer<typeof entry>;
 export type Session = z.infer<typeof session>;
 export type Prefs = z.infer<typeof settings>;
@@ -266,7 +294,7 @@ export const snapshot = z
       b.attempts.map((a) => a.sessionId + "-" + a.position),
     );
     const changes = b.settings[0].changes,
-      valid = new Set([...seed, ...series, ...changes].map((w) => w.id));
+      valid = new Set([...curated, ...changes.map((w) => w.id)]);
     return (
       unique(changes.map((c) => c.id)) &&
       b.sessions.every((s) =>
@@ -299,44 +327,6 @@ export const state = (c?: Card) =>
   !c ? "Unseen" : !c.stage ? "Learning" : c.stage < 4 ? "Review" : "Mastered";
 export const eligible = (mode: Mode, now: number, c?: Card) =>
   !["Retry", "Saved"].includes(mode) && (!c || c.dueAt <= now);
-export function schedule(
-  c: Card | undefined,
-  a: Attempt,
-  first: boolean,
-): Card {
-  let {
-    stage = 0,
-    lapses = 0,
-    lastScheduledDay = null,
-    firstCount = 0,
-    correctCount = 0,
-  } = c || {};
-  const ok = a.result === "Target",
-    fail = ["Skip", "Miss"].includes(a.result);
-  let days = 1;
-  if (fail) {
-    if (stage) lapses++;
-    stage = 0;
-  } else if (ok && lastScheduledDay !== a.studyDay) {
-    stage = Math.min(5, stage + 1);
-    days = [0, 1, 3, 7, 14, 30][stage];
-    lastScheduledDay = a.studyDay;
-  }
-  const dueAt = fail
-    ? a.at + 600000
-    : DateTime.fromMillis(a.at, { zone: a.timezone }).plus({ days }).toMillis();
-  return {
-    wordId: a.wordId,
-    stage,
-    dueAt,
-    lastAt: a.at,
-    lastScheduledDay,
-    lapses,
-    firstCount: firstCount + Number(first),
-    correctCount: correctCount + Number(first && ok),
-    lastResult: a.result,
-  };
-}
 export function metrics(attempts: Attempt[], today: string) {
   const activity = new Map<string, Set<string>>(),
     seen = new Set<string>();
@@ -346,6 +336,8 @@ export function metrics(attempts: Attempt[], today: string) {
       activity.get(a.studyDay)!.add(a.wordId);
     }
     const key = a.studyDay + a.wordId;
+    // Recall figures ignore meaning choices.
+    if (a.skill === "recognition") return false;
     if (!a.schedulerEligible || seen.has(key)) return false;
     seen.add(key);
     return true;

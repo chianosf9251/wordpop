@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { backup, db, replace } from "./db";
 import { cloudSnapshot, mergeSnapshots, stable } from "./sync-merge";
-import { snapshot, type Backup } from "./core";
+import { snapshot, type Backup } from "../domain/core";
 import { cloudUrl, cloudKey } from "./cloud-config";
 
 export const cloud = createClient(cloudUrl, cloudKey, {
@@ -100,9 +100,7 @@ async function syncAccount(owner: string) {
   throw new Error("Another device is updating Wordpop. Try again shortly.");
 }
 let running: Promise<void> | undefined;
-export function synchronize(owner: string) {
-  if (running) return running;
-  const operation = () => syncAccount(owner);
+function exclusive(operation: () => Promise<void>) {
   running = (
     navigator.locks
       ? navigator.locks
@@ -113,4 +111,19 @@ export function synchronize(owner: string) {
     running = undefined;
   });
   return running;
+}
+export function synchronize(owner: string) {
+  return running || exclusive(() => syncAccount(owner));
+}
+export async function resetBrowser() {
+  // A sync still in flight would write the baseline back after the reset.
+  while (running) await running.catch(() => {});
+  return exclusive(async () => {
+    // Local scope keeps other devices signed in. It can report a network error
+    // after removing this browser's session, so check the session instead.
+    await cloud.auth.signOut({ scope: "local" });
+    const { data } = await cloud.auth.getSession();
+    if (data.session) throw new Error("Could not sign out");
+    await replace();
+  });
 }

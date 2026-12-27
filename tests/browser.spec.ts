@@ -99,7 +99,7 @@ test("custom word persistence and removal", async ({ page: p }) => {
   await expect(p.getByRole("heading", { name: "voter turnout" })).toBeVisible();
   p.once("dialog", (d) => d.accept());
   await p.getByText("Remove", { exact: true }).click();
-  await expect(p.getByText("287 words")).toBeVisible();
+  await expect(p.getByText("557 words")).toBeVisible();
   expect(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBe(true);
@@ -171,4 +171,86 @@ test("bulk imports GPT vocabulary into a shared category", async ({
     p.getByRole("paragraph").filter({ hasText: "an advantage" }),
   ).toBeVisible();
   await expect(p.getByText("We have leverage.")).toBeVisible();
+});
+test("a new word starts with a meaning choice that hides the answer", async ({
+  page: p,
+}) => {
+  await p.goto("./");
+  await expect(p.getByLabel("Your answer")).toBeVisible();
+  await p.getByRole("button", { name: "Session" }).click();
+  await p.getByRole("button", { name: /Start new round/ }).click();
+  await expect(p.getByRole("heading", { name: /What does/ })).toBeVisible();
+  const choices = p.locator(".choices > button");
+  await expect(choices).toHaveCount(4);
+  await expect(p.locator(".quiz .media")).toHaveCount(0);
+  expect(
+    await p.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  await p.keyboard.press("1");
+  await expect(p.getByRole("status")).toBeVisible();
+  await expect(p.locator(".quiz .media")).toBeVisible();
+  await p.reload();
+  await expect(p.getByRole("status")).toBeVisible();
+});
+test("home, learn and navigation work at this width", async ({ page: p }) => {
+  await p.goto("./#/home");
+  await expect(
+    p.getByRole("button", { name: /Continue, card 1/ }),
+  ).toBeVisible();
+  const narrow = p.viewportSize()!.width < 900;
+  const nav = p.getByRole("navigation", { name: "Main" });
+  await nav.getByRole("link", { name: "Learn" }).click();
+  await p.getByRole("button", { name: /Kitchen/ }).click();
+  await expect(p.getByRole("heading", { name: /What does/ })).toBeVisible();
+  if (narrow) await nav.getByText("More").click();
+  await nav.getByRole("link", { name: "Progress" }).click();
+  await expect(p.getByRole("heading", { name: "Progress" })).toBeVisible();
+  for (const route of ["home", "learn", "practice", "notebook", "settings"]) {
+    await p.goto("./#/" + route);
+    await expect(nav).toBeVisible();
+    expect(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+      route,
+    ).toBe(true);
+  }
+});
+test("the chosen background applies and survives a reload", async ({
+  page: p,
+}) => {
+  await p.goto("./#/settings");
+  const sage = p.getByRole("button", { name: "Sage" });
+  await sage.click();
+  await expect(sage).toHaveAttribute("aria-pressed", "true");
+  await p.reload();
+  await expect(p.locator('[data-background="sage"]')).toBeVisible();
+});
+test("Learn fills the page area", async ({ page: p }) => {
+  await p.goto("./#/learn");
+  await expect(p.getByRole("heading", { name: "Learn" })).toBeVisible();
+  const gap = await p.evaluate(() => {
+    const main = document.querySelector("main")!;
+    const style = getComputedStyle(main);
+    const room =
+      main.clientWidth -
+      parseFloat(style.paddingLeft) -
+      parseFloat(style.paddingRight);
+    const page = main.querySelector("div.learn")!;
+    return room - page.getBoundingClientRect().width;
+  });
+  expect(gap).toBeLessThan(2);
+});
+test("a book word shows its meaning and can be saved", async ({ page: p }) => {
+  await p.goto("./#/read/democracy/0");
+  const word = p.getByRole("button", { name: "ennui", exact: true });
+  await word.click();
+  const panel = p.getByRole("complementary", { name: "Word meaning" });
+  await expect(panel).toContainText("boredom");
+  await panel.getByRole("button", { name: "Save to Notebook" }).click();
+  await expect(
+    panel.getByRole("button", { name: "Open in Notebook" }),
+  ).toBeVisible();
 });

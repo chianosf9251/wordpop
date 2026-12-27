@@ -1,0 +1,95 @@
+.app {
+  --bg: var(--bg-light, #e9dfcb);
+  --card: #fbf6ec;
+  --ink: #231a14;
+  --muted: #564636;
+  --line: rgb(35 26 20 / 30%);
+  --primary: #1b1f3b;
+  --on-primary: #f6efe2;
+  --tint: color-mix(in srgb, var(--bg) 82%, #f2b631);
+  --warn: #8a4b00;
+  /* The page is stitched; paper cards switch to plain rules. */
+  --edge: dashed;
+  --radius-control: 10px;
+  --radius-sheet: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --motion: 120ms;
+  --sans:
+    "Atkinson Hyperlegible Next", "Avenir Next", -apple-system, "PingFang TC",
+    sans-serif;
+  --display: "Bricolage Grotesque", "Avenir Next", sans-serif;
+  --book: "Literata", Charter, Georgia, serif;
+  --marigold: #f2b631;
+  --cherry: #c23a30;
+  --teal: #276b69;
+  --plum: #6b3a6e;
+  --moss: #4f6b35;
+  --night: #1b1f3b;
+  --paper: #f6efe2;
+  /* Topic fabrics keep one color in both themes. */
+  --tone-home: var(--teal);
+  --tone-food: var(--cherry);
+  --tone-out: var(--marigold);
+  --tone-work: var(--plum);
+  --tone-other: var(--moss);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+  font: 17px/1.55 var(--sans);
+  overflow-wrap: anywhere;
+}
+.app[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--bg-dark, #1b1f3b);
+  --card: color-mix(in srgb, var(--bg) 91%, #ffffff);
+  --ink: #f6efe2;
+  --muted: #c6c3d6;
+  --line: rgb(246 239 226 / 38%);
+  --primary: #f2b631;
+  --on-primary: #1b1f3b;
+  --tint: color-mix(in srgb, var(--bg) 80%, #f2b631);
+  --warn: #f0b267;
+}
+@media (prefers-color-scheme: dark) {
+  .app[data-theme="system"] {
+    color-scheme: dark;
+    --bg: var(--bg-dark, #1b1f3b);
+    --card: color-mix(in srgb, var(--bg) 91%, #ffffff);
+    --ink: #f6efe2;
+    --muted: #c6c3d6;
+    --line: rgb(246 239 226 / 38%);
+    --primary: #f2b631;
+    --on-primary: #1b1f3b;
+    --tint: color-mix(in srgb, var(--bg) 80%, #f2b631);
+    --warn: #f0b267;
+  }
+}
+.app * {
+  box-sizing: border-box;
+}
+/* Background chosen in Settings. Mist is the default above. */
+.app[data-background="sage"] {
+  --bg-light: #e6ece6;
+  --bg-dark: #1c2420;
+}
+.app[data-background="sand"] {
+  --bg-light: #eeeae2;
+  --bg-dark: #25221e;
+}
+.app[data-background="rose"] {
+  --bg-light: #f0e9ea;
+  --bg-dark: #272023;
+}
+.app[data-background="lavender"] {
+  --bg-light: #ebe8f1;
+  --bg-dark: #22202b;
+}
+.app[data-background="slate"] {
+  --bg-light: #e3e7eb;
+  --bg-dark: #1d2329;
+}
