@@ -13,7 +13,7 @@ Phase 0 is approved. Work through `docs/ROADMAP.md` one milestone at a time.
 `src/app` shell, `src/features` screens, `src/ui` shared components, `src/domain` pure logic (no React, Dexie or Supabase), `src/data` storage and sync, `src/content` seed words.
 
 ## Status
-Phase 1 is built except 1.4 (moving live data to the new tables). The relational migration is written but not applied to Supabase; the app still syncs one snapshot. Entries in `expansion.json` are AI-drafted and await the owner's review.
+Phase 1 is built except 1.4 (moving live data to the new tables). Built on request outside the phases: the reading room (`features/read`) and scripted conversations (`features/talk`, the second tab of Learn). The relational migration is written but not applied to Supabase; the app still syncs one snapshot. Entries in `expansion.json` are AI-drafted and await the owner's review.
 
 ## Words
 The owner wants everyday conversation practice around daily life: kitchen, laundry, apartment repairs, campus, research and lab talk, errands, restaurants, transit, travel, clothing and devices. Favor whole phrases people say over rare single words. Reuse the existing topic names.
@@ -26,6 +26,14 @@ For each new entry in `expansion.json`:
 - Never reuse or renumber an ID, and never repeat a word across the three files.
 - Update the word counts in `README.md` and the two browser tests.
 
+## Conversations
+`src/content/conversations.json` holds the scenes; `src/domain/conversation.ts` parses and checks lines.
+
+- Every seeded word, everyday or not, needs a blank in a scene of its own topic. Mark it `{id}`, `{id:form}` or `{id|other wording}`.
+- No line, title or setting should show what a blank accepts. `npm test` checks the title, setting and lines against every accepted wording, aliases included.
+- Scene IDs are stored as finished marks in the browser: never rename one.
+- Practising a scene writes no attempts and does not change the schedule.
+
 ## Commands
 ```
 npm run dev
@@ -37,7 +45,7 @@ npm run test:db
 npm run build
 npm run test:e2e
 ```
-Playwright browsers may not be installed; ask before downloading them. Installed Google Chrome works through a temporary config with `channel: "chrome"`; delete the config afterwards. `npm run test:db` needs local Postgres.
+Playwright browsers may not be installed; ask before downloading them. Installed Google Chrome works through a temporary config with `channel: "chrome"`; delete the config afterwards. `npm run test:db` needs local Postgres. Format only the files you edit: `prettier --write src` also rewrites the content JSON and stylesheets.
 
 ## Rules
 - Commit or push only when asked. Pushing to `main` deploys the site.

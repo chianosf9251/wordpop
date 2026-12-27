@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import scenes from "../src/content/conversations.json" with { type: "json" };
 test("diagnostic, notebook, progress, backup and retry", async ({
   page: p,
   browser,
@@ -204,6 +205,8 @@ test("home, learn and navigation work at this width", async ({ page: p }) => {
   await nav.getByRole("link", { name: "Learn" }).click();
   await p.getByRole("button", { name: /Kitchen/ }).click();
   await expect(p.getByRole("heading", { name: /What does/ })).toBeVisible();
+  await p.getByRole("button", { name: "Back to Learn" }).click();
+  await expect(p.getByRole("heading", { name: "Learn" })).toBeVisible();
   if (narrow) await nav.getByText("More").click();
   await nav.getByRole("link", { name: "Progress" }).click();
   await expect(p.getByRole("heading", { name: "Progress" })).toBeVisible();
@@ -253,4 +256,221 @@ test("a book word shows its meaning and can be saved", async ({ page: p }) => {
   await expect(
     panel.getByRole("button", { name: "Open in Notebook" }),
   ).toBeVisible();
+});
+test("Notebook returns to a word's row, but other visits start at the top", async ({
+  page: p,
+}) => {
+  await p.goto("./#/notebook");
+  const nav = p.getByRole("navigation", { name: "Main" });
+  const at = () => p.evaluate(() => scrollY);
+  const open = async () => {
+    await p.getByText("bargaining chip", { exact: true }).click();
+    await expect(p.getByLabel("Personal note")).toBeVisible();
+  };
+  await open();
+  await p.getByText("← Notebook").click();
+  await expect.poll(at).toBeGreaterThan(300);
+  await open();
+  await nav.getByRole("link", { name: "Home" }).click();
+  await nav.getByRole("link", { name: "Notebook" }).click();
+  await expect(p.getByRole("heading", { name: "Notebook" })).toBeVisible();
+  expect(await at()).toBe(0);
+});
+test("a conversation waits for your line and moves on", async ({ page: p }) => {
+  await p.goto("./#/learn");
+  await p.getByRole("link", { name: "Conversations" }).click();
+  await p.getByRole("button", { name: /Kitchen/ }).click();
+  await p.getByRole("button", { name: /^Cooking together/ }).click();
+  await expect(p.locator(".chat")).not.toContainText("what's for dinner");
+  const line = p.getByLabel("Your line");
+  await line.fill("lunch");
+  await line.press("Enter");
+  await expect(p.getByText("Not in my list.")).toBeVisible();
+  await line.fill("what are we having for dinner");
+  await line.press("Enter");
+  await expect(p.getByText("Can you take charge?")).toBeVisible();
+  await line.fill("I'll handle the food");
+  await p.getByRole("button", { name: "Send" }).click();
+  await p.getByRole("button", { name: "Mine means the same" }).click();
+  await expect(p.getByText("I'll handle the food")).toBeVisible();
+  await expect(p.getByText(/Also try/)).toBeVisible();
+});
+test("a finished conversation moves to its own tab", async ({ page: p }) => {
+  await p.goto("./#/talk/explaining-a-result");
+  for (let i = 0; i < 3; i++) {
+    await p.getByRole("button", { name: "Show answer" }).click();
+    const answer = await p.locator(".chat form mark").innerText();
+    await p.getByLabel("Your line").fill(answer);
+    await p.getByRole("button", { name: "Send" }).click();
+  }
+  await expect(p.getByText("Conversation finished")).toBeVisible();
+  await p.getByRole("button", { name: "Back to conversations" }).click();
+  const card = p.getByRole("button", { name: /^Explaining a result/ });
+  await expect(p.getByRole("button", { name: "To do (1)" })).toBeVisible();
+  await expect(card).toHaveCount(0);
+  await p.getByRole("button", { name: "Finished (1)" }).click();
+  await expect(card).toBeVisible();
+  await p.reload();
+  await expect(p.getByRole("button", { name: "Finished (1)" })).toBeVisible();
+});
+test("Learn finds a conversation by what happens in it", async ({
+  page: p,
+}) => {
+  await p.goto("./#/learn");
+  await p.getByLabel("Search conversations").fill("building manager");
+  await expect(p.getByText("1 conversation found.")).toBeVisible();
+  await p.getByRole("button", { name: /^Calling the office/ }).click();
+  await expect(
+    p.getByRole("heading", { name: "Calling the office" }),
+  ).toBeVisible();
+});
+test("conversation lines play by themselves, yours once answered", async ({
+  page: p,
+}) => {
+  await p.addInitScript(() => {
+    const said: string[] = [];
+    Object.assign(window, { said });
+    speechSynthesis.speak = (u) => void said.push(u.text);
+  });
+  const said = () =>
+    p.evaluate(() => (window as unknown as { said: string[] }).said);
+  await p.goto("./#/talk/cooking-together");
+  await expect
+    .poll(said)
+    .toEqual(["You look hungry. Have you eaten anything?"]);
+  await p.getByLabel("Your line").fill("what's for dinner");
+  await p.getByLabel("Your line").press("Enter");
+  await expect
+    .poll(said)
+    .toEqual([
+      "You look hungry. Have you eaten anything?",
+      "Not since lunch. I'm starving, so what's for dinner tonight?",
+      "I was thinking pasta and soup. Can you take charge?",
+    ]);
+  await p.getByRole("button", { name: "Sound on" }).click();
+  await expect(
+    p.getByRole("button", { name: "Listen to this line" }),
+  ).toHaveCount(0);
+  await p.getByLabel("Your line").fill("I'll do the cooking");
+  await p.getByLabel("Your line").press("Enter");
+  await expect(p.getByText("Deal.")).toBeVisible();
+  expect(await said()).toHaveLength(3);
+});
+test("a conversation can be marked finished or to do by hand", async ({
+  page: p,
+}) => {
+  await p.goto("./#/learn/talk/Kitchen");
+  await p.getByRole("button", { name: /^Cooking together/ }).click();
+  await p.getByRole("switch", { name: "Finished" }).click();
+  await p.getByRole("button", { name: "Back to conversations" }).click();
+  await expect(p.getByRole("button", { name: "To do (2)" })).toBeVisible();
+  await p.getByRole("button", { name: "Finished (1)" }).click();
+  await p.getByRole("button", { name: /^Cooking together/ }).click();
+  const toggle = p.getByRole("switch", { name: "Finished" });
+  await expect(toggle).toBeChecked();
+  await toggle.click();
+  await expect(toggle).not.toBeChecked();
+  await p.getByRole("button", { name: "Back to conversations" }).click();
+  await expect(p.getByRole("button", { name: "To do (3)" })).toBeVisible();
+});
+test("Learn can be narrowed to one part of the day", async ({ page: p }) => {
+  await p.goto("./#/learn");
+  const filter = p.getByLabel("Part of the day");
+  await filter.selectOption("home");
+  await expect(
+    p.getByRole("button", { name: /^Apartment repairs/ }),
+  ).toBeVisible();
+  await expect(p.getByRole("button", { name: /^Kitchen/ })).toHaveCount(0);
+  await p.getByRole("link", { name: "Conversations" }).click();
+  await expect(p.getByRole("button", { name: /^Kitchen/ })).toHaveCount(0);
+  await filter.selectOption("");
+  await expect(p.getByRole("button", { name: /^Kitchen/ })).toBeVisible();
+});
+test("conversation cards keep their text inside", async ({ page: p }) => {
+  await p.goto(
+    "./#/learn/talk/" +
+      encodeURIComponent("Political institutions and positions"),
+  );
+  await expect(p.locator(".scene").first()).toBeVisible();
+  const spill = await p.evaluate(
+    () =>
+      [...document.querySelectorAll(".scene small, .scene strong")].filter(
+        (x) =>
+          x.getBoundingClientRect().right >
+          x.closest(".scene")!.getBoundingClientRect().right,
+      ).length,
+  );
+  expect(spill).toBe(0);
+});
+test("changing tab ends a search, and a mistyped address still opens", async ({
+  page: p,
+}) => {
+  await p.goto("./#/learn");
+  const search = p.getByLabel("Search conversations");
+  await search.fill("manager");
+  await p.getByRole("link", { name: "Conversations" }).click();
+  await expect(search).toHaveValue("");
+  await expect(p.getByRole("button", { name: /^Kitchen/ })).toBeVisible();
+  await search.fill("manager");
+  await p.getByRole("link", { name: "Conversations" }).click();
+  await expect(search).toHaveValue("");
+  await p.goto("./#/learn/talk/%");
+  await expect(p.getByRole("heading", { name: "Learn" })).toBeVisible();
+});
+test("a conversation with all its words removed is not marked finished", async ({
+  page: p,
+}) => {
+  await p.goto("./#/learn");
+  await expect(p.getByRole("heading", { name: "Learn" })).toBeVisible();
+  const scene = scenes.find((s) => s.id === "cooking-together")!;
+  const ids = scene.turns.flatMap(([, text]) => {
+    const found = /\{(\w+)/.exec(String(text));
+    return found ? [found[1]] : [];
+  });
+  await p.evaluate(async (ids) => {
+    const open = indexedDB.open("wordpop-project-v1");
+    const db = await new Promise<IDBDatabase>((done) => {
+      open.onsuccess = () => done(open.result);
+    });
+    const table = db.transaction("settings", "readwrite");
+    const settings = table.objectStore("settings");
+    const read = settings.get("prefs");
+    read.onsuccess = () =>
+      settings.put({
+        ...read.result,
+        id: "prefs",
+        changes: ids.map((id) => ({
+          id,
+          target: id,
+          type: "Other",
+          topic: "Kitchen",
+          tags: [],
+          definition: "Removed",
+          exampleTemplate: "___",
+          aliases: [],
+          removed: true,
+        })),
+      });
+    await new Promise((done) => (table.oncomplete = done));
+    db.close();
+  }, ids);
+  await p.goto("./#/talk/cooking-together");
+  await p.reload();
+  await expect(p.getByText("Conversation finished")).toBeVisible();
+  await expect(p.getByRole("switch", { name: "Finished" })).not.toBeChecked();
+});
+test("Listen in a book uses the chosen speech rate", async ({ page: p }) => {
+  await p.addInitScript(() => {
+    speechSynthesis.speak = (u) =>
+      void Object.assign(window, { spoken: u.rate });
+  });
+  await p.goto("./#/settings");
+  await p.getByLabel(/Speech rate/).fill("0.8");
+  await expect(p.getByText("Speech rate · 0.8×")).toBeVisible();
+  await p.goto("./#/read/democracy/0");
+  await p.getByRole("button", { name: "ennui", exact: true }).click();
+  await p.getByRole("button", { name: "Listen" }).click();
+  expect(
+    await p.evaluate(() => (window as unknown as { spoken: number }).spoken),
+  ).toBeCloseTo(0.8);
 });

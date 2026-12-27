@@ -1,0 +1,5332 @@
+[
+ {
+  "id": "cooking-together",
+  "topic": "Kitchen",
+  "title": "Cooking together",
+  "setting": "Your roommate is helping you make dinner.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "You look hungry. Have you eaten anything?"
+   ],
+   [
+    1,
+    "Not since lunch. I'm starving, so {ex199|what's for supper|what should we have for dinner} tonight?"
+   ],
+   [
+    0,
+    "I was thinking pasta and soup. Can you take charge?"
+   ],
+   [
+    1,
+    "Sure. You clean up later, and {ex205}."
+   ],
+   [
+    0,
+    "Deal. The cheese is in the fridge, in a solid block."
+   ],
+   [
+    1,
+    "I'll {wp006|shred} some Parmesan over the pasta."
+   ],
+   [
+    0,
+    "And the garlic? I like tiny pieces."
+   ],
+   [
+    1,
+    "No problem, I'll {wp005|chop|dice} it really fine."
+   ],
+   [
+    0,
+    "The pasta is ready and full of water."
+   ],
+   [
+    1,
+    "Pass me the {wp001|strainer} so I can drain it."
+   ],
+   [
+    0,
+    "Wow, the whole apartment can tell you're cooking."
+   ],
+   [
+    1,
+    "Thanks. That soup really {ex206|smells delicious|smells wonderful}, right?"
+   ]
+  ]
+ },
+ {
+  "id": "whats-left-in-the-fridge",
+  "topic": "Kitchen",
+  "title": "What's left in the fridge",
+  "setting": "You and your roommate check the fridge before shopping.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "I was going to make coffee with milk."
+   ],
+   [
+    1,
+    "Oh, can you buy more? {ex200} it."
+   ],
+   [
+    0,
+    "Sure. Should I throw out this yogurt? The date was yesterday."
+   ],
+   [
+    1,
+    "No, I opened it recently. {ex202}."
+   ],
+   [
+    0,
+    "And this chicken smells really sour."
+   ],
+   [
+    1,
+    "I forgot about it and {ex203}. Throw it away."
+   ],
+   [
+    0,
+    "What can I eat right now, then?"
+   ],
+   [
+    1,
+    "There's leftover soup. Just {ex204} on the stove."
+   ],
+   [
+    0,
+    "Is that bread dough still frozen solid?"
+   ],
+   [
+    1,
+    "Yes. Let it {wp009} in the fridge overnight."
+   ],
+   [
+    0,
+    "Are those cookies yours? They look great."
+   ],
+   [
+    1,
+    "I baked them for everyone. Please {ex201}."
+   ]
+  ]
+ },
+ {
+  "id": "finishing-and-cleaning-up",
+  "topic": "Kitchen",
+  "title": "Finishing and cleaning up",
+  "setting": "A friend helps you make dinner for guests.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "The soup is boiling hard. Is that right?"
+   ],
+   [
+    1,
+    "No, turn it down and let it {wp007|cook} gently."
+   ],
+   [
+    0,
+    "The salad looks a bit dry."
+   ],
+   [
+    1,
+    "Could you {wp008|pour|add} a little olive oil over it?"
+   ],
+   [
+    0,
+    "How should I serve the soup into the bowls?"
+   ],
+   [
+    1,
+    "Use the {wp002}. It's in the top drawer."
+   ],
+   [
+    0,
+    "I need to flip this chicken without piercing it."
+   ],
+   [
+    1,
+    "Here, take the {wp003}."
+   ],
+   [
+    0,
+    "Where can I chop the onion? Not on the counter, right?"
+   ],
+   [
+    1,
+    "No, put it on the {wp004} first."
+   ],
+   [
+    0,
+    "We made a mess. The counter is sticky."
+   ],
+   [
+    1,
+    "I'll {wp010|clean|clean off} the counter after we eat."
+   ]
+  ]
+ },
+ {
+  "id": "at-the-coffee-shop",
+  "topic": "Restaurants and coffee",
+  "title": "At the coffee shop",
+  "setting": "You're ordering drinks for your lab group.",
+  "other": "Barista",
+  "turns": [
+   [
+    0,
+    "Hi there, what would you like?"
+   ],
+   [
+    1,
+    "{ex241|i'd like|i would like|can i order|i'll have|could i please get} four medium lattes, please?"
+   ],
+   [
+    0,
+    "{ex242}?"
+   ],
+   [
+    1,
+    "Four lattes {wp059}, please."
+   ],
+   [
+    0,
+    "Would you like any of them with oat milk?"
+   ],
+   [
+    1,
+    "One, please. Does oat milk {wp060|cost more money|have an extra charge}?"
+   ],
+   [
+    0,
+    "It's seventy cents more. Anything else?"
+   ],
+   [
+    1,
+    "That's fine. Is there a {wp053|tray} for all four cups?"
+   ],
+   [
+    0,
+    "Of course. Careful, this one is very hot."
+   ],
+   [
+    1,
+    "Do you have a {wp052} for it?"
+   ],
+   [
+    0,
+    "Here you go. There's free iced tea for members today."
+   ],
+   [
+    1,
+    "Nice. I'll want a {wp054} on mine later."
+   ]
+  ]
+ },
+ {
+  "id": "dinner-at-a-new-place",
+  "topic": "Restaurants and coffee",
+  "title": "Dinner at a new place",
+  "setting": "It's your first visit and you have a food allergy.",
+  "other": "Server",
+  "turns": [
+   [
+    0,
+    "Welcome in. Are you ready to order?"
+   ],
+   [
+    1,
+    "It's my first time here. {ex243|do you have any recommendations|any recommendations|what are your recommendations|what is your recommendation|what's your recommendation|is there anything you recommend|what would you recommend|what do you suggest|what's your favorite}?"
+   ],
+   [
+    0,
+    "The noodle bowl is very popular. It has a peanut sauce."
+   ],
+   [
+    1,
+    "{ex245} peanuts, so no sauce, please."
+   ],
+   [
+    0,
+    "Got it. We'll use a sesame dressing instead."
+   ],
+   [
+    1,
+    "Could I get the dressing {wp056} so I can add it myself?"
+   ],
+   [
+    0,
+    "Sure. The sandwich is also a good choice."
+   ],
+   [
+    1,
+    "Does the sandwich come with a {wp055|side order} like fries?"
+   ],
+   [
+    0,
+    "It does. Forks and spoons are on the way for the table."
+   ],
+   [
+    1,
+    "Thanks. Could we get extra {wp051} for the kids' table?"
+   ]
+  ]
+ },
+ {
+  "id": "paying-and-leaving",
+  "topic": "Restaurants and coffee",
+  "title": "Paying and leaving",
+  "setting": "The meal with two friends is over.",
+  "other": "Server",
+  "turns": [
+   [
+    0,
+    "How was everything? Can I bring you dessert?"
+   ],
+   [
+    1,
+    "No, we're finished. {ex244|can we have the bill|check please|can we pay}, please?"
+   ],
+   [
+    0,
+    "Sure. You still have half a plate of pasta."
+   ],
+   [
+    1,
+    "I can't finish it. {ex246}?"
+   ],
+   [
+    0,
+    "Absolutely. Anything else to take home?"
+   ],
+   [
+    1,
+    "Yes, could you {wp058|pack|wrap up} the rest of the rice too?"
+   ],
+   [
+    0,
+    "Will this be one payment, or separate?"
+   ],
+   [
+    1,
+    "Could we {wp057|pay} three ways?"
+   ],
+   [
+    0,
+    "Of course. Your friend is reaching for their wallet."
+   ],
+   [
+    1,
+    "Put it away. Coffee afterwards is separate, and {ex247}."
+   ]
+  ]
+ },
+ {
+  "id": "grocery-run",
+  "topic": "Groceries and errands",
+  "title": "Grocery run",
+  "setting": "You're at the supermarket with a roommate.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "What do we need today?"
+   ],
+   [
+    1,
+    "We're about to {wp050|be out of} dish soap, so that first."
+   ],
+   [
+    0,
+    "Rice is half price this week."
+   ],
+   [
+    1,
+    "Then let's {wp047|buy a lot of|get extra} rice while it's cheap."
+   ],
+   [
+    0,
+    "I can't find any cilantro."
+   ],
+   [
+    1,
+    "Try the {wp041}, near the lettuce."
+   ],
+   [
+    0,
+    "Look, there's an employee stacking shelves."
+   ],
+   [
+    1,
+    "Excuse me, {ex238|where would i find|could you tell me where i can find} the batteries?"
+   ],
+   [
+    0,
+    "Aisle nine. Now, this soy sauce has two signs."
+   ],
+   [
+    1,
+    "The sign is confusing. {ex239}?"
+   ],
+   [
+    0,
+    "Yes. The line at the front is really long."
+   ],
+   [
+    1,
+    "Look, the cashier just opened another {wp042}."
+   ]
+  ]
+ },
+ {
+  "id": "returning-a-shirt",
+  "topic": "Groceries and errands",
+  "title": "Returning a shirt",
+  "setting": "A shirt you bought doesn't fit.",
+  "other": "Cashier",
+  "turns": [
+   [
+    0,
+    "Hi, how can I help you today?"
+   ],
+   [
+    1,
+    "This shirt doesn't fit. {ex236|i'd like to return this|is it possible to return this|can i get a refund}?"
+   ],
+   [
+    0,
+    "Do you have the receipt?"
+   ],
+   [
+    1,
+    "I lost it. What can you do without one?"
+   ],
+   [
+    0,
+    "Without a receipt, I can only offer credit for this shop."
+   ],
+   [
+    1,
+    "I see, {wp044} only."
+   ],
+   [
+    0,
+    "Is there a problem with the size?"
+   ],
+   [
+    1,
+    "Yes, could I {wp049} it for a larger one?"
+   ],
+   [
+    0,
+    "Sure. Would you like to try the new one first?"
+   ],
+   [
+    1,
+    "Yes, can I try it on in the {wp045}?"
+   ],
+   [
+    0,
+    "Go ahead. This other jacket just came in."
+   ],
+   [
+    1,
+    "It doesn't have a {wp043|tag}. How much is it?"
+   ],
+   [
+    0,
+    "Forty dollars. Shall I put it with the shirt?"
+   ],
+   [
+    1,
+    "Yes, but could you {wp046|charge|scan} them separately?"
+   ]
+  ]
+ },
+ {
+  "id": "a-package-and-a-quick-look",
+  "topic": "Groceries and errands",
+  "title": "A package and a quick look",
+  "setting": "You stop by a shop and see about a delivery.",
+  "other": "Clerk",
+  "turns": [
+   [
+    0,
+    "Welcome! Can I help you find anything?"
+   ],
+   [
+    1,
+    "No thanks, {ex235|just having a look|i'm just having a look}."
+   ],
+   [
+    0,
+    "Take your time. Let me know if you have questions."
+   ],
+   [
+    1,
+    "Actually, {ex234|do you have any|have you got} soy milk?"
+   ],
+   [
+    0,
+    "We do, in the back fridge. Would you like a bag for that?"
+   ],
+   [
+    1,
+    "No, {ex237|i don't need one}, thanks."
+   ],
+   [
+    0,
+    "Your phone's ringing. Is that your roommate?"
+   ],
+   [
+    1,
+    "Yes, they want to know if I can {wp048|grab|get} their package on the way home."
+   ],
+   [
+    0,
+    "The parcel counter is right here. Name, please?"
+   ],
+   [
+    1,
+    "Here it is. {ex240} for it?"
+   ]
+  ]
+ },
+ {
+  "id": "sharing-the-washer",
+  "topic": "Laundry and cleaning",
+  "title": "Sharing the washer",
+  "setting": "You meet a neighbor in the laundry room.",
+  "other": "Neighbor",
+  "turns": [
+   [
+    0,
+    "Oh, hi. I'm just taking my towels out."
+   ],
+   [
+    1,
+    "{ex207|are you finished using|can i use} the washer? I have a load waiting."
+   ],
+   [
+    0,
+    "All yours. Sorry, my basket is still on the dryer."
+   ],
+   [
+    1,
+    "Could you move your clothes {ex212}?"
+   ],
+   [
+    0,
+    "Right now is fine. Where do you keep your dirty clothes?"
+   ],
+   [
+    1,
+    "In a {wp012} by the closet."
+   ],
+   [
+    0,
+    "Before you start the dryer, look at the filter."
+   ],
+   [
+    1,
+    "Right, I should clean the {wp011} before the next load."
+   ],
+   [
+    0,
+    "That's a nice wool sweater. Careful with the heat."
+   ],
+   [
+    1,
+    "Will this sweater {wp019} in the dryer?"
+   ],
+   [
+    0,
+    "Probably. I wouldn't risk it."
+   ],
+   [
+    1,
+    "Then I'll lay it flat on the {wp014}."
+   ]
+  ]
+ },
+ {
+  "id": "cleaning-day",
+  "topic": "Laundry and cleaning",
+  "title": "Cleaning day",
+  "setting": "You and your roommate split the chores.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "The bathroom is pretty bad this week."
+   ],
+   [
+    1,
+    "I cleaned it last week, so {ex208}."
+   ],
+   [
+    0,
+    "Fine. But the shower water isn't going down."
+   ],
+   [
+    1,
+    "Hair can {wp020} the drain. Check it first."
+   ],
+   [
+    0,
+    "I swept the floor. Where do the crumbs go?"
+   ],
+   [
+    1,
+    "Sweep them into the {wp013}."
+   ],
+   [
+    0,
+    "These bed sheets are huge and I can't fold them alone."
+   ],
+   [
+    1,
+    "Sure, and afterwards {ex209|would you mind helping me|can you help|could you help} with the sofa?"
+   ],
+   [
+    0,
+    "Deal. Your shirts are still wet in the basket."
+   ],
+   [
+    1,
+    "I'll {wp018|hang} these shirts so they don't wrinkle."
+   ]
+  ]
+ },
+ {
+  "id": "a-spill-and-a-stain",
+  "topic": "Laundry and cleaning",
+  "title": "A spill and a stain",
+  "setting": "Coffee goes everywhere in your kitchen.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "Oh no, I knocked over my coffee!"
+   ],
+   [
+    1,
+    "Don't worry, {ex211}."
+   ],
+   [
+    0,
+    "It's running toward your laptop."
+   ],
+   [
+    1,
+    "Pass a paper towel to {wp017|wipe up|mop up} the spill."
+   ],
+   [
+    0,
+    "This cloth is dripping."
+   ],
+   [
+    1,
+    "Before you wipe the table, {wp015|squeeze out} the cloth over the sink."
+   ],
+   [
+    0,
+    "There's also burnt cheese stuck on the pan."
+   ],
+   [
+    1,
+    "A stiff brush should {wp016|scrape off|clean off} the burnt part."
+   ],
+   [
+    0,
+    "How's your white shirt? Did the coffee wash out?"
+   ],
+   [
+    1,
+    "I washed it twice, but {ex210|the stain is still there|it's still there}."
+   ]
+  ]
+ },
+ {
+  "id": "calling-the-office",
+  "topic": "Apartment repairs",
+  "title": "Calling the office",
+  "setting": "You phone the building manager.",
+  "other": "Manager",
+  "turns": [
+   [
+    0,
+    "Maintenance office, how can I help?"
+   ],
+   [
+    1,
+    "Hi, the heater in my unit {ex213|is out of order|won't turn on}."
+   ],
+   [
+    0,
+    "Sorry to hear that. How long has this been happening?"
+   ],
+   [
+    1,
+    "{ex218} yesterday morning."
+   ],
+   [
+    0,
+    "Anything else while we're there?"
+   ],
+   [
+    1,
+    "Yes, I think {ex215} under the sink."
+   ],
+   [
+    0,
+    "Is the toilet all right?"
+   ],
+   [
+    1,
+    "Not really. It {ex214} after I flush."
+   ],
+   [
+    0,
+    "That's a lot. We should take a look."
+   ],
+   [
+    1,
+    "{ex216|is there someone who can come|can someone come|can you send someone over} to look at it?"
+   ],
+   [
+    0,
+    "Of course. We can come this week."
+   ],
+   [
+    1,
+    "{ex217|what time works|when can you come|when is convenient} for the plumber to come?"
+   ]
+  ]
+ },
+ {
+  "id": "lights-out",
+  "topic": "Apartment repairs",
+  "title": "Lights out",
+  "setting": "The power goes off while a friend is over.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "Whoa, everything just went dark in this room."
+   ],
+   [
+    1,
+    "Did we trip a {wp023|fuse}?"
+   ],
+   [
+    0,
+    "Maybe. I had the heater and the kettle on."
+   ],
+   [
+    1,
+    "Too much on one {wp022|extension cord}. Let's unplug something."
+   ],
+   [
+    0,
+    "Where else can I plug in the kettle?"
+   ],
+   [
+    1,
+    "There's an {wp021} near the desk."
+   ],
+   [
+    0,
+    "The lamp bulb also looks dead."
+   ],
+   [
+    1,
+    "Bulbs eventually {wp030|go out|die|blow out}. I have a spare."
+   ],
+   [
+    0,
+    "The cabinet door squeaks when you get it."
+   ],
+   [
+    1,
+    "I need to oil that {wp024}."
+   ]
+  ]
+ },
+ {
+  "id": "small-fixes",
+  "topic": "Apartment repairs",
+  "title": "Small fixes",
+  "setting": "You put a new desk together with a friend.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "The box says we need an L-shaped tool."
+   ],
+   [
+    1,
+    "The desk came with an {wp026}. It's in the bag."
+   ],
+   [
+    0,
+    "This screw is loose. Which way do I turn it?"
+   ],
+   [
+    1,
+    "Turn it clockwise to {wp027|fasten|secure} it."
+   ],
+   [
+    0,
+    "I'll grab any screwdriver."
+   ],
+   [
+    1,
+    "Careful, the wrong one can {wp028} the screw head."
+   ],
+   [
+    0,
+    "There's a small hole in the wall behind the desk."
+   ],
+   [
+    1,
+    "We should {wp029|fill|repair|fix} it before we move out."
+   ],
+   [
+    0,
+    "By the way, your toilet won't drain."
+   ],
+   [
+    1,
+    "I'll try the {wp025} first."
+   ]
+  ]
+ },
+ {
+  "id": "taking-the-bus",
+  "topic": "Transit and streets",
+  "title": "Taking the bus",
+  "setting": "You're new to this bus route.",
+  "other": "Driver",
+  "turns": [
+   [
+    0,
+    "Morning. Where are you headed?"
+   ],
+   [
+    1,
+    "Excuse me, {ex248|will this bus take me to|is this the bus to} campus?"
+   ],
+   [
+    0,
+    "It does, with one change downtown."
+   ],
+   [
+    1,
+    "{ex249|how long is the ride|how long is the trip|how long will the ride be} to get downtown?"
+   ],
+   [
+    0,
+    "About twenty minutes. Tap your card or pay cash."
+   ],
+   [
+    1,
+    "How much is the bus {wp064|ticket}?"
+   ],
+   [
+    0,
+    "Two dollars. You'll switch to the number 5."
+   ],
+   [
+    1,
+    "Can I get a free {wp065} to the next bus?"
+   ],
+   [
+    0,
+    "Sure. The bridge is closed today."
+   ],
+   [
+    1,
+    "So do we have to take a {wp063}?"
+   ],
+   [
+    0,
+    "Yes. Your stop for the number 5 is coming."
+   ],
+   [
+    1,
+    "Got it, we need to {wp068|hop off|step off} at the next stop."
+   ]
+  ]
+ },
+ {
+  "id": "asking-for-a-ride",
+  "topic": "Transit and streets",
+  "title": "Asking for a ride",
+  "setting": "You call a friend because your car broke down.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "Hey! Aren't you supposed to be at the library?"
+   ],
+   [
+    1,
+    "My car is in the shop. {ex253|can you drop me somewhere|could you drive me there|can you pick me up}?"
+   ],
+   [
+    0,
+    "Sure, I can be there soon. Where should I leave you?"
+   ],
+   [
+    1,
+    "Can you {wp067|let me off|leave me} at the library entrance?"
+   ],
+   [
+    0,
+    "No problem. Are you texting your study group?"
+   ],
+   [
+    1,
+    "Yes: start without me, {ex250|i'll be a bit late|i'm a bit late}."
+   ],
+   [
+    0,
+    "I'm leaving now. See you soon. They're calling you again."
+   ],
+   [
+    1,
+    "Tell them {ex251}, so give me ten minutes."
+   ],
+   [
+    0,
+    "Bad news, the highway isn't moving at all."
+   ],
+   [
+    1,
+    "I'll message that we're {ex252}."
+   ]
+  ]
+ },
+ {
+  "id": "on-the-road",
+  "topic": "Transit and streets",
+  "title": "On the road",
+  "setting": "You're giving a friend driving advice.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "The on-ramp is coming up."
+   ],
+   [
+    1,
+    "Signal before you {wp069} into traffic."
+   ],
+   [
+    0,
+    "There are people waiting to cross."
+   ],
+   [
+    1,
+    "Drivers must {wp070|give way} to them."
+   ],
+   [
+    0,
+    "Are they on the painted stripes?"
+   ],
+   [
+    1,
+    "Yes, they're in the {wp062|pedestrian crossing|crossing}."
+   ],
+   [
+    0,
+    "I need to check my phone."
+   ],
+   [
+    1,
+    "Then {wp066|stop} somewhere safe first."
+   ],
+   [
+    0,
+    "Is this a good spot to park?"
+   ],
+   [
+    1,
+    "Sure, right next to the {wp061}."
+   ]
+  ]
+ },
+ {
+  "id": "office-hours",
+  "topic": "Campus and study",
+  "title": "Office hours",
+  "setting": "You visit your professor with questions.",
+  "other": "Professor",
+  "turns": [
+   [
+    0,
+    "Come in. Did you want to see me?"
+   ],
+   [
+    1,
+    "Professor, {ex219|can i ask you something|do you have some time|can i talk to you for a minute|are you free for a minute}? I won't take long."
+   ],
+   [
+    0,
+    "Go ahead. It's about the assignment, I assume."
+   ],
+   [
+    1,
+    "{ex220|just to check|so i am clear|quick question}, is it due Friday or Monday?"
+   ],
+   [
+    0,
+    "Monday. We covered the method on the board."
+   ],
+   [
+    1,
+    "I got lost at the second step; {ex221|could you explain it again|one more time please|can you repeat that}?"
+   ],
+   [
+    0,
+    "Sure. Here is the worked example."
+   ],
+   [
+    1,
+    "Could you {wp039|explain to me|show me} how you got that result?"
+   ],
+   [
+    0,
+    "Happily. Bring your signed form when you're done."
+   ],
+   [
+    1,
+    "Where do I {wp035|drop off} the form?"
+   ],
+   [
+    0,
+    "At the department office. Can you come again Thursday?"
+   ],
+   [
+    1,
+    "I'm not sure yet, so {ex225|let me get back to you|i'll tell you|i'll confirm} tomorrow."
+   ]
+  ]
+ },
+ {
+  "id": "study-group",
+  "topic": "Campus and study",
+  "title": "Study group",
+  "setting": "You're planning a session with classmates.",
+  "other": "Classmate",
+  "turns": [
+   [
+    0,
+    "Hi! I haven't seen you since last term."
+   ],
+   [
+    1,
+    "Good to see you! {ex222}?"
+   ],
+   [
+    0,
+    "Busy. What are you doing these days?"
+   ],
+   [
+    1,
+    "Right now {ex223} a scheduling paper."
+   ],
+   [
+    0,
+    "Nice. Shall we meet at 3 p.m. Wednesday?"
+   ],
+   [
+    1,
+    "Sounds good to me. {ex224|are you free then|are you available then|does that time suit you}?"
+   ],
+   [
+    0,
+    "It works. I hear you were sick last week."
+   ],
+   [
+    1,
+    "Yes, and I need to {wp037} the lectures."
+   ],
+   [
+    0,
+    "We'll tackle the hard parts together."
+   ],
+   [
+    1,
+    "Great, could we {wp036|look at|walk through|run through} the last example?"
+   ],
+   [
+    0,
+    "Sure. The room is 412, by the way."
+   ],
+   [
+    1,
+    "Let me {wp038} that before I forget."
+   ]
+  ]
+ },
+ {
+  "id": "before-a-presentation",
+  "topic": "Campus and study",
+  "title": "Before a presentation",
+  "setting": "You set up a meeting room with a teammate.",
+  "other": "Teammate",
+  "turns": [
+   [
+    0,
+    "I want to write our plan on the board."
+   ],
+   [
+    1,
+    "Does anyone have a {wp031} that still writes?"
+   ],
+   [
+    0,
+    "Here. These handouts are loose pages."
+   ],
+   [
+    1,
+    "Can I borrow your {wp033} to fasten them?"
+   ],
+   [
+    0,
+    "It's empty. Use something that grips the stack."
+   ],
+   [
+    1,
+    "A {wp032} will do."
+   ],
+   [
+    0,
+    "My plug won't fit this wall socket. I bought it abroad."
+   ],
+   [
+    1,
+    "I have an {wp034} you can use."
+   ],
+   [
+    0,
+    "We're nearly out of time."
+   ],
+   [
+    1,
+    "Let's {wp040} five minutes early and practice."
+   ]
+  ]
+ },
+ {
+  "id": "stand-up-meeting",
+  "topic": "Research and lab talk",
+  "title": "Stand-up meeting",
+  "setting": "Your advisor asks how the project is going.",
+  "other": "Advisor",
+  "turns": [
+   [
+    0,
+    "Do you have the benchmark numbers?"
+   ],
+   [
+    1,
+    "No results yet; {ex226}."
+   ],
+   [
+    0,
+    "All right. Anything blocking you?"
+   ],
+   [
+    1,
+    "{ex227} with the build last night."
+   ],
+   [
+    0,
+    "And the second experiment?"
+   ],
+   [
+    1,
+    "{ex231} the second experiment too."
+   ],
+   [
+    0,
+    "You said the new version was twice as fast?"
+   ],
+   [
+    1,
+    "I think so, but {ex229|let me check|i'll check}."
+   ],
+   [
+    0,
+    "What's your best guess about the slowdown?"
+   ],
+   [
+    1,
+    "{ex228}, the bug is in the cache."
+   ]
+  ]
+ },
+ {
+  "id": "explaining-a-result",
+  "topic": "Research and lab talk",
+  "title": "Explaining a result",
+  "setting": "A labmate questions your graph.",
+  "other": "Labmate",
+  "turns": [
+   [
+    0,
+    "Latency went down, but throughput dropped too?"
+   ],
+   [
+    1,
+    "Yes, and {ex230}."
+   ],
+   [
+    0,
+    "So what's going on? I only have a minute."
+   ],
+   [
+    1,
+    "{ex232} that memory is the bottleneck."
+   ],
+   [
+    0,
+    "And how do you get around that?"
+   ],
+   [
+    1,
+    "We reuse the blocks. {ex233|does that make sense|is that clear|does that help}?"
+   ]
+  ]
+ },
+ {
+  "id": "video-call-trouble",
+  "topic": "Desk and devices",
+  "title": "Video call trouble",
+  "setting": "You're meeting a teammate online.",
+  "other": "Teammate",
+  "turns": [
+   [
+    0,
+    "(Their lips are moving, but there's no sound.)"
+   ],
+   [
+    1,
+    "We can't hear you; {ex265|you're muted}."
+   ],
+   [
+    0,
+    "Sorry! Is it better now?"
+   ],
+   [
+    1,
+    "A little, but {ex267|i can't hear you well|your audio is cutting out}; could you repeat that?"
+   ],
+   [
+    0,
+    "I moved closer to the router. Try again from your side."
+   ],
+   [
+    1,
+    "Hello? {ex266} now?"
+   ],
+   [
+    0,
+    "Loud and clear. My code throws a strange error."
+   ],
+   [
+    1,
+    "I want to see it. {ex268|can you show me your screen|could you screen share}?"
+   ],
+   [
+    0,
+    "Sure. Hmm, now the app is frozen."
+   ],
+   [
+    1,
+    "{ex269|did you restart it|have you restarted it}?"
+   ],
+   [
+    0,
+    "That fixed it. Why do I lose your voice sometimes?"
+   ],
+   [
+    1,
+    "It tends to {wp100|drop|drop out} when I walk away from the router."
+   ]
+  ]
+ },
+ {
+  "id": "low-battery",
+  "topic": "Desk and devices",
+  "title": "Low battery",
+  "setting": "Your laptop is dying in a study room.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "You keep looking at the corner of your screen."
+   ],
+   [
+    1,
+    "I have to go soon; {ex270}."
+   ],
+   [
+    0,
+    "I have a charger. Where's your laptop?"
+   ],
+   [
+    1,
+    "Could you {wp095} my laptop before it dies?"
+   ],
+   [
+    0,
+    "Done. It isn't charging. Is something stuck?"
+   ],
+   [
+    1,
+    "There might be lint inside the {wp091}."
+   ],
+   [
+    0,
+    "Cleaned it. Now whose charger is this in the wall?"
+   ],
+   [
+    1,
+    "That's my old one. Please {wp096} it."
+   ],
+   [
+    0,
+    "These cables are a mess."
+   ],
+   [
+    1,
+    "Bundle those wires with a {wp092}."
+   ]
+  ]
+ },
+ {
+  "id": "at-the-shared-desk",
+  "topic": "Desk and devices",
+  "title": "At the shared desk",
+  "setting": "A new labmate borrows your computer.",
+  "other": "Labmate",
+  "turns": [
+   [
+    0,
+    "How do I move the page without a mouse?"
+   ],
+   [
+    1,
+    "Use two fingers on the {wp093}."
+   ],
+   [
+    0,
+    "Where was the title of this document?"
+   ],
+   [
+    1,
+    "Just {wp098|go back up|go up} to the top."
+   ],
+   [
+    0,
+    "The sun is right on the screen."
+   ],
+   [
+    1,
+    "Close the blinds to block the {wp094}."
+   ],
+   [
+    0,
+    "This video is really loud."
+   ],
+   [
+    1,
+    "Could you {wp097|reduce} the volume a little?"
+   ],
+   [
+    0,
+    "Whoa, nothing is responding."
+   ],
+   [
+    1,
+    "It tends to {wp099|lock up|crash} when too many tabs are open."
+   ]
+  ]
+ },
+ {
+  "id": "at-the-airport-counter",
+  "topic": "Travel and luggage",
+  "title": "At the airport counter",
+  "setting": "You're checking in for a long trip.",
+  "other": "Agent",
+  "turns": [
+   [
+    0,
+    "Good morning. What brings you to Chicago and beyond?"
+   ],
+   [
+    1,
+    "{ex258} a conference."
+   ],
+   [
+    0,
+    "Window or something else?"
+   ],
+   [
+    1,
+    "I'd like an {wp074} so I can get up easily."
+   ],
+   [
+    0,
+    "Done. That suitcase looks too large for the cabin."
+   ],
+   [
+    1,
+    "Yes, where can I {wp076} it?"
+   ],
+   [
+    0,
+    "Right here. This sticker stub is for you."
+   ],
+   [
+    1,
+    "I'll keep the {wp075} in case the suitcase goes missing."
+   ],
+   [
+    0,
+    "You have a three-hour stop on the way."
+   ],
+   [
+    1,
+    "That's a long {wp073}, but fine."
+   ],
+   [
+    0,
+    "If the first flight is late, the gap gets short."
+   ],
+   [
+    1,
+    "Right, then I might not {wp080} in time."
+   ]
+  ]
+ },
+ {
+  "id": "on-the-plane",
+  "topic": "Travel and luggage",
+  "title": "On the plane",
+  "setting": "You're finding your seat.",
+  "other": "Passenger",
+  "turns": [
+   [
+    0,
+    "(A passenger is sitting beside an empty place.)"
+   ],
+   [
+    1,
+    "Excuse me, {ex254|can i sit here|may i sit here|is this seat available}?"
+   ],
+   [
+    0,
+    "No, go ahead. That's a big backpack you have."
+   ],
+   [
+    1,
+    "I hope it fits in the {wp071|overhead locker}."
+   ],
+   [
+    0,
+    "It should. The crew is handing out cards."
+   ],
+   [
+    1,
+    "I need to {wp079} this arrival form."
+   ],
+   [
+    0,
+    "Do we have to be screened again when we land?"
+   ],
+   [
+    1,
+    "I think we {wp078|clear|get through} security once more."
+   ],
+   [
+    0,
+    "And your suitcase goes straight through?"
+   ],
+   [
+    1,
+    "No, I have to {wp077|check again} it after customs."
+   ],
+   [
+    0,
+    "Where shall I find you after we land?"
+   ],
+   [
+    1,
+    "I'll meet you at {wp072}."
+   ]
+  ]
+ },
+ {
+  "id": "delays-and-goodbyes",
+  "topic": "Travel and luggage",
+  "title": "Delays and goodbyes",
+  "setting": "Your trip home hits a snag.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "Why won't you make it to dinner tonight?"
+   ],
+   [
+    1,
+    "I'll be late because {ex255}."
+   ],
+   [
+    0,
+    "What a pain. Send me a photo of the airport at least."
+   ],
+   [
+    1,
+    "I'll ask someone nearby: Sorry to bother you, {ex256|would you take our photo|can you take a photo of us}?"
+   ],
+   [
+    0,
+    "Cute. My own plane leaves in an hour."
+   ],
+   [
+    1,
+    "See you in January, and {ex257}!"
+   ]
+  ]
+ },
+ {
+  "id": "trying-on-a-jacket",
+  "topic": "Clothing and movement",
+  "title": "Trying on a jacket",
+  "setting": "You're shopping with a friend.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "That jacket in the window is nice."
+   ],
+   [
+    1,
+    "Let's ask. {ex260|is it okay if i try this on|can i try this|could i try it} in a smaller size?"
+   ],
+   [
+    0,
+    "The clerk brought one. How is it?"
+   ],
+   [
+    1,
+    "I love it, but {ex259|it's too big|it doesn't quite fit}. The sleeves are too long."
+   ],
+   [
+    0,
+    "Try the blue one instead. What do you think of mine?"
+   ],
+   [
+    1,
+    "That color is great; {ex261}."
+   ],
+   [
+    0,
+    "Thanks. This one has a hood."
+   ],
+   [
+    1,
+    "Pull the {wp084} to tighten it."
+   ],
+   [
+    0,
+    "And the front won't close."
+   ],
+   [
+    1,
+    "The {wp083} is stuck."
+   ],
+   [
+    0,
+    "We should head out soon. The window shows wind."
+   ],
+   [
+    1,
+    "Bring a sweater, because {ex262}."
+   ]
+  ]
+ },
+ {
+  "id": "getting-ready",
+  "topic": "Clothing and movement",
+  "title": "Getting ready",
+  "setting": "You prepare for an interview.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "You're not wearing your shirt like that, are you?"
+   ],
+   [
+    1,
+    "You're right, I'll {wp086} my shirt first."
+   ],
+   [
+    0,
+    "There's a mark near your wrist."
+   ],
+   [
+    1,
+    "Oh no, the {wp081} is stained."
+   ],
+   [
+    0,
+    "You could hide it."
+   ],
+   [
+    1,
+    "I'll just {wp085|push up} my sleeves."
+   ],
+   [
+    0,
+    "Careful, one of your shoes is coming undone."
+   ],
+   [
+    1,
+    "My left {wp082} is untied."
+   ],
+   [
+    0,
+    "You dropped your keys too."
+   ],
+   [
+    1,
+    "I'll {wp087} and get them."
+   ],
+   [
+    0,
+    "The sun is bright today."
+   ],
+   [
+    1,
+    "I know, it makes me {wp090} even with sunglasses."
+   ]
+  ]
+ },
+ {
+  "id": "after-the-gym",
+  "topic": "Clothing and movement",
+  "title": "After the gym",
+  "setting": "Your friend notices you're moving oddly.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "Why are you walking like that?"
+   ],
+   [
+    1,
+    "{ex264} at the gym yesterday."
+   ],
+   [
+    0,
+    "So that's why you {wp088:limp}."
+   ],
+   [
+    1,
+    "Also wait, I can't stand up; {ex263}."
+   ],
+   [
+    0,
+    "Who took my water bottle?"
+   ],
+   [
+    1,
+    "I just {wp089} when I don't know. Ask the coach."
+   ]
+  ]
+ },
+ {
+  "id": "weekend-plans",
+  "topic": "Conversational expressions",
+  "title": "Weekend plans",
+  "setting": "A friend texts you on Friday.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "Happy Friday!"
+   ],
+   [
+    1,
+    "Hey, {ex190|what are you doing|what are your plans|do you have any plans} this weekend?"
+   ],
+   [
+    0,
+    "Not much. Tacos tonight?"
+   ],
+   [
+    1,
+    "Yes, {ex181|i'm in|count me in|i'm up for it}."
+   ],
+   [
+    0,
+    "Then meet at noon tomorrow by the library too?"
+   ],
+   [
+    1,
+    "{ex187|sounds good|that works|let's do it}."
+   ],
+   [
+    0,
+    "And karaoke after?"
+   ],
+   [
+    1,
+    "Karaoke? I think {ex189|i'll skip it|no thanks|count me out}."
+   ],
+   [
+    0,
+    "Ha. Pizza or sushi for dinner, then?"
+   ],
+   [
+    1,
+    "I like both, so {ex188|up to you|you choose|your call|you decide}."
+   ],
+   [
+    0,
+    "Can you save me a seat if you get there first?"
+   ],
+   [
+    1,
+    "{ex192|sure|of course|no problem|you got it}."
+   ]
+  ]
+ },
+ {
+  "id": "small-mix-ups",
+  "topic": "Conversational expressions",
+  "title": "Small mix-ups",
+  "setting": "Apologies and replies with a labmate.",
+  "other": "Labmate",
+  "turns": [
+   [
+    0,
+    "Apologies for the delay. The bus took forever."
+   ],
+   [
+    1,
+    "Oh, {ex183|no problem|that's okay|it's fine|it's ok|don't worry about it|all good}."
+   ],
+   [
+    0,
+    "Also, I spilled a little water on your desk."
+   ],
+   [
+    1,
+    "It's {ex194|no big deal|nothing serious|not a problem}."
+   ],
+   [
+    0,
+    "And I think you're sitting in my spot."
+   ],
+   [
+    1,
+    "I took your chair; {ex182|sorry|my mistake|my fault}."
+   ],
+   [
+    0,
+    "Keep it. Want more coffee?"
+   ],
+   [
+    1,
+    "No thanks, {ex186|i'm okay|i'm fine|i'm all set}."
+   ],
+   [
+    0,
+    "Can you send me the file now?"
+   ],
+   [
+    1,
+    "{ex195|give me a second|one sec|one second|hang on|hold on|just a moment}, I'm just saving it."
+   ],
+   [
+    0,
+    "The server thingy re-routes the whatsit, you see?"
+   ],
+   [
+    1,
+    "Wait, {ex196|i don't understand|i don't follow|i'm lost}; could you say that again?"
+   ]
+  ]
+ },
+ {
+  "id": "talking-it-over",
+  "topic": "Conversational expressions",
+  "title": "Talking it over",
+  "setting": "You chat after a group presentation.",
+  "other": "Teammate",
+  "turns": [
+   [
+    0,
+    "I'd rather stay in tonight and rest."
+   ],
+   [
+    1,
+    "{ex184|that's fair|i get it}."
+   ],
+   [
+    0,
+    "Also, the store closes early on Sundays."
+   ],
+   [
+    1,
+    "Oh, {ex185|makes sense|i see|got it}."
+   ],
+   [
+    0,
+    "I'm so tired of this report."
+   ],
+   [
+    1,
+    "{ex193|i understand|i know|i get it}, but we still have to finish today."
+   ],
+   [
+    0,
+    "Did my talk make any sense?"
+   ],
+   [
+    1,
+    "{ex197|if it helps|personally|for what it is worth}, I thought it was clear."
+   ],
+   [
+    0,
+    "Thanks. It reminded me of chapter three."
+   ],
+   [
+    1,
+    "{ex198|by the way|that reminds me}, did you finish the reading?"
+   ],
+   [
+    0,
+    "What happened to your flight last week?"
+   ],
+   [
+    1,
+    "{ex191}, we missed it."
+   ]
+  ]
+ },
+ {
+  "id": "guests-are-coming",
+  "topic": "Household activities",
+  "title": "Guests are coming",
+  "setting": "You and your roommate get the apartment ready.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "Our friends arrive at seven and look at this place."
+   ],
+   [
+    1,
+    "We should {ex037|clean up} before the guests arrive."
+   ],
+   [
+    0,
+    "The bin in the kitchen is overflowing."
+   ],
+   [
+    1,
+    "It's your turn to {ex038|take the trash out|take out the garbage} tonight."
+   ],
+   [
+    0,
+    "Fine. But the sink is full of plates."
+   ],
+   [
+    1,
+    "I'll cook if you {ex039|wash the dishes|wash up}."
+   ],
+   [
+    0,
+    "Deal. The living room rug is covered in crumbs."
+   ],
+   [
+    1,
+    "Can you {ex042|hoover} the living room rug?"
+   ],
+   [
+    0,
+    "And the kitchen floor is sticky."
+   ],
+   [
+    1,
+    "I'll {ex043|wash} the kitchen floor after dinner."
+   ],
+   [
+    0,
+    "The groceries are still in bags on the table."
+   ],
+   [
+    1,
+    "Please {ex050} those while I set the table."
+   ]
+  ]
+ },
+ {
+  "id": "weekend-chores",
+  "topic": "Household activities",
+  "title": "Weekend chores",
+  "setting": "You plan the weekend's cleaning.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "Do you have any clean socks left?"
+   ],
+   [
+    1,
+    "No, I need to {ex041|do a load of laundry|do the laundry} before the weekend."
+   ],
+   [
+    0,
+    "Your bed looks like a nest."
+   ],
+   [
+    1,
+    "I never have time to {ex040} in the morning."
+   ],
+   [
+    0,
+    "When did you last put clean bedding on?"
+   ],
+   [
+    1,
+    "I {ex052} every two weeks."
+   ],
+   [
+    0,
+    "Your closet door won't even close."
+   ],
+   [
+    1,
+    "I want to {ex044|clear out|clean out} my closet this month."
+   ],
+   [
+    0,
+    "The bookshelves are grey."
+   ],
+   [
+    1,
+    "I need to {ex054} them."
+   ],
+   [
+    0,
+    "The bedroom smells a bit stuffy."
+   ],
+   [
+    1,
+    "Open the windows to {ex049} the room."
+   ]
+  ]
+ },
+ {
+  "id": "before-a-trip",
+  "topic": "Household activities",
+  "title": "Before a trip",
+  "setting": "You ask a neighbor to look after your place.",
+  "other": "Neighbor",
+  "turns": [
+   [
+    0,
+    "So what needs doing while you're gone?"
+   ],
+   [
+    1,
+    "Could you {ex051} while I'm away?"
+   ],
+   [
+    0,
+    "Of course. Is the kettle okay? It has white flakes inside."
+   ],
+   [
+    1,
+    "You should {ex045} it with vinegar if you use it."
+   ],
+   [
+    0,
+    "Your air purifier light is red."
+   ],
+   [
+    1,
+    "Remember to {ex046|change the filter} for me."
+   ],
+   [
+    0,
+    "The shower is draining slowly."
+   ],
+   [
+    1,
+    "This tool can {ex047|unblock} the drain."
+   ],
+   [
+    0,
+    "It will be freezing when you get back."
+   ],
+   [
+    1,
+    "Turn on the heater to {ex048} the windshield before driving."
+   ],
+   [
+    0,
+    "And the paper and bottles by the door?"
+   ],
+   [
+    1,
+    "We {ex053} before collection day, so please take them down."
+   ]
+  ]
+ },
+ {
+  "id": "ordering-in",
+  "topic": "Food and dining",
+  "title": "Ordering in",
+  "setting": "It's a lazy evening with a friend.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "I don't want to cook tonight."
+   ],
+   [
+    1,
+    "Let's just order {ex056|delivery|food to go} tonight."
+   ],
+   [
+    0,
+    "Or go to that bistro?"
+   ],
+   [
+    1,
+    "We only {ex069|go out to eat|dine out} on weekends."
+   ],
+   [
+    0,
+    "It's Saturday! Would they have a free table?"
+   ],
+   [
+    1,
+    "Do we need a {ex059|booking} for Saturday?"
+   ],
+   [
+    0,
+    "Probably. Last time I ordered too much there."
+   ],
+   [
+    1,
+    "That buffet put me in a {ex072}."
+   ],
+   [
+    0,
+    "Ha. Movie night at home then, with lots of chips?"
+   ],
+   [
+    1,
+    "Sure, we always {ex070|stuff ourselves|binge} on snacks during movie night."
+   ],
+   [
+    0,
+    "And if you're still hungry later?"
+   ],
+   [
+    1,
+    "I can {ex071|make|throw together} an omelet in five minutes."
+   ]
+  ]
+ },
+ {
+  "id": "at-the-restaurant",
+  "topic": "Food and dining",
+  "title": "At the restaurant",
+  "setting": "You and a colleague order a meal.",
+  "other": "Server",
+  "turns": [
+   [
+    0,
+    "Would you like something while you wait for your food?"
+   ],
+   [
+    1,
+    "We'll share an {ex057|starter} first."
+   ],
+   [
+    0,
+    "And to drink? We have sparkling water."
+   ],
+   [
+    1,
+    "Just {ex061|water from the tap} is fine for me, thanks."
+   ],
+   [
+    0,
+    "We toss the salad before serving it. Is that all right?"
+   ],
+   [
+    1,
+    "Could I get the {ex062|sauce} separately?"
+   ],
+   [
+    0,
+    "Sure. Ready to order the rest?"
+   ],
+   [
+    1,
+    "Does each {ex058|main|main course|entree} come with a salad?"
+   ],
+   [
+    0,
+    "It does. How is your soup?"
+   ],
+   [
+    1,
+    "A little {ex064|tasteless|plain}. It could use garlic."
+   ],
+   [
+    0,
+    "Sorry. I can ask the kitchen to add more salt and herbs."
+   ],
+   [
+    1,
+    "Yes, it needs more {ex063} for sure."
+   ],
+   [
+    0,
+    "The bill is here. Service is not included."
+   ],
+   [
+    1,
+    "Right, I usually leave a twenty percent {ex060|gratuity}."
+   ]
+  ]
+ },
+ {
+  "id": "snack-break",
+  "topic": "Food and dining",
+  "title": "Snack break",
+  "setting": "A classmate finds you in the lounge.",
+  "other": "Classmate",
+  "turns": [
+   [
+    0,
+    "I'm starving. Are you busy after this?"
+   ],
+   [
+    1,
+    "Do you want to {ex068|get something to eat|get a bite} after class?"
+   ],
+   [
+    0,
+    "Sure. What's that you're eating now?"
+   ],
+   [
+    1,
+    "{ex055:Leftovers} from last night."
+   ],
+   [
+    0,
+    "Those chips look old."
+   ],
+   [
+    1,
+    "They went {ex065} because the bag was open."
+   ],
+   [
+    0,
+    "And your fries from yesterday?"
+   ],
+   [
+    1,
+    "They got {ex066} on the way home."
+   ],
+   [
+    0,
+    "What kind of peanut butter is that?"
+   ],
+   [
+    1,
+    "I like it {ex067|chunky}."
+   ]
+  ]
+ },
+ {
+  "id": "a-networking-event",
+  "topic": "Social interactions",
+  "title": "A networking event",
+  "setting": "A labmate drags you to a department mixer.",
+  "other": "Labmate",
+  "turns": [
+   [
+    0,
+    "Why are you hiding by the wall?"
+   ],
+   [
+    1,
+    "I'm not good at {ex073} at events like this."
+   ],
+   [
+    0,
+    "There's a short name game starting."
+   ],
+   [
+    1,
+    "Good, a game can help {ex080}."
+   ],
+   [
+    0,
+    "Look, those two have been talking for an hour."
+   ],
+   [
+    1,
+    "I could tell they would {ex074|click|get along}."
+   ],
+   [
+    0,
+    "I want to join them. Come with me?"
+   ],
+   [
+    1,
+    "I don't want to be the {ex078}."
+   ],
+   [
+    0,
+    "Then join that group discussion."
+   ],
+   [
+    1,
+    "I hate to {ex083|interrupt|barge in}, so I'll wait for a pause."
+   ],
+   [
+    0,
+    "If you have ideas, just say them."
+   ],
+   [
+    1,
+    "Okay, I'll {ex090|jump in} when I can."
+   ]
+  ]
+ },
+ {
+  "id": "making-plans",
+  "topic": "Social interactions",
+  "title": "Making plans",
+  "setting": "An old friend calls you.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "It's been forever! How are you?"
+   ],
+   [
+    1,
+    "Good! Let's get coffee and {ex075}."
+   ],
+   [
+    0,
+    "I'd love to. Are you free this weekend?"
+   ],
+   [
+    1,
+    "I can't, but can I take a {ex079}?"
+   ],
+   [
+    0,
+    "Sure. My roommate said you should visit."
+   ],
+   [
+    1,
+    "We should {ex087|invite you over} for dinner sometime."
+   ],
+   [
+    0,
+    "Anyway, I'm home all afternoon."
+   ],
+   [
+    1,
+    "Maybe I'll {ex076|stop by|come by} this afternoon."
+   ],
+   [
+    0,
+    "Great. Will you actually come this time?"
+   ],
+   [
+    1,
+    "Yes. Don't worry, I won't {ex077|bail|cancel} on you again."
+   ],
+   [
+    0,
+    "Good. We'll just relax and watch something."
+   ],
+   [
+    1,
+    "Perfect, I love to {ex088|chill} with you."
+   ],
+   [
+    0,
+    "And after graduation, don't disappear."
+   ],
+   [
+    1,
+    "Of course, let's {ex081|stay in touch}."
+   ]
+  ]
+ },
+ {
+  "id": "roommate-advice",
+  "topic": "Social interactions",
+  "title": "Roommate advice",
+  "setting": "Your friend had a rough week.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "My date never appeared last night."
+   ],
+   [
+    1,
+    "It's rude to {ex082:stand someone up} without a message."
+   ],
+   [
+    0,
+    "Then they stopped answering completely."
+   ],
+   [
+    1,
+    "It's kinder to say no than to {ex089} someone."
+   ],
+   [
+    0,
+    "Can I just complain for a minute?"
+   ],
+   [
+    1,
+    "Sure, sometimes you just need to {ex084|let it out}."
+   ],
+   [
+    0,
+    "There's a party tonight. What if it's awful?"
+   ],
+   [
+    1,
+    "If it's boring, we can {ex085|leave|head out} early."
+   ],
+   [
+    0,
+    "How are things with your new roommates?"
+   ],
+   [
+    1,
+    "We {ex086} really well."
+   ]
+  ]
+ },
+ {
+  "id": "exam-week",
+  "topic": "Emotions and personality",
+  "title": "Exam week",
+  "setting": "You and a classmate compare stress levels.",
+  "other": "Classmate",
+  "turns": [
+   [
+    0,
+    "Three exams and a paper. How are you holding up?"
+   ],
+   [
+    1,
+    "Honestly, I feel {ex091} this week."
+   ],
+   [
+    0,
+    "You seemed upset in the lab."
+   ],
+   [
+    1,
+    "I get {ex092|annoyed} when my code won't run."
+   ],
+   [
+    0,
+    "Are you ready for your talk?"
+   ],
+   [
+    1,
+    "Not really. I always get {ex094|nervous} before presentations."
+   ],
+   [
+    0,
+    "How was everyone before the grades came out?"
+   ],
+   [
+    1,
+    "Oh, the whole class was {ex101|nervous|tense}."
+   ],
+   [
+    0,
+    "And now the test is finally done!"
+   ],
+   [
+    1,
+    "I'm so {ex093} that it's over."
+   ],
+   [
+    0,
+    "You didn't say much at breakfast."
+   ],
+   [
+    1,
+    "Sorry, I'm always {ex097} before coffee."
+   ]
+  ]
+ },
+ {
+  "id": "good-news,-bad-news",
+  "topic": "Emotions and personality",
+  "title": "Good news, bad news",
+  "setting": "You chat about the weekend.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "I got into the summer program!"
+   ],
+   [
+    1,
+    "That's amazing, I'm {ex099|so happy|delighted} for you."
+   ],
+   [
+    0,
+    "The concert was cancelled, though."
+   ],
+   [
+    1,
+    "Oh, I'm really {ex100|disappointed} about that."
+   ],
+   [
+    0,
+    "My little cousin cried the whole evening."
+   ],
+   [
+    1,
+    "Kids get {ex098} without a nap."
+   ],
+   [
+    0,
+    "And the puppy followed me everywhere."
+   ],
+   [
+    1,
+    "Mine gets {ex106} at night too."
+   ],
+   [
+    0,
+    "Then I forgot your neighbor's name at the door."
+   ],
+   [
+    1,
+    "Don't feel {ex096}. It happens."
+   ],
+   [
+    0,
+    "There was a long silence after my joke, too."
+   ],
+   [
+    1,
+    "Yes, that was an {ex095} moment."
+   ]
+  ]
+ },
+ {
+  "id": "describing-people",
+  "topic": "Emotions and personality",
+  "title": "Describing people",
+  "setting": "A new student asks about your lab.",
+  "other": "New student",
+  "turns": [
+   [
+    0,
+    "Is your advisor strict about deadlines?"
+   ],
+   [
+    1,
+    "No, pretty {ex102|relaxed|laid-back}."
+   ],
+   [
+    0,
+    "What about the postdoc?"
+   ],
+   [
+    1,
+    "Very {ex103|sociable|friendly}. They love meeting people."
+   ],
+   [
+    0,
+    "I heard one labmate never accepts advice."
+   ],
+   [
+    1,
+    "Yes, they can be {ex104}."
+   ],
+   [
+    0,
+    "Should I order anything for the group lunch?"
+   ],
+   [
+    1,
+    "Be careful, I'm a {ex105|fussy} eater."
+   ],
+   [
+    0,
+    "Someone left soup on my desk when I was sick."
+   ],
+   [
+    1,
+    "That was so {ex107|kind|considerate} of them."
+   ],
+   [
+    0,
+    "Two people argued over a one-dollar coffee."
+   ],
+   [
+    1,
+    "That seems really {ex108|childish}."
+   ]
+  ]
+ },
+ {
+  "id": "choosing-classes",
+  "topic": "University life",
+  "title": "Choosing classes",
+  "setting": "You help a new student plan the term.",
+  "other": "New student",
+  "turns": [
+   [
+    0,
+    "Where can I see the late policy for a course?"
+   ],
+   [
+    1,
+    "It's in the {ex110}."
+   ],
+   [
+    0,
+    "Can I take databases right away?"
+   ],
+   [
+    1,
+    "Linear algebra is a {ex112|requirement} for it."
+   ],
+   [
+    0,
+    "I'm curious about compilers but worried about grades."
+   ],
+   [
+    1,
+    "You could {ex113} and skip the grade."
+   ],
+   [
+    0,
+    "My two classes meet at the same hour."
+   ],
+   [
+    1,
+    "Then you may have to {ex114|withdraw from a class|drop the class} because of the conflict."
+   ],
+   [
+    0,
+    "How big is the intro course?"
+   ],
+   [
+    1,
+    "The {ex121|classroom|auditorium} seats three hundred people."
+   ],
+   [
+    0,
+    "Is the grading harsh?"
+   ],
+   [
+    1,
+    "The midterm is graded on a {ex120}."
+   ]
+  ]
+ },
+ {
+  "id": "deadline-pressure",
+  "topic": "University life",
+  "title": "Deadline pressure",
+  "setting": "It's the night before things are due.",
+  "other": "Labmate",
+  "turns": [
+   [
+    0,
+    "You look like you haven't slept."
+   ],
+   [
+    1,
+    "I had to {ex115|stay up all night} last night."
+   ],
+   [
+    0,
+    "Studying at the last minute again?"
+   ],
+   [
+    1,
+    "Yes, I always end up having to {ex116}."
+   ],
+   [
+    0,
+    "Can the paper wait a few days?"
+   ],
+   [
+    1,
+    "I'll ask for an {ex111}."
+   ],
+   [
+    0,
+    "You should talk to the professor in person."
+   ],
+   [
+    1,
+    "I'll ask during {ex109}."
+   ],
+   [
+    0,
+    "Did you practice your presentation?"
+   ],
+   [
+    1,
+    "No, so I'll have to {ex126|improvise}."
+   ],
+   [
+    0,
+    "I can't help with grading tonight, sorry."
+   ],
+   [
+    1,
+    "No problem. I know you're {ex125|busy|overloaded} too."
+   ]
+  ]
+ },
+ {
+  "id": "grad-school-life",
+  "topic": "University life",
+  "title": "Grad school life",
+  "setting": "Two graduate students talk over lunch.",
+  "other": "Labmate",
+  "turns": [
+   [
+    0,
+    "Who helps you pick research directions?"
+   ],
+   [
+    1,
+    "I meet my {ex118|adviser|supervisor} every other week."
+   ],
+   [
+    0,
+    "How do you pay tuition?"
+   ],
+   [
+    1,
+    "A research {ex119} covers it."
+   ],
+   [
+    0,
+    "When does your senior labmate finish?"
+   ],
+   [
+    1,
+    "Their {ex117|defense} is scheduled for May."
+   ],
+   [
+    0,
+    "Who reads your draft before it goes out?"
+   ],
+   [
+    1,
+    "It's due for {ex123} on Monday."
+   ],
+   [
+    0,
+    "How do you prepare for quals?"
+   ],
+   [
+    1,
+    "Our {ex122} meets on Sundays."
+   ],
+   [
+    0,
+    "We're out of pens and folders."
+   ],
+   [
+    1,
+    "The department pays for {ex124|supplies}."
+   ]
+  ]
+ },
+ {
+  "id": "weekly-meeting",
+  "topic": "Workplace communication",
+  "title": "Weekly meeting",
+  "setting": "Your manager runs through the agenda.",
+  "other": "Manager",
+  "turns": [
+   [
+    0,
+    "The budget question is still open."
+   ],
+   [
+    1,
+    "Let's {ex127|come back|return} to it tomorrow."
+   ],
+   [
+    0,
+    "We're almost out of time for the logo debate."
+   ],
+   [
+    1,
+    "Then let's {ex132|postpone it|shelve it}."
+   ],
+   [
+    0,
+    "Before we start, is the goal clear to everyone?"
+   ],
+   [
+    1,
+    "Let me check we're {ex136}."
+   ],
+   [
+    0,
+    "Everything we agreed to do today needs a name next to it."
+   ],
+   [
+    1,
+    "Right, every {ex135|task} needs an owner."
+   ],
+   [
+    0,
+    "The first concrete result is due in June."
+   ],
+   [
+    1,
+    "I'll own that {ex134}."
+   ],
+   [
+    0,
+    "Who wants to head the testing effort?"
+   ],
+   [
+    1,
+    "I can {ex140|take charge} on testing."
+   ]
+  ]
+ },
+ {
+  "id": "too-much-on-your-plate",
+  "topic": "Workplace communication",
+  "title": "Too much on your plate",
+  "setting": "A colleague asks for help.",
+  "other": "Colleague",
+  "turns": [
+   [
+    0,
+    "Could you join another project this month?"
+   ],
+   [
+    1,
+    "I don't have the {ex133|time|capacity} for it."
+   ],
+   [
+    0,
+    "The deadline they gave us is impossible."
+   ],
+   [
+    1,
+    "It's fine to {ex131|say no} on an unrealistic deadline."
+   ],
+   [
+    0,
+    "Can it move at all?"
+   ],
+   [
+    1,
+    "Maybe there's some {ex138|flexibility|leeway}."
+   ],
+   [
+    0,
+    "How much would the extra server cost?"
+   ],
+   [
+    1,
+    "I can give you a {ex143|rough estimate|rough figure}."
+   ],
+   [
+    0,
+    "Can we just buy it?"
+   ],
+   [
+    1,
+    "My manager has to {ex139|approve} it first."
+   ],
+   [
+    0,
+    "You won't hear a word from me until Friday."
+   ],
+   [
+    1,
+    "Same, I'll be {ex137|focused} until the release."
+   ]
+  ]
+ },
+ {
+  "id": "keeping-people-informed",
+  "topic": "Workplace communication",
+  "title": "Keeping people informed",
+  "setting": "You wrap up a call.",
+  "other": "Colleague",
+  "turns": [
+   [
+    0,
+    "We're about to change the whole design."
+   ],
+   [
+    1,
+    "Don't forget to {ex130:loop the client in|keep the client in the loop|include the client}."
+   ],
+   [
+    0,
+    "Should I send the plan as it is?"
+   ],
+   [
+    1,
+    "I'd like to {ex141} my advisor first."
+   ],
+   [
+    0,
+    "I haven't heard from the vendor."
+   ],
+   [
+    1,
+    "I'll {ex129|check back} with an email this afternoon."
+   ],
+   [
+    0,
+    "Anything else for me?"
+   ],
+   [
+    1,
+    "I just wanted to {ex128|check in} about the schedule."
+   ],
+   [
+    0,
+    "My phone is ringing."
+   ],
+   [
+    1,
+    "I need to {ex144} for a minute anyway."
+   ],
+   [
+    0,
+    "I'll tell you when the results come in."
+   ],
+   [
+    1,
+    "Great, {ex142|keep me updated|let me know}."
+   ]
+  ]
+ },
+ {
+  "id": "debugging-night",
+  "topic": "Phrasal verbs",
+  "title": "Debugging night",
+  "setting": "You and a labmate are stuck.",
+  "other": "Labmate",
+  "turns": [
+   [
+    0,
+    "Why does the test keep failing?"
+   ],
+   [
+    1,
+    "I can't {ex145|work out} why."
+   ],
+   [
+    0,
+    "The billing numbers look wrong too."
+   ],
+   [
+    1,
+    "I'll {ex149|investigate} that error."
+   ],
+   [
+    0,
+    "You might hit more problems with this library."
+   ],
+   [
+    1,
+    "Yes, you {ex156:run into} a few bugs at first."
+   ],
+   [
+    0,
+    "The function needs a clearer title."
+   ],
+   [
+    1,
+    "We need to {ex146|think of} a better name."
+   ],
+   [
+    0,
+    "That rumor about the server was wrong."
+   ],
+   [
+    1,
+    "Those often {ex151} to be false."
+   ],
+   [
+    0,
+    "I haven't used statistics in years."
+   ],
+   [
+    1,
+    "I should {ex161} mine as well."
+   ]
+  ]
+ },
+ {
+  "id": "plans-falling-apart",
+  "topic": "Phrasal verbs",
+  "title": "Plans falling apart",
+  "setting": "A weekend trip gets complicated.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "The forecast says heavy rain on Saturday."
+   ],
+   [
+    1,
+    "They may {ex148|cancel} the game."
+   ],
+   [
+    0,
+    "And two people already want to leave the trip."
+   ],
+   [
+    1,
+    "It's too late to {ex157|pull out} now."
+   ],
+   [
+    0,
+    "Last time only a few people came."
+   ],
+   [
+    1,
+    "Yes, only five bothered to {ex153|turn up}."
+   ],
+   [
+    0,
+    "If we miss the last bus, what then?"
+   ],
+   [
+    1,
+    "We'll {ex152} walking."
+   ],
+   [
+    0,
+    "The gift for the host is expensive."
+   ],
+   [
+    1,
+    "Everyone can {ex159|pitch in} for it."
+   ],
+   [
+    0,
+    "Should we book the tickets next week?"
+   ],
+   [
+    1,
+    "No, don't {ex147|delay} booking."
+   ]
+  ]
+ },
+ {
+  "id": "looking-after-yourself",
+  "topic": "Phrasal verbs",
+  "title": "Looking after yourself",
+  "setting": "A friend checks on you.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "That's your fourth coffee."
+   ],
+   [
+    1,
+    "I know, I'm trying to {ex155|cut down on} caffeine."
+   ],
+   [
+    0,
+    "It's boiling in here. Drink something."
+   ],
+   [
+    1,
+    "Good idea, or I might {ex158|faint}."
+   ],
+   [
+    0,
+    "Were you listening to the lecture?"
+   ],
+   [
+    1,
+    "I tend to {ex160|tune out|space out} after an hour."
+   ],
+   [
+    0,
+    "Your neighbor plays drums at midnight?"
+   ],
+   [
+    1,
+    "Yes, and I can't {ex154|tolerate|stand} it any longer."
+   ],
+   [
+    0,
+    "Why not mention it to them?"
+   ],
+   [
+    1,
+    "I didn't want to {ex150|raise} it at dinner."
+   ],
+   [
+    0,
+    "They can't keep doing that."
+   ],
+   [
+    1,
+    "Right, nobody should {ex162} that."
+   ]
+  ]
+ },
+ {
+  "id": "feeling-off",
+  "topic": "Everyday idioms",
+  "title": "Feeling off",
+  "setting": "Your friend notices you look tired.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "Are you all right? You look pale."
+   ],
+   [
+    1,
+    "I'm a bit {ex164|sick}, so I'll stay home."
+   ],
+   [
+    0,
+    "You've been working since breakfast."
+   ],
+   [
+    1,
+    "Yes, let's {ex166|stop for the day|wrap up for the day}."
+   ],
+   [
+    0,
+    "Good. Straight to bed?"
+   ],
+   [
+    1,
+    "I'm exhausted, so I'll {ex172|hit the hay|go to bed}."
+   ],
+   [
+    0,
+    "Tomorrow the break is over."
+   ],
+   [
+    1,
+    "Then it's time to {ex165|study}."
+   ],
+   [
+    0,
+    "Was the quiz hard?"
+   ],
+   [
+    1,
+    "No, a {ex167}."
+   ],
+   [
+    0,
+    "How's the new editor working out?"
+   ],
+   [
+    1,
+    "I'm starting to {ex175} it."
+   ]
+  ]
+ },
+ {
+  "id": "big-decisions",
+  "topic": "Everyday idioms",
+  "title": "Big decisions",
+  "setting": "You talk about the summer.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "Have you accepted that offer yet?"
+   ],
+   [
+    1,
+    "I'm still {ex170|undecided}."
+   ],
+   [
+    0,
+    "Weren't you excited last week?"
+   ],
+   [
+    1,
+    "I was, but I started to {ex163|have second thoughts}."
+   ],
+   [
+    0,
+    "When is the deadline? Don't wait too long."
+   ],
+   [
+    1,
+    "True, or I'll {ex180|miss my chance|miss out}."
+   ],
+   [
+    0,
+    "Five courses and a job at once?"
+   ],
+   [
+    1,
+    "I know, I may {ex176:bite off more than I can chew}."
+   ],
+   [
+    0,
+    "Are your summer dates fixed?"
+   ],
+   [
+    1,
+    "No, still {ex179|undecided}."
+   ],
+   [
+    0,
+    "And the road trip plan?"
+   ],
+   [
+    1,
+    "We'll {ex177|wing it|see how it goes}."
+   ]
+  ]
+ },
+ {
+  "id": "catching-up-on-gossip",
+  "topic": "Everyday idioms",
+  "title": "Catching up on gossip",
+  "setting": "Over coffee with a classmate.",
+  "other": "Classmate",
+  "turns": [
+   [
+    0,
+    "How much was that textbook?"
+   ],
+   [
+    1,
+    "It cost {ex168:an arm and a leg|a fortune}."
+   ],
+   [
+    0,
+    "Do you still go to the movies?"
+   ],
+   [
+    1,
+    "Only {ex169|rarely}."
+   ],
+   [
+    0,
+    "There's a surprise party for our TA."
+   ],
+   [
+    1,
+    "Please don't {ex171|let the cat out of the bag} about it."
+   ],
+   [
+    0,
+    "Someone called Alex asked about you."
+   ],
+   [
+    1,
+    "Hmm, that name doesn't {ex173}."
+   ],
+   [
+    0,
+    "Summarize your project for me."
+   ],
+   [
+    1,
+    "Faster memory, fewer copies. That's it {ex174|in short}."
+   ],
+   [
+    0,
+    "Your flight was cancelled again?"
+   ],
+   [
+    1,
+    "Yes, the third time was {ex178|the final straw}."
+   ]
+  ]
+ },
+ {
+  "id": "leaving-the-house",
+  "topic": "Physical actions",
+  "title": "Leaving the house",
+  "setting": "You're rushing out with a friend.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "We're late. Are you ready?"
+   ],
+   [
+    1,
+    "Let me {ex019} my jacket first."
+   ],
+   [
+    0,
+    "The baby next door is asleep."
+   ],
+   [
+    1,
+    "Then we should {ex027|creep} past quietly."
+   ],
+   [
+    0,
+    "It's dark in the hallway."
+   ],
+   [
+    1,
+    "Just {ex024|flip} the switch by the door."
+   ],
+   [
+    0,
+    "Why is the lock taking so long?"
+   ],
+   [
+    1,
+    "I always {ex031} for my keys in the dark."
+   ],
+   [
+    0,
+    "There's a cable across the floor."
+   ],
+   [
+    1,
+    "Watch it so you don't {ex033}."
+   ],
+   [
+    0,
+    "And it rained on the steps."
+   ],
+   [
+    1,
+    "Careful, you might {ex034}."
+   ]
+  ]
+ },
+ {
+  "id": "a-day-out",
+  "topic": "Physical actions",
+  "title": "A day out",
+  "setting": "You visit an old building together.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "These stairs are really steep."
+   ],
+   [
+    1,
+    "Just {ex020|grip} the railing."
+   ],
+   [
+    0,
+    "The doorway is tiny."
+   ],
+   [
+    1,
+    "You'll have to {ex029|bend down} to get through."
+   ],
+   [
+    0,
+    "There's a low beam in the cellar too."
+   ],
+   [
+    1,
+    "{ex025:Crouch|Duck} to get under it."
+   ],
+   [
+    0,
+    "Something rolled under that bench."
+   ],
+   [
+    1,
+    "I'll {ex026|get down} and look."
+   ],
+   [
+    0,
+    "Can I rest against this glass case?"
+   ],
+   [
+    1,
+    "Please don't {ex028} on it."
+   ],
+   [
+    0,
+    "People are pushing in the queue."
+   ],
+   [
+    1,
+    "Please don't {ex023|push} anyone, just wait."
+   ]
+  ]
+ },
+ {
+  "id": "a-tiring-week",
+  "topic": "Physical actions",
+  "title": "A tiring week",
+  "setting": "Back home on the couch.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "You look wiped out."
+   ],
+   [
+    1,
+    "It's hard to {ex032|balance} classes and a job."
+   ],
+   [
+    0,
+    "Want some tea? It's very hot."
+   ],
+   [
+    1,
+    "Thanks, I'll just {ex036} it."
+   ],
+   [
+    0,
+    "What's the plan for tonight?"
+   ],
+   [
+    1,
+    "I just want to {ex030|stretch out} on the couch."
+   ],
+   [
+    0,
+    "If you doze off, should I wake you?"
+   ],
+   [
+    1,
+    "Yes, {ex022:nudge} me if I fall asleep."
+   ],
+   [
+    0,
+    "Is that cake done?"
+   ],
+   [
+    1,
+    "Don't {ex021|prod} it yet."
+   ],
+   [
+    0,
+    "The dog wants something."
+   ],
+   [
+    1,
+    "I felt it {ex035|pull} at my sleeve."
+   ]
+  ]
+ },
+ {
+  "id": "before-a-big-meeting",
+  "topic": "Idioms and figurative expressions",
+  "title": "Before a big meeting",
+  "setting": "A colleague prepares you.",
+  "other": "Colleague",
+  "turns": [
+   [
+    0,
+    "The meeting with the director may be tense."
+   ],
+   [
+    1,
+    "Thanks for {hc058:giving me a heads-up|giving me a warning|warning me}."
+   ],
+   [
+    0,
+    "Will you answer the offer today?"
+   ],
+   [
+    1,
+    "No, I'll {hc059|think it over|sleep on it} tonight."
+   ],
+   [
+    0,
+    "In the negotiation, do we tell them our limit?"
+   ],
+   [
+    1,
+    "No, we {hc075:play our cards close to our chest|keep our cards close to our chest}."
+   ],
+   [
+    0,
+    "Their side is very aggressive."
+   ],
+   [
+    1,
+    "Speak up, or we'll {hc080}."
+   ],
+   [
+    0,
+    "How did you get an invitation at all?"
+   ],
+   [
+    1,
+    "I had to {hc076|use my connections}."
+   ],
+   [
+    0,
+    "Who actually decides things around there?"
+   ],
+   [
+    1,
+    "I wish I knew who {hc077:pulls the strings}."
+   ],
+   [
+    0,
+    "Do you think they'll accept?"
+   ],
+   [
+    1,
+    "{hc083|I'd venture to say} they will."
+   ]
+  ]
+ },
+ {
+  "id": "making-peace",
+  "topic": "Idioms and figurative expressions",
+  "title": "Making peace",
+  "setting": "Two teammates had a fight.",
+  "other": "Teammate",
+  "turns": [
+   [
+    0,
+    "We've argued for a month. Can we stop?"
+   ],
+   [
+    1,
+    "Yes, let's {hc074|make peace|make up}."
+   ],
+   [
+    0,
+    "Can we forget what happened?"
+   ],
+   [
+    1,
+    "I'd like to {hc072|start fresh|start over}."
+   ],
+   [
+    0,
+    "I'll stop being late, I promise."
+   ],
+   [
+    1,
+    "Good, you can {hc073|change your ways}."
+   ],
+   [
+    0,
+    "I need you to trust me, though."
+   ],
+   [
+    1,
+    "Trust is a {hc063}."
+   ],
+   [
+    0,
+    "And you won't bring up my old mistake to win arguments?"
+   ],
+   [
+    1,
+    "No, it's unfair to {hc068:have a hold over you|use it against you} like that."
+   ],
+   [
+    0,
+    "The argument was awful, though."
+   ],
+   [
+    1,
+    "There's one {hc062}: we understand each other now."
+   ],
+   [
+    0,
+    "And if you're still annoyed, don't make faces."
+   ],
+   [
+    1,
+    "I promise not to {hc079:roll my eyes}."
+   ]
+  ]
+ },
+ {
+  "id": "office-politics",
+  "topic": "Idioms and figurative expressions",
+  "title": "Office politics",
+  "setting": "You discuss a campaign story.",
+  "other": "Colleague",
+  "turns": [
+   [
+    0,
+    "Did you hear the candidate's old emails leaked?"
+   ],
+   [
+    1,
+    "A scandal can {hc070:throw a wrench into their bid|ruin their bid}."
+   ],
+   [
+    0,
+    "Do you think someone is blackmailing them?"
+   ],
+   [
+    1,
+    "Maybe someone {hc069:has something on them}."
+   ],
+   [
+    0,
+    "Why does that donor get whatever they want?"
+   ],
+   [
+    1,
+    "They {hc067:hold something over the board|have leverage over the board}."
+   ],
+   [
+    0,
+    "Did the board give the new chief total freedom?"
+   ],
+   [
+    1,
+    "No, they refused to hand out a {hc066}."
+   ],
+   [
+    0,
+    "I heard a consultant was paid in cash."
+   ],
+   [
+    1,
+    "Yes, {hc065|unofficially}."
+   ],
+   [
+    0,
+    "The research grant sounds too good."
+   ],
+   [
+    1,
+    "It really comes with {hc064}."
+   ]
+  ]
+ },
+ {
+  "id": "getting-a-project-done",
+  "topic": "Idioms and figurative expressions",
+  "title": "Getting a project done",
+  "setting": "Planning the last week of a project.",
+  "other": "Teammate",
+  "turns": [
+   [
+    0,
+    "There are a few small issues left before we ship."
+   ],
+   [
+    1,
+    "Let's {hc060|wrap up the loose ends}."
+   ],
+   [
+    0,
+    "I want to write the slides before the results exist."
+   ],
+   [
+    1,
+    "Don't {hc071}."
+   ],
+   [
+    0,
+    "The funding was cut. Can we continue?"
+   ],
+   [
+    1,
+    "We can only {hc081} for now."
+   ],
+   [
+    0,
+    "We've failed three times. I'm ready to quit."
+   ],
+   [
+    1,
+    "It's easy to {hc078:lose your resolve}, but don't."
+   ],
+   [
+    0,
+    "Our labmate is struggling after the layoff."
+   ],
+   [
+    1,
+    "We could help {hc061:them get back on their feet}."
+   ],
+   [
+    0,
+    "Will the reviewers like it?"
+   ],
+   [
+    1,
+    "I wouldn't even {hc082:venture a guess|guess}."
+   ]
+  ]
+ },
+ {
+  "id": "the-hiring-panel",
+  "topic": "Personality and behavior",
+  "title": "The hiring panel",
+  "setting": "You discuss the candidates.",
+  "other": "Colleague",
+  "turns": [
+   [
+    0,
+    "The first candidate gave a very direct answer about failure, hiding nothing."
+   ],
+   [
+    1,
+    "Yes, I liked how {hc085|candid|honest} they were."
+   ],
+   [
+    0,
+    "The second never really answered anything."
+   ],
+   [
+    1,
+    "Very {hc097}, I thought."
+   ],
+   [
+    0,
+    "And about their last job they barely said a word."
+   ],
+   [
+    1,
+    "They were {hc087|secretive} about it."
+   ],
+   [
+    0,
+    "The third pushed their views without being rude."
+   ],
+   [
+    1,
+    "Good, they were {hc100|confident} but polite."
+   ],
+   [
+    0,
+    "The fourth interrupted everyone and sneered."
+   ],
+   [
+    1,
+    "That {hc086|harsh} manner would upset the team."
+   ],
+   [
+    0,
+    "And the last one talked for forty minutes."
+   ],
+   [
+    1,
+    "What a {hc093|chatterbox}."
+   ]
+  ]
+ },
+ {
+  "id": "watching-the-debate",
+  "topic": "Personality and behavior",
+  "title": "Watching the debate",
+  "setting": "A friend watches the news with you.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "The senator says they will never change the plan."
+   ],
+   [
+    1,
+    "They seem {hc084|firm}."
+   ],
+   [
+    0,
+    "Their rival switched sides the day the polls moved."
+   ],
+   [
+    1,
+    "That looked {hc094} to me."
+   ],
+   [
+    0,
+    "And their adviser manipulates everyone to stay on top."
+   ],
+   [
+    1,
+    "Very {hc095|manipulative}."
+   ],
+   [
+    0,
+    "The whole group hire each other's relatives."
+   ],
+   [
+    1,
+    "It's an {hc096} little circle."
+   ],
+   [
+    0,
+    "The challenger is strong, though."
+   ],
+   [
+    1,
+    "Yes, a {hc090|serious|tough} opponent."
+   ],
+   [
+    0,
+    "They never seem to have enough power."
+   ],
+   [
+    1,
+    "Their appetite for it is {hc092|endless}."
+   ]
+  ]
+ },
+ {
+  "id": "advice-on-a-secret",
+  "topic": "Personality and behavior",
+  "title": "Advice on a secret",
+  "setting": "Your friend shares private news.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "I haven't told anyone about this yet."
+   ],
+   [
+    1,
+    "Don't worry, I'll be {hc099|careful|quiet about it}."
+   ],
+   [
+    0,
+    "Should I quit before the new offer is signed?"
+   ],
+   [
+    1,
+    "It would be {hc088|wise|sensible} to wait."
+   ],
+   [
+    0,
+    "I keep dreaming of the perfect job."
+   ],
+   [
+    1,
+    "Try a {hc089|practical} choice that works now."
+   ],
+   [
+    0,
+    "My manager watches every word they say."
+   ],
+   [
+    1,
+    "Yes, they're always {hc098|careful} in meetings."
+   ],
+   [
+    0,
+    "And you finished four novels this month?"
+   ],
+   [
+    1,
+    "I'm a {hc091|avid} reader."
+   ]
+  ]
+ },
+ {
+  "id": "a-hard-choice",
+  "topic": "Emotions and psychological states",
+  "title": "A hard choice",
+  "setting": "You talk about two offers.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "So, the job in Boston or the PhD?"
+   ],
+   [
+    1,
+    "I'm {hc102} between them."
+   ],
+   [
+    0,
+    "Aren't you happy to leave your current lab?"
+   ],
+   [
+    1,
+    "I feel {hc101|mixed} about leaving."
+   ],
+   [
+    0,
+    "You didn't want to talk about it yesterday."
+   ],
+   [
+    1,
+    "I was {hc103|hesitant} to bring it up."
+   ],
+   [
+    0,
+    "You lost the fellowship, but won second prize."
+   ],
+   [
+    1,
+    "That was little {hc104|comfort}."
+   ],
+   [
+    0,
+    "What helped after that?"
+   ],
+   [
+    1,
+    "I found {hc105|comfort} in music."
+   ],
+   [
+    0,
+    "And now?"
+   ],
+   [
+    1,
+    "The setback only made my {hc106|determination} stronger."
+   ]
+  ]
+ },
+ {
+  "id": "a-frustrating-office",
+  "topic": "Emotions and psychological states",
+  "title": "A frustrating office",
+  "setting": "Complaints after a long day.",
+  "other": "Coworker",
+  "turns": [
+   [
+    0,
+    "The pay raise only went to some people."
+   ],
+   [
+    1,
+    "That will breed {hc107|bitterness}."
+   ],
+   [
+    0,
+    "The boss laughed at the safety rules."
+   ],
+   [
+    1,
+    "Yes, open {hc108|disrespect|disdain} for them."
+   ],
+   [
+    0,
+    "You let out a huge sigh in that meeting."
+   ],
+   [
+    1,
+    "Pure {hc109|frustration}."
+   ],
+   [
+    0,
+    "But you stayed calm when they blamed you."
+   ],
+   [
+    1,
+    "I tried to keep my {hc110|cool}."
+   ],
+   [
+    0,
+    "And that drilling upstairs all day?"
+   ],
+   [
+    1,
+    "The {hc112|constant} noise was awful."
+   ],
+   [
+    0,
+    "Your phone, too."
+   ],
+   [
+    1,
+    "It rang {hc113|nonstop|constantly}."
+   ],
+   [
+    0,
+    "Will you forget this day?"
+   ],
+   [
+    1,
+    "No, it's {hc111|permanently} burned into my memory."
+   ]
+  ]
+ },
+ {
+  "id": "a-health-visit",
+  "topic": "General vocabulary",
+  "title": "A health visit",
+  "setting": "You tell a nurse what's been happening.",
+  "other": "Nurse",
+  "turns": [
+   [
+    0,
+    "What's that on your arm?"
+   ],
+   [
+    1,
+    "Just a {hc152} from a fall."
+   ],
+   [
+    0,
+    "Is it why you're walking unevenly?"
+   ],
+   [
+    1,
+    "Yes, I've been {hc156:limping} since then."
+   ],
+   [
+    0,
+    "Any bleeding inside the eye?"
+   ],
+   [
+    1,
+    "A tiny blood {hc149} burst last week."
+   ],
+   [
+    0,
+    "Your mother mentioned feeling suddenly very warm."
+   ],
+   [
+    1,
+    "Yes, she gets {hc153:hot flashes}."
+   ],
+   [
+    0,
+    "And your sister is pregnant, I hear. How is the baby fed?"
+   ],
+   [
+    1,
+    "Through the {hc154}, I learned."
+   ],
+   [
+    0,
+    "Were you drinking before you fell?"
+   ],
+   [
+    1,
+    "No, I wasn't {hc151|drunk} at all."
+   ]
+  ]
+ },
+ {
+  "id": "a-formal-evening",
+  "topic": "General vocabulary",
+  "title": "A formal evening",
+  "setting": "Getting ready for a gala.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "Your dress shirt has holes but no buttons at the wrists."
+   ],
+   [
+    1,
+    "I need my {hc155:cufflinks}."
+   ],
+   [
+    0,
+    "Meet me by the tree with the pale bark."
+   ],
+   [
+    1,
+    "The white {hc157}, got it."
+   ],
+   [
+    0,
+    "Who trained the pianist tonight?"
+   ],
+   [
+    1,
+    "They studied under a famous teacher's {hc150|guidance}."
+   ],
+   [
+    0,
+    "Last year's gala was chaos, wasn't it?"
+   ],
+   [
+    1,
+    "A total {hc148|joke}."
+   ],
+   [
+    0,
+    "Is the host still fighting with the sponsors?"
+   ],
+   [
+    1,
+    "Yes, they're {hc146|caught up} in a dispute."
+   ]
+  ]
+ },
+ {
+  "id": "reading-the-news",
+  "topic": "General vocabulary",
+  "title": "Reading the news",
+  "setting": "A labmate reads headlines aloud.",
+  "other": "Labmate",
+  "turns": [
+   [
+    0,
+    "This election changed everything."
+   ],
+   [
+    1,
+    "It was a {hc144|turning point} moment."
+   ],
+   [
+    0,
+    "The campaign looked dead until the new manager."
+   ],
+   [
+    1,
+    "Fresh ideas can {hc145|revive} it."
+   ],
+   [
+    0,
+    "The radar showed almost nothing."
+   ],
+   [
+    1,
+    "Just a {hc147}."
+   ]
+  ]
+ },
+ {
+  "id": "a-stormy-night",
+  "topic": "Sound and movement vocabulary",
+  "title": "A stormy night",
+  "setting": "The power is out and you're listening.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "What is that soft tapping on the window?"
+   ],
+   [
+    1,
+    "The {hc158} of rain."
+   ],
+   [
+    0,
+    "And that low sound far away?"
+   ],
+   [
+    1,
+    "The {hc166} of thunder."
+   ],
+   [
+    0,
+    "Something just hit the floor upstairs, heavy and dull."
+   ],
+   [
+    1,
+    "I heard the {hc165} too."
+   ],
+   [
+    0,
+    "The front door is moving."
+   ],
+   [
+    1,
+    "That {hc164|squeak} always scares me."
+   ],
+   [
+    0,
+    "Something is stirring outside in the dry bushes."
+   ],
+   [
+    1,
+    "Only the {hc163} of leaves."
+   ],
+   [
+    0,
+    "Pans are falling in the kitchen!"
+   ],
+   [
+    1,
+    "What a {hc162|racket}."
+   ]
+  ]
+ },
+ {
+  "id": "a-walk-in-the-snow",
+  "topic": "Sound and movement vocabulary",
+  "title": "A walk in the snow",
+  "setting": "Heading home in bad weather.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "The snow is up to our knees."
+   ],
+   [
+    1,
+    "We'll have to {hc171|plod} home."
+   ],
+   [
+    0,
+    "I'm so tired I can barely lift my feet."
+   ],
+   [
+    1,
+    "Just {hc170} along behind me."
+   ],
+   [
+    0,
+    "Watch that loose stone."
+   ],
+   [
+    1,
+    "It nearly made me {hc169|trip}."
+   ],
+   [
+    0,
+    "That man by the bar can't walk straight."
+   ],
+   [
+    1,
+    "I saw him {hc168|wobble}."
+   ],
+   [
+    0,
+    "And your knee?"
+   ],
+   [
+    1,
+    "It hurts so much that I can only {hc167|limp}."
+   ],
+   [
+    0,
+    "Look at that rooster on the wall, so proud."
+   ],
+   [
+    1,
+    "See it {hc173|swagger} around."
+   ]
+  ]
+ },
+ {
+  "id": "at-the-workshop",
+  "topic": "Sound and movement vocabulary",
+  "title": "At the workshop",
+  "setting": "Old tools and a celebration.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "The chain just fell off the hook."
+   ],
+   [
+    1,
+    "What a {hc159} it made."
+   ],
+   [
+    0,
+    "They're raising glasses inside."
+   ],
+   [
+    1,
+    "I love the {hc160} of a toast."
+   ],
+   [
+    0,
+    "The church bell next door is very loud."
+   ],
+   [
+    1,
+    "That {hc161} makes me jump."
+   ],
+   [
+    0,
+    "The new director walks in like they own the place."
+   ],
+   [
+    1,
+    "I watched them {hc172|march|walk confidently} across the floor."
+   ]
+  ]
+ },
+ {
+  "id": "reviewing-a-draft",
+  "topic": "Expressions and contrasts",
+  "title": "Reviewing a draft",
+  "setting": "You review a teammate's proposal.",
+  "other": "Teammate",
+  "turns": [
+   [
+    0,
+    "This sentence could mean two things."
+   ],
+   [
+    1,
+    "Yes, it's {hc175|unclear|vague}."
+   ],
+   [
+    0,
+    "I split the work into parts that don't overlap."
+   ],
+   [
+    1,
+    "Good, three {hc177|separate|distinct} steps."
+   ],
+   [
+    0,
+    "I copied the numbers from memory."
+   ],
+   [
+    1,
+    "Please {hc180|check} them."
+   ],
+   [
+    0,
+    "Two agencies wrote the press release together."
+   ],
+   [
+    1,
+    "So it's a {hc183} statement."
+   ],
+   [
+    0,
+    "A group will be appointed to review complaints."
+   ],
+   [
+    1,
+    "The board forms a {hc185|panel}."
+   ],
+   [
+    0,
+    "Bad weather might hit the launch day."
+   ],
+   [
+    1,
+    "That could {hc186|disrupt|derail} our plans."
+   ],
+   [
+    0,
+    "I'm not giving up on this, even if it takes all night."
+   ],
+   [
+    1,
+    "I'm just as {hc174} as you are."
+   ]
+  ]
+ },
+ {
+  "id": "talking-politics",
+  "topic": "Expressions and contrasts",
+  "title": "Talking politics",
+  "setting": "A friend asks about the news.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "Both parties voted for the bill."
+   ],
+   [
+    1,
+    "It's rare to see {hc184|cross-party} support."
+   ],
+   [
+    0,
+    "The press conference was obviously staged."
+   ],
+   [
+    1,
+    "Just a {hc178|show|sham}."
+   ],
+   [
+    0,
+    "And the launch event collapsed completely."
+   ],
+   [
+    1,
+    "What a {hc179|disaster|mess}."
+   ],
+   [
+    0,
+    "The mayor didn't care which side won."
+   ],
+   [
+    1,
+    "They seemed totally {hc176|uninterested}."
+   ],
+   [
+    0,
+    "Can they begin again after all that?"
+   ],
+   [
+    1,
+    "Maybe with a {hc187|fresh start}."
+   ],
+   [
+    0,
+    "How was your hiking trip?"
+   ],
+   [
+    1,
+    "It turned into quite an {hc181}."
+   ],
+   [
+    0,
+    "Did it rain?"
+   ],
+   [
+    1,
+    "Just a light {hc182|sprinkle}."
+   ]
+  ]
+ },
+ {
+  "id": "in-the-lecture-hall",
+  "topic": "Facial expressions and body language",
+  "title": "In the lecture hall",
+  "setting": "You whisper with a classmate.",
+  "other": "Classmate",
+  "turns": [
+   [
+    0,
+    "The professor doesn't like that slide."
+   ],
+   [
+    1,
+    "Yes, I saw them {ex001}."
+   ],
+   [
+    0,
+    "You're half asleep."
+   ],
+   [
+    1,
+    "I always {ex010|doze off} in warm rooms."
+   ],
+   [
+    0,
+    "Your mouth was wide open just now."
+   ],
+   [
+    1,
+    "I tried not to {ex009}."
+   ],
+   [
+    0,
+    "Sit up, they're looking this way."
+   ],
+   [
+    1,
+    "Fine, I won't {ex011|hunch}."
+   ],
+   [
+    0,
+    "Stop tapping your pen."
+   ],
+   [
+    1,
+    "I {ex012|can't sit still} when I wait."
+   ],
+   [
+    0,
+    "The speaker says it's a thousand times faster."
+   ],
+   [
+    1,
+    "That makes me {ex013:raise an eyebrow}."
+   ]
+  ]
+ },
+ {
+  "id": "family-photos",
+  "topic": "Facial expressions and body language",
+  "title": "Family photos",
+  "setting": "You show pictures to a friend.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "Why is this little one pushing out their lips?"
+   ],
+   [
+    1,
+    "They always {ex004:pout} when a game ends."
+   ],
+   [
+    0,
+    "And this one is closing one eye at the camera."
+   ],
+   [
+    1,
+    "Yes, they love to {ex002}."
+   ],
+   [
+    0,
+    "The parents look so proud here."
+   ],
+   [
+    1,
+    "They {ex007:beam} at every graduation."
+   ],
+   [
+    0,
+    "You're bright red in this one."
+   ],
+   [
+    1,
+    "Compliments make me {ex008|go red}."
+   ],
+   [
+    0,
+    "Who's smiling so smugly?"
+   ],
+   [
+    1,
+    "My cousin, who likes to {ex003} after winning."
+   ],
+   [
+    0,
+    "And your face with the medicine!"
+   ],
+   [
+    1,
+    "Of course I'd {ex006|make a face}."
+   ],
+   [
+    0,
+    "The speaker squealed just then, didn't it?"
+   ],
+   [
+    1,
+    "It made everyone {ex005|flinch}."
+   ]
+  ]
+ },
+ {
+  "id": "interview-practice",
+  "topic": "Facial expressions and body language",
+  "title": "Interview practice",
+  "setting": "A career coach gives you tips.",
+  "other": "Coach",
+  "turns": [
+   [
+    0,
+    "When I greet you, where should your eyes go?"
+   ],
+   [
+    1,
+    "I'll remember to {ex015}."
+   ],
+   [
+    0,
+    "Your arms are folded again."
+   ],
+   [
+    1,
+    "Right, if I {ex014:cross my arms} I look defensive."
+   ],
+   [
+    0,
+    "Your teeth are pressed together."
+   ],
+   [
+    1,
+    "I tend to {ex017:clench my jaw} under stress."
+   ],
+   [
+    0,
+    "To look curious, move your head slightly to one side."
+   ],
+   [
+    1,
+    "So I {ex018:tilt my head}?"
+   ],
+   [
+    0,
+    "Exactly. And the doctor asked you what yesterday?"
+   ],
+   [
+    1,
+    "To {ex016:stick out my tongue} and say ah."
+   ]
+  ]
+ },
+ {
+  "id": "pitching-a-startup",
+  "topic": "Business, economics and policy",
+  "title": "Pitching a startup",
+  "setting": "A founder friend asks for feedback.",
+  "other": "Founder",
+  "turns": [
+   [
+    0,
+    "My new company idea could fail or make a fortune."
+   ],
+   [
+    1,
+    "It's a risky business {hc114}, then."
+   ],
+   [
+    0,
+    "A bigger firm wants to build a plant with us, fifty-fifty."
+   ],
+   [
+    1,
+    "So you'd form a {hc115} with them."
+   ],
+   [
+    0,
+    "We also need investors who fund young companies."
+   ],
+   [
+    1,
+    "Have you tried raising {hc116}?"
+   ],
+   [
+    0,
+    "One giant wants to buy us even though our board says no."
+   ],
+   [
+    1,
+    "That would be a {hc120}."
+   ],
+   [
+    0,
+    "If they win, we become a company they fully own."
+   ],
+   [
+    1,
+    "A wholly owned {hc122}."
+   ],
+   [
+    0,
+    "And the sales agent keeps five percent of each deal?"
+   ],
+   [
+    1,
+    "Yes, that's their {hc123}."
+   ]
+  ]
+ },
+ {
+  "id": "the-town-meeting",
+  "topic": "Business, economics and policy",
+  "title": "The town meeting",
+  "setting": "Residents argue about a new project.",
+  "other": "Neighbor",
+  "turns": [
+   [
+    0,
+    "Why can't they build apartments on that corner?"
+   ],
+   [
+    1,
+    "Local {hc118} laws limit construction there."
+   ],
+   [
+    0,
+    "The mayor says the plan will create work."
+   ],
+   [
+    1,
+    "It was described as {hc119} for that reason."
+   ],
+   [
+    0,
+    "And the old oil plant by the river?"
+   ],
+   [
+    1,
+    "The {hc117} closed for repairs."
+   ],
+   [
+    0,
+    "The elevator at city hall is broken again, too."
+   ],
+   [
+    1,
+    "Yes, it's {hc125} until Monday."
+   ],
+   [
+    0,
+    "Nobody has studied the housing shortage properly."
+   ],
+   [
+    1,
+    "The council will {hc124} on it."
+   ]
+  ]
+ },
+ {
+  "id": "following-the-money",
+  "topic": "Business, economics and policy",
+  "title": "Following the money",
+  "setting": "A colleague explains a merger and a campaign.",
+  "other": "Colleague",
+  "turns": [
+   [
+    0,
+    "Regulators approved the merger, with a condition."
+   ],
+   [
+    1,
+    "Right, the deal required the {hc121} of several assets."
+   ],
+   [
+    0,
+    "Elections cost more every year."
+   ],
+   [
+    1,
+    "That's why people want stricter {hc126} rules."
+   ],
+   [
+    0,
+    "How does the shelter pay its bills?"
+   ],
+   [
+    1,
+    "It relies on annual {hc127}."
+   ]
+  ]
+ },
+ {
+  "id": "a-spy-thriller",
+  "topic": "Intelligence, security and legal terminology",
+  "title": "A spy thriller",
+  "setting": "You discuss a new series with a friend.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "So the hero's agency collects facts about the enemy army."
+   ],
+   [
+    1,
+    "Yes, they gathered {hc130} on troop movements."
+   ],
+   [
+    0,
+    "And another team's job is to stop foreign spies."
+   ],
+   [
+    1,
+    "That unit specializes in {hc131}."
+   ],
+   [
+    0,
+    "The villain is watched day and night."
+   ],
+   [
+    1,
+    "He's under constant {hc129}."
+   ],
+   [
+    0,
+    "They also listen in on his phone without a warrant."
+   ],
+   [
+    1,
+    "That would be illegal {hc133}."
+   ],
+   [
+    0,
+    "And there's a secret mission overseas."
+   ],
+   [
+    1,
+    "The agency planned a {hc134} abroad."
+   ],
+   [
+    0,
+    "Someone inside keeps passing secrets to the other side."
+   ],
+   [
+    1,
+    "There's a {hc137} inside the agency."
+   ]
+  ]
+ },
+ {
+  "id": "a-company-leak",
+  "topic": "Intelligence, security and legal terminology",
+  "title": "A company leak",
+  "setting": "A manager worries about stolen designs.",
+  "other": "Manager",
+  "turns": [
+   [
+    0,
+    "A rival copied our secret designs."
+   ],
+   [
+    1,
+    "That's {hc128}, and we should report it."
+   ],
+   [
+    0,
+    "Could someone undercover have joined the team?"
+   ],
+   [
+    1,
+    "The group has feared {hc132} for months."
+   ],
+   [
+    0,
+    "Who is allowed to open these files?"
+   ],
+   [
+    1,
+    "Only authorized staff can access {hc135}."
+   ],
+   [
+    0,
+    "My assistant told others what I said in private."
+   ],
+   [
+    1,
+    "That was a serious {hc138}."
+   ],
+   [
+    0,
+    "The supplier also never delivered what was signed."
+   ],
+   [
+    1,
+    "Then we can sue for {hc139}."
+   ]
+  ]
+ },
+ {
+  "id": "studying-for-a-law-seminar",
+  "topic": "Intelligence, security and legal terminology",
+  "title": "Studying for a law seminar",
+  "setting": "A classmate quizzes you on hard terms.",
+  "other": "Classmate",
+  "turns": [
+   [
+    0,
+    "What is the crime of betraying your own country?"
+   ],
+   [
+    1,
+    "That's {hc136}."
+   ],
+   [
+    0,
+    "The ruler broke laws and was never punished for it."
+   ],
+   [
+    1,
+    "He believed he could act with {hc141}."
+   ],
+   [
+    0,
+    "Some workers once had to labor for years to repay their passage."
+   ],
+   [
+    1,
+    "The book covers the history of {hc140}."
+   ],
+   [
+    0,
+    "The campus center helps people after forced sexual contact."
+   ],
+   [
+    1,
+    "It supports survivors of {hc142}."
+   ],
+   [
+    0,
+    "An editor marked an explicit legal verb in a court script for review. Which word?"
+   ],
+   [
+    1,
+    "The editor flagged “{hc143}”."
+   ]
+  ]
+ },
+ {
+  "id": "watching-the-news",
+  "topic": "Political influence and power",
+  "title": "Watching the news",
+  "setting": "A roommate asks what it all means.",
+  "other": "Roommate",
+  "turns": [
+   [
+    0,
+    "Why did that company spend millions talking to lawmakers?"
+   ],
+   [
+    1,
+    "That's {hc017}, and it's common."
+   ],
+   [
+    0,
+    "Who was the person in the meeting with the senator?"
+   ],
+   [
+    1,
+    "A professional {hc018} paid by the industry."
+   ],
+   [
+    0,
+    "The two parties refuse to agree on anything."
+   ],
+   [
+    1,
+    "The {hc019} runs deep."
+   ],
+   [
+    0,
+    "But they passed one bill together last week."
+   ],
+   [
+    1,
+    "A rare example of {hc020}."
+   ],
+   [
+    0,
+    "The union said publicly that it backs the mayor."
+   ],
+   [
+    1,
+    "A public {hc026} like that matters."
+   ],
+   [
+    0,
+    "And the governor wants to lead the party?"
+   ],
+   [
+    1,
+    "Yes, she made a {hc027} for leadership."
+   ],
+   [
+    0,
+    "Is she running for the White House too?"
+   ],
+   [
+    1,
+    "She announced her {hc028} in Iowa."
+   ]
+  ]
+ },
+ {
+  "id": "behind-the-scenes",
+  "topic": "Political influence and power",
+  "title": "Behind the scenes",
+  "setting": "A colleague explains how the deal happened.",
+  "other": "Colleague",
+  "turns": [
+   [
+    0,
+    "The tiny third party decides who governs."
+   ],
+   [
+    1,
+    "It became the {hc023}."
+   ],
+   [
+    0,
+    "Who actually set up the agreement?"
+   ],
+   [
+    1,
+    "A local {hc024} arranged it quietly."
+   ],
+   [
+    0,
+    "Why did the president push the reform now, with so little goodwill left?"
+   ],
+   [
+    1,
+    "He spent his remaining {hc021} on it."
+   ],
+   [
+    0,
+    "How did you get a better salary?"
+   ],
+   [
+    1,
+    "A second offer gave us {hc022}."
+   ],
+   [
+    0,
+    "Everyone signed except one person."
+   ],
+   [
+    1,
+    "The lone {hc029} may still cost them."
+   ]
+  ]
+ },
+ {
+  "id": "ethics-class",
+  "topic": "Political influence and power",
+  "title": "Ethics class",
+  "setting": "You discuss gray areas with a classmate.",
+  "other": "Classmate",
+  "turns": [
+   [
+    0,
+    "He gave jobs to everyone who helped him win."
+   ],
+   [
+    1,
+    "Critics call that {hc025}."
+   ],
+   [
+    0,
+    "The donor expected a favor back for the money."
+   ],
+   [
+    1,
+    "A clear {hc032}."
+   ],
+   [
+    0,
+    "Officials leave office and join the firms they regulated."
+   ],
+   [
+    1,
+    "People worry about that {hc033}."
+   ],
+   [
+    0,
+    "How does a minister avoid knowing what she owns?"
+   ],
+   [
+    1,
+    "She can place her assets in a {hc034}."
+   ],
+   [
+    0,
+    "He voted on a company he holds shares in."
+   ],
+   [
+    1,
+    "That's a {hc035}."
+   ],
+   [
+    0,
+    "What if a few members vote against their own party?"
+   ],
+   [
+    1,
+    "Then they {hc030} with it."
+   ],
+   [
+    0,
+    "And if they join the other side completely?"
+   ],
+   [
+    1,
+    "Members who {hc031} rarely come back."
+   ]
+  ]
+ },
+ {
+  "id": "a-tour-of-the-capitol",
+  "topic": "Political institutions and positions",
+  "title": "A tour of the capitol",
+  "setting": "A guide tests what you know.",
+  "other": "Guide",
+  "turns": [
+   [
+    0,
+    "Who keeps order when the lower chamber meets?"
+   ],
+   [
+    1,
+    "The {hc003}."
+   ],
+   [
+    0,
+    "And who counts votes for the governing party?"
+   ],
+   [
+    1,
+    "That's the {hc001}."
+   ],
+   [
+    0,
+    "Who helps that person organize?"
+   ],
+   [
+    1,
+    "The {hc002}."
+   ],
+   [
+    0,
+    "Who represents this district in Washington?"
+   ],
+   [
+    1,
+    "Our {hc004}."
+   ],
+   [
+    0,
+    "The people who elect them are called what, as a group?"
+   ],
+   [
+    1,
+    "The {hc013}."
+   ],
+   [
+    0,
+    "The president's closest department heads meet here."
+   ],
+   [
+    1,
+    "The president meets with the {hc016:Cabinet} there."
+   ]
+  ]
+ },
+ {
+  "id": "election-season",
+  "topic": "Political institutions and positions",
+  "title": "Election season",
+  "setting": "A friend follows the races.",
+  "other": "Friend",
+  "turns": [
+   [
+    0,
+    "The person already holding the seat lost!"
+   ],
+   [
+    1,
+    "The challenger beat the {hc014}."
+   ],
+   [
+    0,
+    "So now that senator serves out the last weeks powerless?"
+   ],
+   [
+    1,
+    "Yes, a {hc012}."
+   ],
+   [
+    0,
+    "The party members met behind closed doors."
+   ],
+   [
+    1,
+    "The {hc005} met privately."
+   ],
+   [
+    0,
+    "A group collected money for candidates."
+   ],
+   [
+    1,
+    "The {hc006} raised it."
+   ],
+   [
+    0,
+    "And her own fund for helping allies?"
+   ],
+   [
+    1,
+    "She used her {hc007} for that."
+   ],
+   [
+    0,
+    "Who has the president picked for the court?"
+   ],
+   [
+    1,
+    "The Senate is questioning the {hc015} now."
+   ]
+  ]
+ },
+ {
+  "id": "university-and-government",
+  "topic": "Political institutions and positions",
+  "title": "University and government",
+  "setting": "A graduate student asks how decisions get made.",
+  "other": "New student",
+  "turns": [
+   [
+    0,
+    "Who oversees academic affairs here?"
+   ],
+   [
+    1,
+    "The {hc011} does."
+   ],
+   [
+    0,
+    "The director didn't come to the meeting."
+   ],
+   [
+    1,
+    "She sent her {hc010} instead."
+   ],
+   [
+    0,
+    "Two agencies formed one group to study the flood."
+   ],
+   [
+    1,
+    "They appointed a {hc008}."
+   ],
+   [
+    0,
+    "And for the election review, both parties agreed on a group."
+   ],
+   [
+    1,
+    "Yes, a {hc009}."
+   ]
+  ]
+ },
+ {
+  "id": "office-strategy",
+  "topic": "Political maneuvering and negotiation",
+  "title": "Office strategy",
+  "setting": "A teammate plans a tense meeting.",
+  "other": "Teammate",
+  "turns": [
+   [
+    0,
+    "I'll announce the reorganization without telling our team."
+   ],
+   [
+    1,
+    "Please don't {hc036} them like that."
+   ],
+   [
+    0,
+    "The other department wants our project to fail."
+   ],
+   [
+    1,
+    "Someone already tried to {hc038} it from within."
+   ],
+   [
+    0,
+    "One manager's veto is still possible."
+   ],
+   [
+    1,
+    "That could {hc037} the whole deal."
+   ],
+   [
+    0,
+    "And if the approval takes months?"
+   ],
+   [
+    1,
+    "A long delay could {hc039} the talks."
+   ],
+   [
+    0,
+    "We need them on our side later."
+   ],
+   [
+    1,
+    "Then don't {hc042} a potential ally."
+   ],
+   [
+    0,
+    "Gossip about the budget is spreading."
+   ],
+   [
+    1,
+    "Rumors slowly {hc041} confidence."
+   ]
+  ]
+ },
+ {
+  "id": "the-scandal-breaks",
+  "topic": "Political maneuvering and negotiation",
+  "title": "The scandal breaks",
+  "setting": "Two reporters talk over coffee.",
+  "other": "Reporter",
+  "turns": [
+   [
+    0,
+    "She changed the subject every time we asked."
+   ],
+   [
+    1,
+    "She tried to {hc043} the criticism."
+   ],
+   [
+    0,
+    "The leak is a gift to the opposition."
+   ],
+   [
+    1,
+    "It gave critics fresh {hc049}."
+   ],
+   [
+    0,
+    "Where did the old photos come from?"
+   ],
+   [
+    1,
+    "Someone dug up {hc050} on the candidate."
+   ],
+   [
+    0,
+    "He says he never knew, and no memo proves he did."
+   ],
+   [
+    1,
+    "He kept enough distance for {hc053}."
+   ],
+   [
+    0,
+    "Releasing those files was very serious."
+   ],
+   [
+    1,
+    "A grave {hc056}."
+   ],
+   [
+    0,
+    "And the foreign agent they arrested?"
+   ],
+   [
+    1,
+    "He was accused of {hc055}."
+   ]
+  ]
+ },
+ {
+  "id": "negotiating-a-deal",
+  "topic": "Political maneuvering and negotiation",
+  "title": "Negotiating a deal",
+  "setting": "Your mentor coaches you before talks.",
+  "other": "Mentor",
+  "turns": [
+   [
+    0,
+    "They want the contract badly. How can we use that?"
+   ],
+   [
+    1,
+    "The contract is our {hc051}."
+   ],
+   [
+    0,
+    "Should you look eager when they make an offer?"
+   ],
+   [
+    1,
+    "No, I'll {hc052} to get a better one."
+   ],
+   [
+    0,
+    "Your old rival might be open to talking."
+   ],
+   [
+    1,
+    "I'll make a {hc048} to him."
+   ],
+   [
+    0,
+    "What if they promise and then walk away?"
+   ],
+   [
+    1,
+    "They might {hc046} on the deal, so get it in writing."
+   ],
+   [
+    0,
+    "One of their members never follows the party line."
+   ],
+   [
+    1,
+    "That {hc047} could help us."
+   ],
+   [
+    0,
+    "This conversation must stay between us."
+   ],
+   [
+    1,
+    "I'll handle it with {hc057}."
+   ]
+  ]
+ },
+ {
+  "id": "budget-cuts",
+  "topic": "Political maneuvering and negotiation",
+  "title": "Budget cuts",
+  "setting": "A colleague explains the new plan.",
+  "other": "Colleague",
+  "turns": [
+   [
+    0,
+    "The new bill is meant to limit spending."
+   ],
+   [
+    1,
+    "It aims to {hc044} it sharply."
+   ],
+   [
+    0,
+    "The company is firing people left and right."
+   ],
+   [
+    1,
+    "Management started {hc054} to save money."
+   ],
+   [
+    0,
+    "The opposition wants to block the vote."
+   ],
+   [
+    1,
+    "We have to {hc040} those attempts."
+   ],
+   [
+    0,
+    "Should we hire this adviser quickly?"
+   ],
+   [
+    1,
+    "We need to {hc045} every candidate first."
+   ]
+  ]
+ }
+]

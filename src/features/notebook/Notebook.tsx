@@ -35,7 +35,10 @@ export function Notebook({ id }: { id?: string }) {
   }, [filter]);
   useEffect(() => {
     if (id) return;
-    scrollTo(0, Number(sessionStorage.getItem("scroll")));
+    // Coming back from a word returns to its row, once.
+    const y = sessionStorage.getItem("scroll");
+    if (y) scrollTo(0, Number(y));
+    sessionStorage.removeItem("scroll");
     function key(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key === "k") {
         e.preventDefault();

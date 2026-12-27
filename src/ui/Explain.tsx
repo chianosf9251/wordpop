@@ -1,7 +1,7 @@
 import { Volume2 } from "lucide-react";
 import { type Word } from "../domain/core";
 import { useData } from "../app/context";
-import { synth } from "./speech";
+import { say, synth } from "./speech";
 import { example } from "../domain/example";
 
 export function Listen({ text, label }: { text: string; label: string }) {
@@ -9,18 +9,7 @@ export function Listen({ text, label }: { text: string; label: string }) {
   return (
     <button
       disabled={!synth}
-      onClick={() => {
-        synth.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "en-US";
-        const voices = synth.getVoices();
-        u.voice =
-          voices.find((v) => v.name === prefs.voice) ||
-          voices.find((v) => v.localService && v.lang === "en-US") ||
-          null;
-        u.rate = prefs.rate;
-        synth.speak(u);
-      }}
+      onClick={() => say(text, prefs.voice, prefs.rate)}
     >
       <Volume2 />
       {label}

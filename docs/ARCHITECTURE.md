@@ -33,7 +33,9 @@ supabase/
   functions/  ai/, transcribe/
 ```
 
-`domain/` imports nothing from React, Dexie or Supabase. Milestone 1.1 created this layout, except `services/` and `supabase/functions/`, which arrive with AI. Features so far are `home/`, `learn/`, `practice/` (review), `notebook/`, `progress/` and `settings/`. The offline service worker is built from `sw.template.js`.
+`domain/` imports nothing from React, Dexie or Supabase. Milestone 1.1 created this layout, except `services/` and `supabase/functions/`, which arrive with AI. Features so far are `home/`, `learn/`, `talk/` (scripted conversations), `read/`, `practice/` (review), `notebook/`, `progress/` and `settings/`. The offline service worker is built from `sw.template.js`.
+
+Conversations are seed content (`content/conversations.json`) with their rules in `domain/conversation.ts`. They keep two values in `localStorage`, outside Dexie, sync and backups: finished scene IDs (`talked`) and the sound choice (`sound`). The part-of-day filter is in `sessionStorage` (`part`). Speech is the browser's own, through `ui/speech.ts`.
 
 ## Data flow (target)
 

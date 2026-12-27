@@ -6,7 +6,7 @@ import { words, type Change, type Word } from "../../domain/core";
 import { cloze, lexicon, matcher, segments } from "../../domain/reading";
 import { changeWord } from "../../data/words";
 import glossary from "../../content/glossary.json";
-import { synth } from "../../ui/speech";
+import { say, synth } from "../../ui/speech";
 import { type Book, loadBook } from "./books";
 
 const meanings: Record<string, string[]> = glossary;
@@ -206,6 +206,7 @@ function Meaning({
   word?: Word;
   close: () => void;
 }) {
+  const { prefs } = useData();
   const [error, E] = useState("");
   const [definition, zh] = word
     ? [word.definition, word.zhHint]
@@ -243,14 +244,7 @@ function Meaning({
       {zh && <p lang="zh-Hant">{zh}</p>}
       <div className="row">
         {synth && (
-          <button
-            onClick={() => {
-              synth.cancel();
-              const u = new SpeechSynthesisUtterance(pick.term);
-              u.lang = "en-US";
-              synth.speak(u);
-            }}
-          >
+          <button onClick={() => say(pick.term, prefs.voice, prefs.rate)}>
             <Volume2 />
             Listen
           </button>

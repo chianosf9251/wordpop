@@ -85,6 +85,16 @@ it("offers four distinct definitions, one right, in a stable order", () => {
     );
   expect(new Set(places).size).toBe(4);
 });
+it("draws the wrong definitions from the closest words", () => {
+  const w = find("wp001");
+  for (const seed of ["a", "b", "c"]) {
+    const others = buildExercise(w, "recognition", words, seed)
+      .options!.filter((o) => o.id !== w.id)
+      .map((o) => find(o.id));
+    for (const x of others)
+      expect([x.topic, x.type], x.target).toEqual([w.topic, w.type]);
+  }
+});
 it("picks each of the four types", () => {
   const picture = find("wp001"),
     plain = find("hc001");

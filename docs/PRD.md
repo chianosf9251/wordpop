@@ -45,6 +45,9 @@ Gaps: no FSRS, one mastery value per word, no AI, no speaking, no transcript imp
 - Phase 3: listening, speaking scenarios, recording, transcription, SRT/VTT import.
 - Phase 4: adaptive curriculum, richer analytics, FSRS parameter fitting.
 
+### Added since approval
+A reading room with public-domain books, and scripted conversation practice. The scripted scenes are not the speaking or tutor features of Phases 2 and 3.
+
 ### Deliberately out
 - Multi-user features, sharing, payments, leaderboards, mascots.
 - Pronunciation scores without a real assessment service.

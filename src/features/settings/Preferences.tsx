@@ -15,6 +15,7 @@ import { useData } from "../../app/context";
 import { base } from "../../app/navigation";
 import { synth } from "../../ui/speech";
 import { download, exportData } from "./export";
+import { forget } from "../talk/finished";
 import { changeWord } from "../../data/words";
 
 export function Preferences() {
@@ -245,6 +246,7 @@ export function Preferences() {
             ) {
               try {
                 await resetBrowser();
+                forget();
                 sessionStorage.removeItem("filters");
                 sessionStorage.removeItem("subset");
                 location.href = "#/practice";

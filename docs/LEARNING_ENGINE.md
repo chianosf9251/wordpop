@@ -48,6 +48,8 @@ The user can override a rating. Practice outside the schedule is logged but does
 
 Every type implements one interface: `build(sense, history)` returns a prompt, `grade(prompt, answer)` returns an outcome. Rules run first. AI is asked only when rules cannot accept an open answer.
 
+Scripted conversations are practice outside this engine. A line is accepted if it matches the script or a listed wording, otherwise the learner decides. No attempt is recorded and nothing is rescheduled.
+
 ## Daily queue
 
 1. Due reviews, most overdue first.

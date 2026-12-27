@@ -11,8 +11,12 @@ export const unseen = (pool: Word[], queue: Map<string, Card>) =>
 export const dueWords = (pool: Word[], queue: Map<string, Card>, now: number) =>
   pool.filter((w) => queue.get(w.id)?.dueAt! <= now);
 
-/** Categories that still have new words, in catalogue order. */
-export function categories(pool: Word[], queue: Map<string, Card>) {
+/** Categories in catalogue order; only those with new words unless `all`. */
+export function categories(
+  pool: Word[],
+  queue: Map<string, Card>,
+  all = false,
+) {
   const groups = new Map<string, { fresh: string[]; total: number }>();
   for (const w of pool) {
     const g = groups.get(w.topic) || { fresh: [], total: 0 };
@@ -22,7 +26,7 @@ export function categories(pool: Word[], queue: Map<string, Card>) {
   }
   return [...groups]
     .map(([name, g]) => ({ name, ...g }))
-    .filter((g) => g.fresh.length);
+    .filter((g) => all || g.fresh.length);
 }
 
 /** Distinct words, newest first. */

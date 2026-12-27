@@ -1,4 +1,4 @@
-import type { Card, Session, Skill, Word } from "./core";
+import { norm, type Card, type Session, type Skill, type Word } from "./core";
 
 export type ExerciseType = "visual" | "cloze" | "definition" | "meaning";
 export type Exercise = {
@@ -50,21 +50,66 @@ function hash(text: string) {
   return h >>> 0;
 }
 
-/** Four definitions in an order that is stable for one round. */
+// Words that say nothing about what a definition is about.
+const filler = new Set(
+  "that this with from your someone something somebody about into more than have been being when what which will them they their make very used usually".split(
+    " ",
+  ),
+);
+
+/** The meaningful words of a definition, cut short so that endings match. */
+const gist = (text: string) =>
+  new Set(
+    text
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter((x) => x.length > 3 && !filler.has(x))
+      .map((x) => x.slice(0, 5)),
+  );
+
+/** Whether two entries answer to the same name, so both could be right. */
+function same(a: Word, b: Word) {
+  const names = (x: Word) => [x.target, ...x.aliases].map(norm);
+  return names(a).some((n) => names(b).includes(n));
+}
+
+/**
+ * Four definitions in an order that is stable for one round. The wrong three
+ * come from the closest words, so the meaning has to be known, not guessed.
+ */
 function choices(w: Word, pool: Word[], seed: string) {
   // Which definitions are wrong and where each one sits use separate hashes;
   // sharing one would always put the right answer in the same place.
   const picked = (x: Word) => hash(seed + w.id + x.id),
     placed = (x: Word) => hash("place" + seed + w.id + x.id);
+  const about = gist(w.definition);
+  // Part of speech counts most: the odd one out is easy to spot by grammar.
+  const closeness = (x: Word) =>
+    (x.type === w.type ? 16 : 0) +
+    (x.topic === w.topic ? 8 : 0) +
+    Math.min(3, [...gist(x.definition)].filter((g) => about.has(g)).length) *
+      3 -
+    // A much longer or shorter definition stands out.
+    Math.min(4, Math.abs(x.definition.length - w.definition.length) / 12);
   const others = pool
-    .filter((x) => x.id !== w.id && x.definition !== w.definition)
-    .sort(
-      (a, b) =>
-        Number(a.type !== w.type) - Number(b.type !== w.type) ||
-        picked(a) - picked(b),
-    );
-  const unique = [...new Map(others.map((x) => [x.definition, x])).values()];
-  return [w, ...unique.slice(0, 3)]
+    .filter(
+      (x) => x.id !== w.id && x.definition !== w.definition && !same(w, x),
+    )
+    .map((x) => ({ x, score: closeness(x) }))
+    .sort((a, b) => b.score - a.score || picked(a.x) - picked(b.x));
+  const unique = [
+    ...new Map(others.map(({ x }) => [x.definition, x])).values(),
+  ];
+  // Draw from a few more than needed, so each round can differ, but not so
+  // many that a word from another topic gets in when the topic has enough.
+  const near = unique.filter(
+    (x) => x.topic === w.topic && x.type === w.type,
+  ).length;
+  const wrong = unique
+    .slice(0, near < 3 ? 6 : Math.min(6, near))
+    .sort((a, b) => picked(a) - picked(b))
+    .slice(0, 3);
+  return [w, ...wrong]
     .sort((a, b) => placed(a) - placed(b))
     .map((x) => ({ id: x.id, text: x.definition }));
 }

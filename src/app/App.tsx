@@ -5,6 +5,7 @@ import { Nav } from "./Nav";
 import { Home } from "../features/home/Home";
 import { Learn } from "../features/learn/Learn";
 import { Read } from "../features/read/Read";
+import { Talk } from "../features/talk/Talk";
 import { temporary, load } from "../data/db";
 import { CloudSync } from "../features/settings/CloudSync";
 import { Context } from "./context";
@@ -24,6 +25,9 @@ export function App() {
     const f = () => {
       synth?.cancel();
       H(location.hash);
+      // Leaving the Notebook forgets the place in its list.
+      if (!location.hash.startsWith("#/notebook"))
+        sessionStorage.removeItem("scroll");
       scrollTo(0, 0);
     };
     addEventListener("hashchange", f);
@@ -53,7 +57,7 @@ export function App() {
               <Layers aria-hidden="true" />
               Wordpop
             </a>
-            <Nav route={route} />
+            <Nav route={route === "talk" ? "learn" : route} />
           </header>
           <main data-route={route}>
             {route === "settings" && (
@@ -84,7 +88,9 @@ export function App() {
             ) : route === "settings" ? (
               <Preferences />
             ) : route === "learn" ? (
-              <Learn />
+              <Learn tab={id} topic={chapter} />
+            ) : route === "talk" ? (
+              <Talk id={id} />
             ) : route === "read" ? (
               <Read id={id} chapter={chapter} />
             ) : route === "practice" ? (

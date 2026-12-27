@@ -5,6 +5,13 @@ Status: **proposed**. Token values are starting points to check in the browser.
 ## Current look (replaces any palette or type below)
 Direction pinned by the owner: the quilt-fort reading site in the Impeccable gallery (`/gallery/view/3ea63ec76802aab6/`), followed closely: night-blue page, cream paper slips with washi tape, marigold, cherry, teal, plum and moss fabrics, a scalloped canopy, quilt binding down the sides, a top navigation with a stitched Review pill, a gingham greeting, books on wooden planks and a flashlight over the reading page. Each part of the day is a fabric (`src/ui/Tape.tsx`, `src/ui/quilt.css`). The owner picks the background in Settings (six choices). Headings use Bricolage Grotesque, text Atkinson Hyperlegible Next, book pages Literata, all self-hosted in `src/ui/fonts`. Colors live in `src/ui/ui.module.css`.
 
+### Screens as built
+- **Learn:** Words and Conversations tabs, then search and a part-of-day dropdown, then one fabric patch per category.
+- **Conversation:** paper slips, theirs on the left and yours in marigold on the right. A Finished switch and a Sound button stay at the top while scrolling.
+- Long names wrap inside their card.
+
+The sections below are the original proposal. Where they differ, the current look and the app win.
+
 ## Direction
 
 An editorial dictionary page, not a dashboard. The word is the largest thing on screen. One primary action per view. Rules and space separate content; cards are used only for things that can be moved or opened.
@@ -27,9 +34,7 @@ Contrast target: WCAG AA in both themes.
 
 ## Navigation
 
-Desktop: sidebar. Home, Learn, Review, Speaking, Media, Notebook, Progress, Settings.
-
-Mobile: bottom bar with Home, Review, Learn, Notebook, and a More menu for the rest.
+Built: a top bar with Home, Review, Learn, Read, Notebook, Progress and Settings. Phones use a bottom bar, with Progress and Settings under More. Speaking and Media are not built.
 
 A section appears only when it works.
 
@@ -37,8 +42,9 @@ A section appears only when it works.
 
 1. **Daily:** Home → "Review 12" → one exercise at a time → answer → feedback → next → summary with the next due time.
 2. **Learn:** choose a category or suggestion → read the entry → first recall attempt → added to the queue.
-3. **Capture:** add a word from anywhere → (Phase 2) AI drafts the entry → user edits and saves.
-4. **Before an episode:** import subtitles → pick expressions → preparation session → after watching, review mode.
+3. **Conversation:** Learn → Conversations → category → scene → type each line → summary → learn the new words or go on.
+4. **Capture:** add a word from anywhere → (Phase 2) AI drafts the entry → user edits and saves.
+5. **Before an episode:** import subtitles → pick expressions → preparation session → after watching, review mode.
 
 ## Session screen
 

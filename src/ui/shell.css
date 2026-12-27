@@ -333,3 +333,173 @@ main[data-route="settings"] .cloud-panel {
   max-width: none;
   margin-inline: 0;
 }
+
+/* Conversations: paper slips passed back and forth. */
+.talk-list .board {
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+}
+.talk-list button.scene {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: 88px;
+  padding: var(--space-4);
+  border-radius: 14px;
+  text-align: left;
+}
+.chat {
+  max-width: 760px;
+  margin: auto;
+}
+.chat > header {
+  margin-bottom: var(--space-5);
+}
+.chat > header h1 {
+  margin-block: var(--space-4) var(--space-3);
+}
+.chat > header p {
+  margin-top: var(--space-3);
+}
+.chat ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+.chat li {
+  align-self: flex-start;
+  max-width: min(34rem, 92%);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 14px 14px 14px 4px;
+  background: #f6efe2;
+  color: #231a14;
+}
+/* Your side is marigold; both sides read as paper. */
+.chat li {
+  --card: #fbf6ec;
+  --ink: #231a14;
+  --muted: #4a3a2a;
+  --line: rgb(35 26 20 / 30%);
+  --primary: #1b1f3b;
+  --on-primary: #f6efe2;
+  --tint: #f7e3ad;
+  --edge: solid;
+  color-scheme: light;
+}
+.chat li.mine {
+  align-self: flex-end;
+  border-radius: 14px 14px 4px;
+  background: #f2b631;
+}
+.chat li p {
+  margin: 0;
+}
+.chat li b,
+.chat li small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.chat li form {
+  scroll-margin-bottom: 110px;
+  display: grid;
+  gap: var(--space-2);
+}
+.chat li input {
+  width: auto;
+}
+.chat li p .icon {
+  display: inline-flex;
+  vertical-align: middle;
+  min-height: 36px;
+  width: 36px;
+  margin-left: var(--space-2);
+  border: 0;
+  background: transparent;
+}
+.chat mark {
+  background: rgb(255 255 255 / 55%);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 4px;
+  font-weight: 700;
+}
+.chat li small.hint {
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  word-spacing: 0.5em;
+  color: var(--ink);
+}
+.talk-list > .row {
+  margin-bottom: var(--space-5);
+}
+.talk-list > h2 {
+  margin-top: var(--space-5);
+}
+.learn > .talk-list,
+.learn > .find,
+.learn > .tabs {
+  grid-column: 1 / -1;
+}
+.tabs {
+  margin-bottom: var(--space-4);
+  border-bottom: 2px dashed var(--line);
+}
+.tabs a {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 700;
+  color: var(--muted);
+  border-bottom: 4px solid transparent;
+  margin-bottom: -2px;
+}
+.tabs a[aria-current] {
+  color: var(--ink);
+  border-bottom-color: var(--primary);
+}
+.learn > .find > input {
+  flex: 1 1 260px;
+  max-width: 560px;
+}
+.chat > .controls {
+  position: sticky;
+  top: var(--space-3);
+  z-index: 3;
+  justify-content: flex-end;
+}
+.chat > .controls > button {
+  background: var(--card);
+}
+/* A sliding switch: the knob moves right and turns marigold when on. */
+.switch > span {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.switch > span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: translate var(--motion) ease-out;
+}
+.switch[aria-checked="true"] > span {
+  background: var(--primary);
+}
+.switch[aria-checked="true"] > span::after {
+  translate: 18px;
+  background: var(--on-primary);
+}
+/* Long category names wrap inside the card. */
+.talk-list .scene strong,
+.talk-list .scene small {
+  max-width: 100%;
+  white-space: normal;
+}

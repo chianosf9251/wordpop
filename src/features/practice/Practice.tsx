@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SlidersHorizontal, Clock, Target } from "lucide-react";
+import { ArrowLeft, SlidersHorizontal, Clock, Target } from "lucide-react";
 import {
   type Mode,
   words,
@@ -12,7 +12,7 @@ import {
 import { queue } from "../../domain/exercises";
 import { begin } from "../../data/db";
 import { useData } from "../../app/context";
-import { openList } from "../../app/navigation";
+import { go, openList } from "../../app/navigation";
 import { today, date } from "../../ui/format";
 import { start, startReview } from "./round";
 import { dueWords } from "../../domain/plan";
@@ -59,6 +59,11 @@ export function Practice() {
     round.filter((a) => rs.includes(a.result)).map((a) => a.wordId);
   return (
     <section className="practice">
+      {/* The round stays saved; Continue on Home resumes it. */}
+      <button onClick={() => go("learn")}>
+        <ArrowLeft />
+        Back to Learn
+      </button>
       <div className="between heading">
         <div>
           <h2>

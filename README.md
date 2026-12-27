@@ -2,12 +2,32 @@
 
 A local-first English practice app. React and strict TypeScript run under Vite at `/wordpop/`. Hash routes work on static hosting. The desktop study card pairs a large visual with a response panel. Phones stack the panels. Local practice works without an account. Optional Supabase cloud sync requires email sign-in.
 
+## Learn
+
+Learn has two tabs over the same categories. **Words** starts a round of new words from a category. **Conversations** opens that category's scenes.
+
+- A dropdown narrows both tabs to one part of the day, the same as the category colors: food (red), home (teal), out and about (yellow), work and study (purple), everything else (green). The choice lasts until the browser tab is closed.
+- A search box finds conversations by title, setting, speaker or category.
+- The practice screen has **Back to Learn**. The round stays open: Review or Home's Continue returns to it, while picking a category starts a new one.
+
+## Conversations
+
+98 short scenes cover every built-in word. Someone speaks and you type your line.
+
+- Each blank shows the word's meaning, with a hint giving the first letter of each word, the Chinese hint if enabled, and Show answer.
+- Listed alternative wordings are accepted. If yours is not listed, you see the script's wording and may keep yours with **Mine means the same** (not counted as unaided).
+- Each new line is read aloud by the browser, and yours once you answer. **Sound off** stops and silences the chat. A browser may block the first line if the page was opened directly, without a click.
+- Reaching the end marks a scene finished, and the **Finished** switch changes it by hand. Each category lists scenes under **To do** and **Finished**.
+- At the end you can start a round with the scene's new words.
+
+Finished marks and the sound choice are kept in this browser only: not synced or in backups. Reset clears the finished marks. Scenes are AI-drafted, and practising them does not change the review schedule or progress.
+
 ## Reading room
-Read holds three US public-domain books (Daddy-Long-Legs, Pygmalion, Democracy), split into chapters. Words from your list and a glossary are underlined; point at or tap one to see its meaning beside the page, hear it, or save it to the Notebook. The flashlight can be switched off. Books work offline after the app is cached. Glossary meanings are AI-drafted.
+Separate from Learn, Read holds three US public-domain books (Daddy-Long-Legs, Pygmalion, Democracy), split into chapters. Words from your list and a glossary are underlined; point at or tap one to see its meaning beside the page, hear it, or save it to the Notebook. The flashlight can be switched off. Books work offline after the app is cached. Glossary meanings are AI-drafted.
 
 ## Study
 
-Start with a ten-card diagnostic. Afterwards the app opens on Home, which offers the next step; Learn introduces up to eight new words from a category, and Review runs the practice screen. A new word in a Daily or Review round starts as a meaning choice (press 1–4); recall unlocks once you recognise it. Recall uses a picture, a sentence with a blank, or the definition alone. Open Session to choose Daily, Review, Saved or Custom, a situation and a type. Starting another round closes the old queue and preserves its grades. Enter checks and then advances. Use Hint for meaning and spelling, or opt into separate Traditional Chinese hints. Speech is supplied by the browser. Flagged clues are saved in the notebook.
+Start with a ten-card diagnostic. Afterwards the app opens on Home, which offers the next step; Learn introduces up to eight new words from a category, and Review runs the practice screen. A new word in a Daily or Review round starts as a meaning choice (press 1–4), with the wrong meanings taken from the closest words by part of speech, topic and wording; recall unlocks once you recognise it. Recall uses a picture, a sentence with a blank, or the definition alone. Open Session to choose Daily, Review, Saved or Custom, a situation and a type. Starting another round closes the old queue and preserves its grades. Enter checks and then advances. Use Hint for meaning and spelling, or opt into separate Traditional Chinese hints. Speech is supplied by the browser. Flagged clues are saved in the notebook.
 
 The Notebook opens with all 557 entries. Everyday selects the original 100 and 270 text entries with pronunciation and estimated CEFR level (AI-drafted, not yet reviewed by a person). House of Cards selects 187 additional entries, including contrasts and a Top 20 subset. The two senses of curb and drizzle have separate IDs. New series words enter practice through explicit selection. Studied ones can return for review. Search with Cmd/Ctrl+K. Select rows or practice the matching set. Tags in Filters support multiple selections. Add word accepts comma-separated tags and a sentence with a single triple underscore. Open a word to edit, remove, take notes or toggle challenge. Restore removed words in Settings. Edits are browser-local until cloud sync is enabled. Renaming a target keeps its history but switches to a contextual prompt.
 
@@ -23,7 +43,7 @@ The Notebook filters by status, source, date added, type and estimated level, an
 | `src/content/series.json` | hc001–hc187 | *House of Cards* context cards |
 | `src/content/expansion.json` | ex001–ex270 | Everyday vocabulary and conversation phrases, text only |
 
-For conversation practice, open Learn and pick a daily topic: kitchen, laundry, repairs, campus, errands, restaurants, transit, travel, clothing or devices. Each has lines you would say or hear there, such as ordering or reporting a leak. “Research and lab talk” and “Conversational expressions” cover work and small talk. A topic introduces its picture words first, then its phrases. The phrases also accept other natural wordings, such as “can I have” for “can I get”: the app says it works too, leaves the schedule's memory estimate alone and asks again soon so you learn the stored phrase.
+For everyday practice, open Learn and pick a daily topic: kitchen, laundry, repairs, campus, errands, restaurants, transit, travel, clothing or devices. Each has lines you would say or hear there, such as ordering or reporting a leak. “Research and lab talk” and “Conversational expressions” cover work and small talk. A topic introduces its picture words first, then its phrases. The phrases also accept other natural wordings, such as “can I have” for “can I get”: the app says it works too, leaves the schedule's memory estimate alone and asks again soon so you learn the stored phrase.
 
 After a release that adds words, reload the app on every device before syncing. An older copy does not recognise the new IDs.
 
@@ -49,6 +69,6 @@ Storage belongs to the browser profile and origin. Other projects on that origin
 
 ## Development
 
-Use the Node version in .nvmrc. Run `npm ci`, `npm run dev`, `npm run typecheck`, `npm run lint` (format check), `npm run validate:content`, `npm test`, `npm run test:db` (needs a local Postgres; set `PG_BIN` if it is not Homebrew's version 18), `npm run build` and `npm run preview`. For browser coverage install `npx playwright install chromium webkit`, then run `npm run test:e2e` after building. The suite starts its own local preview.
+Use the Node version in .nvmrc. Run `npm ci`, `npm run dev`, `npm run typecheck`, `npm run lint` (format check), `npm run validate:content`, `npm test` (includes checks that the conversations cover every word and do not show a blank's answer elsewhere in the scene), `npm run test:db` (needs a local Postgres; set `PG_BIN` if it is not Homebrew's version 18), `npm run build` and `npm run preview`. For browser coverage install `npx playwright install chromium webkit`, then run `npm run test:e2e` after building. The suite starts its own local preview.
 
 Pages builds on main or manual dispatch. To roll back, revert the application commit and redeploy while keeping database compatibility. Never clear browser storage as a deployment step.

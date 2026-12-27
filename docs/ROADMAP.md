@@ -8,7 +8,7 @@ Sizes are relative: S, M, L. Each milestone ends with format check, type check, 
 - [x] Owner approval
 
 ## Before Phase 1
-- [ ] Commit the local-only Reset fix (done in the working folder, uncommitted) — S
+- [x] Commit the local-only Reset fix — S
 - [ ] Disable new signups in Supabase (owner) — S
 
 ## Phase 1: functional MVP
@@ -32,12 +32,20 @@ Sizes are relative: S, M, L. Each milestone ends with format check, type check, 
 - 1.6: navigation does not hide during a session.
 - 1.8: checked in desktop Chrome only, not on an iPhone.
 
+## Added on request, outside the phases
+- [x] Quilt-fort look and top navigation
+- [x] Reading room: three public-domain books with word meanings
+- [x] Scripted conversations for every built-in word, with read-aloud and finished marks
+- [x] Learn: Words and Conversations tabs, part-of-day filter, conversation search
+- [ ] Owner review of the AI-drafted scenes and book glossary
+- [ ] Check speech and layout in Safari and on an iPhone
+
 ## Phase 2: AI
 - [ ] Edge Function, adapters, owner check, spend cap — M
 - [ ] AI-drafted entries with review — M
 - [ ] Sentence evaluation and rewrite, with a fixed test set — M
 - [ ] Explanations, similar words, personalised exercises — M
-- [ ] Tutor conversation — M
+- [ ] Tutor conversation (open-ended; today's conversations are scripted) — M
 
 ## Phase 3: speaking and media
 - [ ] Listening exercises — S

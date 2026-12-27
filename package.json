@@ -8,7 +8,7 @@
     "build": "tsc && vite build",
     "lint": "prettier --check 'src/**/*.{ts,tsx}' tests/*.ts",
     "typecheck": "tsc",
-    "test": "vitest run tests/core.test.ts tests/exercises.test.ts tests/reading.test.ts",
+    "test": "vitest run tests/core.test.ts tests/exercises.test.ts tests/reading.test.ts tests/conversation.test.ts",
     "test:db": "tests/db/run.sh",
     "test:e2e": "playwright test tests/browser.spec.ts tests/offline.spec.ts",
     "validate:content": "node validate.mjs"

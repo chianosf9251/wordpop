@@ -35,9 +35,20 @@ export const daily = [
   "Conversational expressions",
 ];
 
+/** The parts of the day, by the fabric that marks them. */
+export const parts = [
+  { tone: "food", name: "Food (red)" },
+  { tone: "home", name: "Home (teal)" },
+  { tone: "out", name: "Out and about (yellow)" },
+  { tone: "work", name: "Work and study (purple)" },
+  { tone: "other", name: "Everything else (green)" },
+];
+
+export const toneOf = (topic: string) => tones[topic] || "other";
+
 /** The fabric a topic is cut from: its color and print. */
 export const fabric = (topic: string) => {
-  const name = tones[topic] || "other";
+  const name = toneOf(topic);
   return {
     "data-fabric": name,
     style: { "--tape": `var(--tone-${name})` } as CSSProperties,
