@@ -2,3 +2,5 @@ node_modules
 dist
 test-results
 .DS_Store
+# Made by supabase/upload-words.mjs; holds your own words.
+words*.sql

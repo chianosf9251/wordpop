@@ -1,6 +1,17 @@
 # Database design
 
-Status: the schema migration is written (`supabase/migrations/20261226000000_wordpop_relational.sql`) and passes `npm run test:db` on local Postgres. It was applied to the Supabase project `ovxqtkmqtbwffdjkyeto` on 2026-12-28; its word tables (`entries`, `senses`, `examples`, `categories`) hold a copy of every word, made by `supabase/upload-words.mjs`; rerun it to refresh. The app does not read them, and the rest of data migration (1.4) is not written.
+Status: the schema migration is written (`supabase/migrations/20261226000000_wordpop_relational.sql`) and passes `npm run test:db` on local Postgres. It was applied to the Supabase project `ovxqtkmqtbwffdjkyeto` on 2026-12-28. Data migration (1.4) is not written.
+
+## On the hosted project
+
+The app reads and writes only `wordpop_state`, one row holding the account's snapshot. Word changes in it may carry `ipa`.
+
+`supabase/upload-words.mjs` copies every word into `entries`, `senses`, `examples`, `categories` and `sense_categories` (631 entries and 657 senses on 2026-12-28). Nothing reads the copy, and the other tables are empty.
+
+- One entry per spelling; `seed_key` is the first ID with that spelling, and `ipa` lists each different pronunciation of its senses.
+- Examples and categories that are gone from the app are marked deleted; category links are rebuilt.
+- Sense IDs are derived from the owner and the word ID, so a second run updates rows in place.
+- It does not copy collocations, tags, artwork, notes, attempts or schedules.
 
 ## Conventions
 
@@ -12,8 +23,8 @@ Content and progress stay in separate tables. With one user both are owned, but 
 
 | Table | Key columns | Constraints |
 |---|---|---|
-| `entries` | headword, ipa, seed_key | unique (owner_id, lower(headword)) |
-| `senses` | entry_id, pos, cefr_estimate, definition_en, explanation_zh, register, usage_note, common_mistakes, collocations text[] | FK entry_id |
+| `entries` | headword, ipa, seed_key | unique (owner_id, lower(headword)) among rows not deleted |
+| `senses` | entry_id, pos, cefr_estimate, definition_en, explanation_zh, register, usage_note, common_mistakes, collocations text[], aliases text[] | FK entry_id |
 | `examples` | sense_id, template (one `___`), answer_form, source (`seed`/`ai`/`user`) | FK sense_id |
 | `sense_relations` | from_sense_id, to_sense_id, kind (`synonym`/`antonym`/`confusable`), difference_note | unique (from, to, kind) |
 | `categories` | name | unique (owner_id, name) |
@@ -64,7 +75,7 @@ learning_sessions 1─* attempts
 1. Export a JSON backup from every device.
 2. Add the new tables next to `wordpop_state`. Drop nothing.
 3. Import: word changes → entries and senses; notebook → `user_senses`; attempts → `attempts` with skill `recall`; schedules rebuilt by replay.
-4. Keep the original IDs (`wp001`, `hc001`) as `seed_key`.
+4. Keep the original IDs (`wp001`, `hc001`) as `seed_key`. Words with two senses share one entry, so match senses by their derived IDs, not by `seed_key` alone.
 5. Compare attempt, note and custom-word counts before switching the app over.
 6. Keep the old table read-only until you approve removing it.
 

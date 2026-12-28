@@ -38,7 +38,7 @@ The Notebook opens with all 557 entries, 25 to a page, sorted by state from newl
 - **A word's page:** its description with the Chinese hint, your own example sentence and note, status and next review date (both can be set by hand; later practice carries on from there), recent attempts, and Previous and Next through the list you opened it from. You can edit or remove it; a removed word cannot be brought back in the app.
 - **Adding words:** Add word accepts comma-separated tags and a sentence with a single triple underscore. Bulk import reads Markdown tables, tab-separated rows and word — meaning lists, suggests matching categories as you type, and lowercases an entry’s first letter unless it is a name.
 
-Everyday selects the original 100 and 270 text entries with pronunciation and estimated CEFR level (AI-drafted, not yet reviewed by a person). House of Cards selects 187 additional entries, including contrasts and a Top 20 subset. The two senses of curb and drizzle have separate IDs. New series words enter practice through explicit selection. Studied ones can return for review. Edits are browser-local until cloud sync is enabled. Renaming a target keeps its history but switches to a contextual prompt.
+Everyday selects the original 100 and the 270 text entries; the latter carry an estimated CEFR level. Every built-in word shows a pronunciation (AI-drafted, not yet reviewed by a person). Words you add later have none. House of Cards selects 187 additional entries, including contrasts and a Top 20 subset. The two senses of curb and drizzle have separate IDs. New series words enter practice through explicit selection. Studied ones can return for review. Edits are browser-local until cloud sync is enabled. Renaming a target keeps its history but switches to a contextual prompt.
 
 ### Progress
 
@@ -64,13 +64,35 @@ After a release that adds words, reload the app on every device before syncing. 
 
 Sign in under Settings → Cloud sync using the same email on each device. Existing browser data is merged into the account's private snapshot. Word edits, tags, notes, saves, preferences and completed attempts sync automatically after changes, when returning online, and periodically while the page is visible. Active practice rounds stay on the device where they began. Concurrent independent edits merge, while concurrent changes to the same vocabulary field or note use the most recent or locally changed value. A JSON backup remains available.
 
-Supabase row-level security permits browser access to its own account only. The migration in `supabase/migrations` creates the versioned snapshot table and an administrator-only `wordpop_add_vocabulary` batch function. In Settings → Connect GPT to Wordpop, copy the personalized plugin setup prompt. Connect the Supabase and Plugin Creator connectors to create a personal Wordpop plugin. The function adds vocabulary to the signed-in account without exposing the server key to the frontend. New sign-ups are turned off in `supabase/config.toml`; only the existing account can sign in. `node supabase/upload-words.mjs words.sql` writes SQL that copies every word into the word tables, which the app does not read. Pronunciations for words that came without one are drafts in `src/content/ipa.json` and are not checked against a dictionary. The browser will pick up GPT-added entries during its next sync.
+Supabase row-level security permits browser access to its own account only. The migration in `supabase/migrations` creates the versioned snapshot table and an administrator-only `wordpop_add_vocabulary` batch function. In Settings → Connect GPT to Wordpop, copy the personalized plugin setup prompt. Connect the Supabase and Plugin Creator connectors to create a personal Wordpop plugin. The function adds vocabulary to the signed-in account without exposing the server key to the frontend. The browser will pick up GPT-added entries during its next sync.
 
 The frontend includes only the project's public publishable API key. The free Supabase plan may pause the project after inactivity. The local cache remains available and sync can resume when the project is active. Sign-out retains offline data in the browser; a different account must use a different browser profile, or reset this one first. Settings → Reset data clears only this browser and signs it out. The account's cloud snapshot is kept and returns at the next sign-in.
 
+## Supabase project
+
+The app uses the project `ovxqtkmqtbwffdjkyeto`; its address and publishable key are in `src/data/cloud-config.ts`. New sign-ups are turned off, so only the existing account can sign in. Sign-in links may return to the live site or to the local addresses listed in `supabase/config.toml`.
+
+The Supabase CLI is a development dependency. Sign in once with `npx supabase login`, then `npx supabase link --project-ref ovxqtkmqtbwffdjkyeto`. Preview before changing the hosted project:
+
+```
+npx supabase db push --remote --dry-run    # new migrations
+npx supabase config diff                   # settings in config.toml
+```
+
+`db push` and `config push` apply them.
+
+The word tables (`entries`, `senses`, `examples`, `categories`) hold a copy of every word for browsing in Supabase. The app does not read them, so refresh the copy after adding or editing words:
+
+```
+node supabase/upload-words.mjs words.sql
+npx supabase db query --remote -f words.sql
+```
+
+`words.sql` holds your words. Git ignores it; delete it when you are done. Words removed in the app are marked deleted in the tables, not erased.
+
 ## Backups
 
-Settings → Export backup downloads JSON including local word edits and progress. Keep it private. On a new browser use Settings → Restore JSON, check the counts and timestamp and confirm replacement. First export the destination's data if needed. CSV is a spreadsheet view only. Backups omit the raw response in active feedback. Version 1 accepts its own schema up to 25 MB. Deleted entries are archived locally. Future schema changes will need explicit migrations.
+Settings → Export backup downloads JSON including local word edits and progress. Keep it private. On a new browser use Settings → Restore JSON, check the counts and timestamp and confirm replacement. First export the destination's data if needed. A CSV export holds words, pronunciation, notes and your example sentences, but no progress. Importing takes pronunciation only for your own words. Backups omit the raw response in active feedback. Version 1 accepts its own schema up to 25 MB. Deleted entries are archived locally. Future schema changes will need explicit migrations.
 
 Storage belongs to the browser profile and origin. Other projects on that origin can access it. Avoid sensitive notes. Clearing site data can erase everything. Temporary mode disappears on refresh. Browser speech may rely on platform services.
 

@@ -10,7 +10,7 @@ A personal English active-recall app for one user. React, strict TypeScript, Vit
 Phase 0 is approved. Work through `docs/ROADMAP.md` one milestone at a time.
 
 ## Layout
-`src/app` shell, `src/features` screens, `src/ui` shared components, `src/domain` pure logic (no React, Dexie or Supabase), `src/data` storage and sync, `src/content` seed words.
+`src/app` shell, `src/features` screens, `src/ui` shared components, `src/domain` pure logic (no React, Dexie or Supabase), `src/data` storage and sync, `src/content` seed words, `supabase` migrations, hosted settings and the word-table upload.
 
 ## Status
 Phase 1 is built except 1.4 (moving live data to the new tables). Built on request outside the phases: the reading room (`features/read`) and scripted conversations (`features/talk`, the second tab of Learn). Both migrations are applied to the Supabase project `ovxqtkmqtbwffdjkyeto`; the app still syncs one snapshot. The word tables hold a copy made by `supabase/upload-words.mjs`, which the app does not read. Entries in `expansion.json` are AI-drafted and await the owner's review.
@@ -25,6 +25,13 @@ For each new entry in `expansion.json`:
 - Give conversation phrases `aliases` for other natural wordings. Each must fit the same `___`.
 - Never reuse or renumber an ID, and never repeat a word across the three files.
 - Update the word counts in `README.md` and the two browser tests.
+
+A new word in `catalog.v1.json` or `series.json` also needs its pronunciation in `ipa.json`.
+
+## Supabase
+- Schema changes are new migrations (`npx supabase migration new <name>`); hosted settings go in `supabase/config.toml`.
+- Before anything reaches the hosted project, say in plain terms what will change and wait for approval.
+- New sign-ups stay off.
 
 ## Conversations
 `src/content/conversations.json` holds the scenes; `src/domain/conversation.ts` parses and checks lines.

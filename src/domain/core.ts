@@ -39,6 +39,17 @@ export const topics: string[] = [];
 const index = new Map<string, Word>();
 /** Words from before dates were kept count as added on December 27, 2026. */
 export const UNDATED = Date.UTC(2026, 11, 27, 12);
+// Capitals alone do not make another word.
+const sameSpelling = (a: string, b: string) =>
+  a.toLowerCase() === b.toLowerCase();
+/**
+ * The pronunciation an edit should keep. A built-in word's stays with the app,
+ * so a corrected draft still reaches it.
+ */
+export const keptIpa = (w: Word | undefined, target: string) =>
+  w?.ipa && !curated.has(w.id) && sameSpelling(w.target, target)
+    ? { ipa: w.ipa }
+    : {};
 export function refresh(changes: Change[]) {
   index.clear();
   const sounds: Record<string, string> = drafted;
@@ -72,7 +83,7 @@ export function refresh(changes: Change[]) {
     add({ aliases: [], ...w }, "", "", { collocation, cefr, ipa });
   for (const c of changes) {
     const w = index.get(c.id);
-    if (w && w.target === c.target) index.set(c.id, { ...w, ...c });
+    if (w && sameSpelling(w.target, c.target)) index.set(c.id, { ...w, ...c });
     else add(c);
   }
   const removed = new Set(changes.filter((c) => c.removed).map((c) => c.id));

@@ -19,9 +19,11 @@ import {
   defaults,
   refresh,
   editable,
+  keptIpa,
   UNDATED,
   targets,
 } from "../src/domain/core";
+import { readWords, toCsv } from "../src/domain/csv";
 import { replay, schedule, SCHEDULER } from "../src/domain/scheduling";
 import {
   init,
@@ -605,5 +607,58 @@ it("every built-in word has a pronunciation, and your own keep theirs", () => {
     }),
   ]);
   expect(find(id).ipa).toBe("/ˈɡæskɪt/");
+  refresh([]);
+});
+
+it("keeps a pronunciation through a change of capitals", () => {
+  refresh([]);
+  const builtIn = words.find((w) => w.id === "wp001")!;
+  const change = (id: string, target: string, ipa?: string) =>
+    editable.parse({
+      id,
+      target,
+      topic: "Home",
+      type: "Noun",
+      definition: "A rubber seal",
+      zhHint: null,
+      aliases: [],
+      tags: [],
+      exampleTemplate: "Replace the ___.",
+      removed: false,
+      ...(ipa && { ipa }),
+    });
+  refresh([change("wp001", "Colander")]);
+  expect(find("wp001")).toMatchObject({
+    ipa: builtIn.ipa,
+    media: builtIn.media,
+  });
+  const id = crypto.randomUUID();
+  refresh([change(id, "gasket", "/ˈɡæskɪt/")]);
+  expect(keptIpa(find(id), "Gasket")).toEqual({ ipa: "/ˈɡæskɪt/" });
+  expect(keptIpa(find(id), "washer")).toEqual({});
+  // A built-in word's stays with the app, so a corrected draft reaches it.
+  expect(keptIpa(builtIn, "colander")).toEqual({});
+  refresh([]);
+});
+
+it("carries your own words' pronunciation through CSV", () => {
+  refresh([
+    editable.parse({
+      id: "6f1c2b1e-1f2a-4c3b-9d4e-5a6b7c8d9e0f",
+      target: "gasket",
+      topic: "Home",
+      type: "Noun",
+      definition: "A rubber seal",
+      zhHint: null,
+      aliases: [],
+      tags: [],
+      exampleTemplate: "Replace the ___.",
+      removed: false,
+      ipa: "/ˈɡæskɪt/",
+    }),
+  ]);
+  const own = find("6f1c2b1e-1f2a-4c3b-9d4e-5a6b7c8d9e0f");
+  const { rows } = readWords(toCsv([own, find("wp001")], new Map()));
+  expect(rows.map((r) => r.word.ipa)).toEqual(["/ˈɡæskɪt/", undefined]);
   refresh([]);
 });

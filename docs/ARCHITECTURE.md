@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **approved**, partly built. The layers exist. The outbox and row-level sync described below do not yet: the app still syncs one snapshot (milestone 1.4).
+Status: **approved**, partly built. The layers exist. The outbox and row-level sync described below do not yet: the app still syncs one snapshot (milestone 1.4). The relational tables exist on the hosted project, and `supabase/upload-words.mjs` copies the words into them for browsing only.
 
 ## Recommendation: extend the existing app
 
@@ -27,10 +27,12 @@ src/
   domain/     scheduling, grading, exercise generation, analytics (pure, no I/O)
   data/       Dexie schema, repositories, sync
   services/   AI, speech and audio clients
-  content/    validated seed files
+  content/    seed words, scenes, books and drafted pronunciations
 supabase/
+  config.toml      hosted sign-in settings
   migrations/
-  functions/  ai/, transcribe/
+  upload-words.mjs one-way copy of the words into the tables
+  functions/       ai/, transcribe/ (not built)
 ```
 
 `domain/` imports nothing from React, Dexie or Supabase. Milestone 1.1 created this layout, except `services/` and `supabase/functions/`, which arrive with AI. Features so far are `home/`, `learn/`, `talk/` (scripted conversations), `read/`, `practice/` (review), `notebook/`, `progress/` and `settings/`. The offline service worker is built from `sw.template.js`.
@@ -57,7 +59,7 @@ Conversations are seed content (`content/conversations.json`) with their rules i
 
 The site is public, so its publishable key is too.
 
-- Disable new signups in Supabase. Do this before any AI key is stored.
+- New sign-ups are turned off (`supabase/config.toml`, applied 2026-12-28).
 - Row-level security on every table.
 - Edge Functions verify the session **and** that the user ID equals the owner's.
 - Provider keys live in Edge Function secrets only.

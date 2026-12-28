@@ -2,6 +2,8 @@
 
 Status: **proposed**. Phase 2 and later. Nothing is paid for without approval.
 
+Today the site makes no AI calls. The `ai_feedback` and `ai_usage` tables exist on the hosted project but are empty. The one optional AI link is **Connect GPT to Wordpop**, where the owner's own ChatGPT adds words through `wordpop_add_vocabulary`.
+
 ## Shape
 
 ```

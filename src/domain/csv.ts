@@ -1,4 +1,4 @@
-import { type Change, editable, type Entry, type Word } from "./core";
+import { type Change, curated, editable, type Entry, type Word } from "./core";
 
 const columns = [
   "ID",
@@ -13,6 +13,7 @@ const columns = [
   "Saved",
   "Note",
   "My example",
+  "IPA",
 ] as const;
 // Spreadsheets run cells that start like a formula, so those get a quote mark.
 const risky = /^[\s]*[=+@-]|^[\t\r\n]/;
@@ -40,6 +41,7 @@ export function toCsv(words: Word[], notes: Map<string, Entry>) {
       String(!!n?.saved),
       n?.note || "",
       n?.example || "",
+      w.ipa || "",
     ];
   });
   return (
@@ -109,6 +111,8 @@ export function readWords(text: string) {
       exampleTemplate: get("Example"),
       zhHint: get("Hint") || null,
       removed: false,
+      // Built-in words take theirs from the app.
+      ...(!curated.has(get("ID")) && get("IPA") && { ipa: get("IPA") }),
     });
     const note = get("Note"),
       example = get("My example");

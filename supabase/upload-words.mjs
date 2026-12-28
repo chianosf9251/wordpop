@@ -24,11 +24,14 @@ function synced() {
       "--read-only",
       "--output-format",
       "json",
+      // Without this the CLI wraps the rows when an agent runs it.
+      "--agent",
+      "no",
       "select coalesce(snapshot#>'{settings,0,changes}','[]'::jsonb) as changes from public.wordpop_state",
     ],
     { encoding: "utf8" },
   );
-  const { rows } = JSON.parse(output.slice(output.indexOf("{")));
+  const rows = JSON.parse(output);
   if (rows.length !== 1) throw new Error("Expected one synced account");
   return rows[0].changes;
 }
@@ -83,7 +86,11 @@ begin
   -- One entry per spelling; a word with two meanings gets two senses.
   update public.entries set seed_key = null where owner_id = me;
   insert into public.entries (id, owner_id, headword, ipa, seed_key)
-    select distinct on (entry_id) entry_id, me, headword, ipa, key from w
+    select distinct on (entry_id) entry_id, me, headword,
+      -- Both, when the meanings are said differently ("elaborate").
+      (select string_agg(distinct x.ipa, ', ') from w x
+        where x.entry_id = w.entry_id),
+      key from w
     order by entry_id, key
     on conflict (id) do update set headword = excluded.headword,
       ipa = excluded.ipa, seed_key = excluded.seed_key,
@@ -100,19 +107,26 @@ begin
       explanation_zh = excluded.explanation_zh,
       aliases = excluded.aliases, updated_at = now(), deleted_at = null;
 
-  insert into public.examples (id, owner_id, sense_id, template, source)
-    select md5('example' || e.n || ':' || me || w.key)::uuid, me, w.sense_id,
-      e.template, w.source
+  create temporary table ex on commit drop as
+    select md5('example' || e.n || ':' || me || w.key)::uuid as id,
+      w.sense_id, e.template, w.source
     from w cross join lateral (values (1, w.template), (2, w.second)) e(n, template)
-    where length(e.template) - length(replace(e.template, '___', '')) = 3
+    where length(e.template) - length(replace(e.template, '___', '')) = 3;
+  insert into public.examples (id, owner_id, sense_id, template, source)
+    select id, me, sense_id, template, source from ex
     on conflict (id) do update set template = excluded.template,
       updated_at = now(), deleted_at = null;
+  update public.examples set deleted_at = now(), updated_at = now()
+    where owner_id = me and deleted_at is null and source in ('seed', 'user')
+      and id not in (select id from ex);
 
   insert into public.categories (owner_id, name)
     select distinct me, category from w
-    on conflict (owner_id, name) do nothing;
-  delete from public.sense_categories
-    where owner_id = me and sense_id in (select sense_id from w);
+    on conflict (owner_id, name) do update set updated_at = now(), deleted_at = null;
+  update public.categories set deleted_at = now(), updated_at = now()
+    where owner_id = me and deleted_at is null
+      and name not in (select category from w);
+  delete from public.sense_categories where owner_id = me;
   insert into public.sense_categories (owner_id, sense_id, category_id)
     select me, w.sense_id, c.id
     from w join public.categories c on c.owner_id = me and c.name = w.category;

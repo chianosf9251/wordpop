@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { X } from "lucide-react";
-import { type Change, type Word, topics } from "../../domain/core";
+import { type Change, type Word, keptIpa, topics } from "../../domain/core";
 import { go } from "../../app/navigation";
 import { types } from "./types";
 import { changeWord } from "../../data/words";
@@ -39,9 +39,8 @@ export function Editor({ w, close }: { w?: Word; close: () => void }) {
             zhHint: field("Chinese hint") || null,
             aliases: list("Alternatives"),
             removed: false,
-            // Not editable here; it goes if the word itself is respelled.
-            ...(w?.ipa &&
-              w.target === field("Word or expression") && { ipa: w.ipa }),
+            // Not editable here.
+            ...keptIpa(w, field("Word or expression")),
           };
           if (
             !c.target ||
