@@ -39,6 +39,9 @@ export function Editor({ w, close }: { w?: Word; close: () => void }) {
             zhHint: field("Chinese hint") || null,
             aliases: list("Alternatives"),
             removed: false,
+            // Not editable here; it goes if the word itself is respelled.
+            ...(w?.ipa &&
+              w.target === field("Word or expression") && { ipa: w.ipa }),
           };
           if (
             !c.target ||

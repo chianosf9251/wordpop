@@ -1,6 +1,6 @@
 # Database design
 
-Status: the schema migration is written (`supabase/migrations/20261226000000_wordpop_relational.sql`) and passes `npm run test:db` on local Postgres. It has **not** been applied to Supabase. Data migration (1.4) is not written.
+Status: the schema migration is written (`supabase/migrations/20261226000000_wordpop_relational.sql`) and passes `npm run test:db` on local Postgres. It was applied to the Supabase project `ovxqtkmqtbwffdjkyeto` on 2026-12-28; its word tables (`entries`, `senses`, `examples`, `categories`) hold a copy of every word, made by `supabase/upload-words.mjs`; rerun it to refresh. The app does not read them, and the rest of data migration (1.4) is not written.
 
 ## Conventions
 

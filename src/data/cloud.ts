@@ -14,7 +14,9 @@ export const cloud = createClient(cloudUrl, cloudKey, {
 });
 const same = (a: unknown, b: unknown) => stable(a) === stable(b);
 async function syncAccount(owner: string) {
-  const meta = await db.syncMeta.get("account");
+  const link = await db.syncMeta.get("account");
+  // A link to an earlier Supabase project says nothing about this one.
+  const meta = link?.project === cloudUrl ? link : undefined;
   if (meta && meta.owner !== owner)
     throw new Error(
       "This browser is linked to another Wordpop account. Use a separate browser profile for this account.",
@@ -93,7 +95,12 @@ async function syncAccount(owner: string) {
         // Keep feedback text when a local round is being answered.
         await replace(restored);
       }
-      await db.syncMeta.put({ id: "account", owner, baseline: merged });
+      await db.syncMeta.put({
+        id: "account",
+        owner,
+        baseline: merged,
+        project: cloudUrl,
+      });
     });
     return;
   }

@@ -18,6 +18,7 @@ import {
   type Backup,
   defaults,
   refresh,
+  editable,
   UNDATED,
   targets,
 } from "../src/domain/core";
@@ -550,4 +551,59 @@ it("reads a second table that follows without a blank line", () => {
     ].join("\n"),
   );
   expect(rows.map((r) => r.target)).toEqual(["caucus", "quorum"]);
+});
+
+it("syncs after the app moves to another Supabase project", async () => {
+  await replace();
+  await init();
+  await edit("wp001", { note: "keep me" });
+  // Left by the old project: another account ID and no project.
+  await db.syncMeta.put({ id: "account", owner: "old-account" });
+  vi.spyOn(cloud.auth, "getSession").mockImplementation(
+    async () =>
+      ({ data: { session: { user: { id: "me" } } }, error: null }) as never,
+  );
+  const insert = vi.fn();
+  const query = {
+    select: () => query,
+    eq: () => query,
+    insert: (row: unknown) => {
+      insert(row);
+      return query;
+    },
+    maybeSingle: async () => ({
+      data: insert.mock.calls.length ? { revision: 1 } : null,
+      error: null,
+    }),
+  };
+  vi.spyOn(cloud, "from").mockReturnValue(query as never);
+  await synchronize("me");
+  expect(insert.mock.calls[0][0].snapshot.notebook[0].note).toBe("keep me");
+  expect((await db.syncMeta.get("account"))?.owner).toBe("me");
+  // Once linked to this project, a second account is still refused.
+  await expect(synchronize("someone-else")).rejects.toThrow("linked");
+  vi.restoreAllMocks();
+});
+
+it("every built-in word has a pronunciation, and your own keep theirs", () => {
+  refresh([]);
+  expect(words.filter((w) => !/^\/.+\/$/.test(w.ipa ?? ""))).toEqual([]);
+  const id = crypto.randomUUID();
+  refresh([
+    editable.parse({
+      id,
+      target: "gasket",
+      topic: "Home",
+      type: "Noun",
+      definition: "A rubber seal",
+      zhHint: null,
+      aliases: [],
+      tags: [],
+      exampleTemplate: "Replace the ___.",
+      removed: false,
+      ipa: "/ˈɡæskɪt/",
+    }),
+  ]);
+  expect(find(id).ipa).toBe("/ˈɡæskɪt/");
+  refresh([]);
 });

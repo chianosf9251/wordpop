@@ -3,6 +3,8 @@ import { DateTime } from "luxon";
 import { z } from "zod";
 import series from "../content/series.json";
 import expansion from "../content/expansion.json";
+// Drafted pronunciations for the words that did not come with one.
+import drafted from "../content/ipa.json";
 // IDs of the entries shipped with the app.
 export const curated = new Set(
   [...seed, ...series, ...expansion].map((w) => w.id),
@@ -22,6 +24,7 @@ export const editable = z.object({
     .refine((x) => x.split("___").length === 2),
   removed: z.boolean(),
   addedAt: z.number().int().nonnegative().optional(),
+  ipa: z.string().max(200).optional(),
 });
 export type Change = z.infer<typeof editable>;
 export type Word = Omit<(typeof seed)[number], "zhHint"> & {
@@ -38,7 +41,9 @@ const index = new Map<string, Word>();
 export const UNDATED = Date.UTC(2026, 11, 27, 12);
 export function refresh(changes: Change[]) {
   index.clear();
-  for (const w of seed) index.set(w.id, { ...w, tags: ["Everyday"] });
+  const sounds: Record<string, string> = drafted;
+  for (const w of seed)
+    index.set(w.id, { ...w, tags: ["Everyday"], ipa: sounds[w.id] });
   const add = (
     w: Omit<Change, "removed" | "type"> & { type: string },
     second = "",
@@ -61,7 +66,8 @@ export function refresh(changes: Change[]) {
       },
       ...extra,
     });
-  for (const w of series) add({ ...w, aliases: [] }, w.second, w.contrast);
+  for (const w of series)
+    add({ ...w, aliases: [] }, w.second, w.contrast, { ipa: sounds[w.id] });
   for (const { collocation, cefr, ipa, ...w } of expansion)
     add({ aliases: [], ...w }, "", "", { collocation, cefr, ipa });
   for (const c of changes) {

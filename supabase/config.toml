@@ -1,5 +1,7 @@
 project_id = "wordpop"
 
 [auth]
+# This is a one-person app: the only account already exists.
+enable_signup = false
 site_url = "https://chianosf9251.github.io/wordpop/"
-additional_redirect_urls = ["https://chianosf9251.github.io/wordpop/", "http://127.0.0.1:4173/wordpop/"]
+additional_redirect_urls = ["https://chianosf9251.github.io/wordpop/", "http://127.0.0.1:4173/wordpop/", "http://localhost:5173/wordpop/"]

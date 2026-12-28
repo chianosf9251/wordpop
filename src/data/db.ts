@@ -29,7 +29,13 @@ import {
   skillOf,
 } from "../domain/scheduling";
 import { skillFor } from "../domain/exercises";
-export type SyncMetadata = { id: string; owner: string; baseline?: Backup };
+export type SyncMetadata = {
+  id: string;
+  owner: string;
+  baseline?: Backup;
+  // The Supabase project the link was made with.
+  project?: string;
+};
 class Store extends Dexie {
   attempts!: Table<Attempt, string>;
   cards!: Table<Card, string>;

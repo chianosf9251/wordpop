@@ -13,7 +13,7 @@ Phase 0 is approved. Work through `docs/ROADMAP.md` one milestone at a time.
 `src/app` shell, `src/features` screens, `src/ui` shared components, `src/domain` pure logic (no React, Dexie or Supabase), `src/data` storage and sync, `src/content` seed words.
 
 ## Status
-Phase 1 is built except 1.4 (moving live data to the new tables). Built on request outside the phases: the reading room (`features/read`) and scripted conversations (`features/talk`, the second tab of Learn). The relational migration is written but not applied to Supabase; the app still syncs one snapshot. Entries in `expansion.json` are AI-drafted and await the owner's review.
+Phase 1 is built except 1.4 (moving live data to the new tables). Built on request outside the phases: the reading room (`features/read`) and scripted conversations (`features/talk`, the second tab of Learn). Both migrations are applied to the Supabase project `ovxqtkmqtbwffdjkyeto`; the app still syncs one snapshot. The word tables hold a copy made by `supabase/upload-words.mjs`, which the app does not read. Entries in `expansion.json` are AI-drafted and await the owner's review.
 
 ## Words
 The owner wants everyday conversation practice around daily life: kitchen, laundry, apartment repairs, campus, research and lab talk, errands, restaurants, transit, travel, clothing and devices. Favor whole phrases people say over rare single words. Reuse the existing topic names.

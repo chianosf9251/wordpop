@@ -1,2 +1,2 @@
-export const cloudUrl = "https://ghwbfjdniijfdfhocxia.supabase.co";
-export const cloudKey = "sb_publishable_vVLrrxvhJ4kvh3cS1rn7xg_pJdu3MYN";
+export const cloudUrl = "https://ovxqtkmqtbwffdjkyeto.supabase.co";
+export const cloudKey = "sb_publishable_0Ig5d-wMhSHhxP3m9IDWQQ_fduxn5dx";

@@ -9,7 +9,7 @@ Sizes are relative: S, M, L. Each milestone ends with format check, type check, 
 
 ## Before Phase 1
 - [x] Commit the local-only Reset fix — S
-- [ ] Disable new signups in Supabase (owner) — S
+- [x] Disable new signups in Supabase (owner) — S
 
 ## Phase 1: functional MVP
 
@@ -26,8 +26,8 @@ Sizes are relative: S, M, L. Each milestone ends with format check, type check, 
 | 1.9 ◐ | Content: richer fields, about 200 new entries, reviewed in batches | L | validator passes; owner spot-check |
 
 ### Open items in Phase 1
-- 1.3: migration written and tested on local Postgres; **not applied** to Supabase (owner).
-- 1.4: not started. It moves the app onto the new tables, so it needs 1.3 applied and a backup from every device first.
+- 1.3: migration written, tested on local Postgres and applied to the new Supabase project on 2026-12-28.
+- 1.4: not started. It moves the app onto the new tables, so it needs a backup from every device first.
 - 1.9: 270 entries added and machine-checked; **owner spot-check** of definitions, Chinese hints, pronunciation and levels is pending. The older 287 entries have no pronunciation or level.
 - 1.6: navigation does not hide during a session.
 - 1.8: checked in desktop Chrome only, not on an iPhone.
