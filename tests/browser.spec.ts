@@ -595,12 +595,13 @@ test("hovering an activity bar says how many words that day", async ({
   await p.goto("./#/progress");
   const bars = p.locator(".chart span");
   await bars.last().hover();
-  await expect(p.locator(".chart p")).toContainText("1 word learned");
+  await expect(p.locator(".chart p")).toContainText("1 new word");
   await bars.last().click();
   const words = p.getByRole("region", { name: "Words that day" });
   await expect(words.getByRole("link", { name: "colander" })).toBeVisible();
+  await expect(words.locator(".unsure")).toHaveCount(0);
   await bars.first().hover();
-  await expect(p.locator(".chart p")).toContainText("0 words learned");
+  await expect(p.locator(".chart p")).toContainText("0 new words");
   expect(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBe(true);
@@ -696,7 +697,7 @@ test("the Notebook keeps its place and ticks across practice", async ({
   await expect(p.getByLabel("Select aisle seat")).toBeChecked();
   await expect.poll(() => p.evaluate(() => scrollY)).toBeGreaterThan(y - 200);
 });
-test("a later day's practice of a learned word counts as a review", async ({
+test("a later day's practice of a word counts as a review", async ({
   page: p,
 }) => {
   await p.goto("./");
@@ -729,11 +730,48 @@ test("a later day's practice of a learned word counts as a review", async ({
   await bars.last().click();
   await expect(bars.last()).toHaveAttribute(
     "aria-label",
-    /0 words learned, 1 reviewed/,
+    /0 new words, 1 reviewed/,
   );
   const day = p.getByRole("region", { name: "Words that day" });
   await expect(day.getByText("Reviewed · 1")).toBeVisible();
   await expect(day.getByRole("link", { name: "colander" })).toBeVisible();
+});
+test("a word not typed right is outlined, even after its meaning", async ({
+  page: p,
+}) => {
+  await p.goto("./");
+  await p.getByLabel("Your answer").fill("zzzz");
+  await p.getByLabel("Your answer").press("Enter");
+  await expect(p.getByRole("status")).toBeVisible();
+  // Add a correct meaning choice for the same word.
+  await p.evaluate(async () => {
+    const open = indexedDB.open("wordpop-project-v1");
+    const db = await new Promise<IDBDatabase>((done) => {
+      open.onsuccess = () => done(open.result);
+    });
+    const tx = db.transaction("attempts", "readwrite");
+    const table = tx.objectStore("attempts");
+    const read = table.getAll();
+    read.onsuccess = () => {
+      const [a] = read.result;
+      const id = crypto.randomUUID();
+      table.put({
+        ...a,
+        id,
+        sessionId: id,
+        skill: "recognition",
+        result: "Target",
+      });
+    };
+    await new Promise((done) => (tx.oncomplete = done));
+  });
+  await p.goto("./#/progress");
+  await p.reload();
+  await p.locator(".chart span").last().click();
+  const day = p.getByRole("region", { name: "Words that day" });
+  await expect(
+    day.getByRole("link", { name: /colander.*not right yet/ }),
+  ).toHaveClass("unsure");
 });
 test("bulk import suggests the categories that match", async ({ page: p }) => {
   await p.goto("./#/notebook/import");

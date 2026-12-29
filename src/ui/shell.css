@@ -662,6 +662,21 @@ main[data-route="settings"] .cloud-panel {
   background: var(--line);
 }
 
+.learned .unsure {
+  border: 1px dashed var(--muted);
+  border-radius: 999px;
+}
+
+/* Read aloud, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* The heart sits beside the word it saves. */
 .title {
   display: flex;
@@ -706,7 +721,7 @@ main[data-route="settings"] .cloud-panel {
 }
 
 /* A removed word is listed, but leads nowhere. */
-.learned span {
+.learned > span {
   display: inline-flex;
   align-items: center;
   min-height: 44px;

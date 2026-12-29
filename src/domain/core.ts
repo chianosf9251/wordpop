@@ -373,18 +373,50 @@ export const state = (c?: Card) =>
   !c ? "Unseen" : !c.stage ? "Learning" : c.stage < 4 ? "Review" : "Mastered";
 export const eligible = (mode: Mode, now: number, c?: Card) =>
   !["Retry", "Saved"].includes(mode) && (!c || c.dueAt <= now);
+/**
+ * The words studied on each day, split into new ones and reviews. Skipping does
+ * not study a word. It is a review if it was tried on an earlier day, even
+ * skipped, or had been given a status by hand. Otherwise it is new.
+ */
+export function studied(attempts: Attempt[], notes: Iterable<Entry> = []) {
+  const firstDay = new Map<string, string>(),
+    began = new Map<string, Map<string, number>>(),
+    marked = new Map<string, number>();
+  for (const a of attempts) {
+    const seen = firstDay.get(a.wordId);
+    if (!seen || a.studyDay < seen) firstDay.set(a.wordId, a.studyDay);
+    if (a.result === "Skip") continue;
+    if (!began.has(a.studyDay)) began.set(a.studyDay, new Map());
+    const ids = began.get(a.studyDay)!;
+    ids.set(a.wordId, Math.min(a.at, ids.get(a.wordId) ?? a.at));
+  }
+  for (const n of notes) {
+    const set = [n.plan ?? []]
+      .flat()
+      .filter((p) => p.status !== "Newly discovered")
+      .map((p) => p.at);
+    if (set.length) marked.set(n.wordId, Math.min(...set));
+  }
+  return new Map(
+    [...began].map(([d, ids]) => {
+      const fresh: string[] = [],
+        reviewed: string[] = [];
+      for (const [id, at] of ids)
+        (firstDay.get(id)! < d || marked.get(id)! < at ? reviewed : fresh).push(
+          id,
+        );
+      return [d, { fresh, reviewed }];
+    }),
+  );
+}
 export function metrics(
   attempts: Attempt[],
   today: string,
   notes: Iterable<Entry> = [],
 ) {
-  const activity = new Map<string, Set<string>>(),
+  const activity = studied(attempts, notes),
     seen = new Set<string>();
   const first = attempts.filter((a) => {
-    if (a.result !== "Skip") {
-      if (!activity.has(a.studyDay)) activity.set(a.studyDay, new Set());
-      activity.get(a.studyDay)!.add(a.wordId);
-    }
     const key = a.studyDay + a.wordId;
     // Recall figures ignore meaning choices.
     if (a.skill === "recognition") return false;
@@ -399,32 +431,12 @@ export function metrics(
     streak++;
     d = d.minus({ days: 1 });
   }
-  // A word studied today is a review if it was tried on an earlier day, even
-  // skipped, or had been given a status by hand. Otherwise it is new.
-  const earlier = new Set(
-      attempts.filter((a) => a.studyDay < today).map((a) => a.wordId),
-    ),
-    began = new Map<string, number>();
-  for (const a of attempts)
-    if (a.studyDay === today && a.result !== "Skip")
-      began.set(a.wordId, Math.min(a.at, began.get(a.wordId) ?? a.at));
-  for (const n of notes)
-    if (
-      [n.plan ?? []]
-        .flat()
-        .some(
-          (p) => p.status !== "Newly discovered" && p.at < began.get(n.wordId)!,
-        )
-    )
-      earlier.add(n.wordId);
-  const studied = [...(activity.get(today) || [])];
-  const reviewed = studied.filter((id) => earlier.has(id)).length;
   return {
     first,
     activity,
     streak,
-    fresh: studied.length - reviewed,
-    reviewed,
+    fresh: activity.get(today)?.fresh.length ?? 0,
+    reviewed: activity.get(today)?.reviewed.length ?? 0,
   };
 }
 export const accuracy = (a: Attempt[], comm = false) =>

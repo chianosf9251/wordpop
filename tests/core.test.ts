@@ -22,6 +22,7 @@ import {
   keptIpa,
   UNDATED,
   targets,
+  studied,
 } from "../src/domain/core";
 import { readWords, toCsv } from "../src/domain/csv";
 import { replay, schedule, SCHEDULER } from "../src/domain/scheduling";
@@ -512,6 +513,19 @@ it("counts a day's new words apart from its reviews", () => {
   );
   expect([day.fresh, day.reviewed]).toEqual([1, 1]);
   expect(targets({})).toEqual({ fresh: 10, review: 20 });
+});
+
+it("splits every day into new words and reviews, right or wrong", () => {
+  const tried = (wordId: string, studyDay: string, result: string) =>
+    ({ wordId, studyDay, result, at: 10 }) as Attempt;
+  const days = studied([
+    tried("a", "2026-12-27", "Miss"),
+    tried("a", "2026-12-28", "Target"),
+    tried("b", "2026-12-28", "Miss"),
+    tried("c", "2026-12-28", "Skip"),
+  ]);
+  expect(days.get("2026-12-27")).toEqual({ fresh: ["a"], reviewed: [] });
+  expect(days.get("2026-12-28")).toEqual({ fresh: ["b"], reviewed: ["a"] });
 });
 
 it("dates a built-in word wherever it is read", () => {

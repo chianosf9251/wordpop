@@ -47,7 +47,8 @@ export function Home() {
     active = s && s.phase !== "summary" ? s : undefined;
   const week = Array.from({ length: 7 }, (_, i) => {
     const day = DateTime.fromISO(date, { zone: "UTC" }).minus({ days: 6 - i });
-    return { day, words: activity.get(day.toISODate()!)?.size || 0 };
+    const x = activity.get(day.toISODate()!);
+    return { day, words: x ? x.fresh.length + x.reviewed.length : 0 };
   });
   const most = Math.max(1, ...week.map((d) => d.words));
   const groups = new Map(categories(words, queued).map((c) => [c.name, c]));

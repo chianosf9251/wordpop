@@ -11,6 +11,7 @@ import {
   targets,
 } from "../../domain/core";
 import { queue } from "../../domain/exercises";
+import { skillOf } from "../../domain/scheduling";
 import { dueWords } from "../../domain/plan";
 import { useData } from "../../app/context";
 import { openList } from "../../app/navigation";
@@ -28,6 +29,7 @@ export function Progress() {
       reviewed: oldToday,
       streak,
       first,
+      activity,
     } = metrics(attempts, now, notes.values());
   const ratio = (a: typeof first, comm = false) =>
     a.length
@@ -42,28 +44,18 @@ export function Progress() {
       .minus({ days: range - 1 - i })
       .toISODate()!,
   );
-  // A word is learned on the day it is first answered with the word itself (or
-  // its meaning); another accepted wording does not show that.
-  const learned = new Map<string, string>();
-  for (const a of attempts)
-    if (["Target", "Assisted"].includes(a.result) && !learned.has(a.wordId))
-      learned.set(a.wordId, a.studyDay);
-  const on = (d: string) =>
-    [...learned].filter(([, x]) => x === d).map(([id]) => id);
-  // A review is practising on a later day a word already learned.
-  const reviewed = (d: string) => [
-    ...new Set(
-      attempts
-        .filter(
-          (a) =>
-            a.studyDay === d &&
-            a.result !== "Skip" &&
-            learned.has(a.wordId) &&
-            learned.get(a.wordId)! < d,
-        )
-        .map((a) => a.wordId),
-    ),
-  ];
+  // The bars count as the boxes above do.
+  const on = (d: string) => activity.get(d)?.fresh ?? [],
+    reviewed = (d: string) => activity.get(d)?.reviewed ?? [];
+  // Typed at some point; choosing its meaning does not show that.
+  const right = new Set(
+    attempts
+      .filter(
+        (a) =>
+          skillOf(a) === "recall" && ["Target", "Assisted"].includes(a.result),
+      )
+      .map((a) => a.wordId),
+  );
   const values = days.map((d) => on(d).length),
     reviews = days.map((d) => reviewed(d).length),
     tallest = Math.max(1, ...values.map((n, i) => n + reviews[i]));
@@ -72,7 +64,7 @@ export function Progress() {
     named(days[i]) +
     ": " +
     values[i] +
-    (values[i] === 1 ? " word learned, " : " words learned, ") +
+    (values[i] === 1 ? " new word, " : " new words, ") +
     reviews[i] +
     " reviewed";
   const times = first
@@ -124,21 +116,21 @@ export function Progress() {
       <details>
         <summary>How these numbers work</summary>New today counts words studied
         for the first time, without skipping; Reviewed today counts words first
-        studied on an earlier day. A streak counts consecutive active dates
-        including yesterday if today is still open. Due cards are ready for
-        review. A card is mastered once FSRS expects you to remember it for 30
-        days and your last recall was unaided. Recall counts unaided targets on
-        each word's first eligible attempt per day, including hints and skips in
-        the denominator. Communication also credits unaided alternatives. Median
-        time uses timed correct first attempts only. The chart counts each word
-        once, on the day you first got it right; a different accepted word does
-        not count. A review is practising, on a later day, a word you had
-        already learned, whether or not you got it right. A status you set by
-        hand on a word’s page counts towards Mastered.
+        studied on an earlier day, or given a status by hand before you
+        practised them. A streak counts consecutive active dates including
+        yesterday if today is still open. Due cards are ready for review. A card
+        is mastered once FSRS expects you to remember it for 30 days and your
+        last recall was unaided. Recall counts unaided targets on each word's
+        first eligible attempt per day, including hints and skips in the
+        denominator. Communication also credits unaided alternatives. Median
+        time uses timed correct first attempts only. The chart counts new words
+        and reviews the same way, so a word you got wrong counts too; it has a
+        dashed outline until you type it correctly, hints allowed. A status you
+        set by hand on a word’s page counts towards Mastered.
       </details>
       <article>
         <div className="between">
-          <h2>Words learned and reviewed</h2>
+          <h2>New words and reviews</h2>
           <select
             aria-label="Date range"
             value={range}
@@ -153,7 +145,7 @@ export function Progress() {
         </div>
         <div className="row legend">
           <small>
-            <i /> Learned
+            <i /> New
           </small>
           <small>
             <i className="review" /> Reviewed
@@ -208,9 +200,12 @@ export function Progress() {
         {picked && days.includes(picked) ? (
           <div role="region" aria-label="Words that day">
             <h3>{named(picked)}</h3>
+            {[...on(picked), ...reviewed(picked)].some(
+              (id) => !right.has(id),
+            ) && <small>Dashed: not right yet.</small>}
             {(
               [
-                ["Learned", on(picked)],
+                ["New", on(picked)],
                 ["Reviewed", reviewed(picked)],
               ] as const
             ).map(([name, ids]) => (
@@ -221,16 +216,30 @@ export function Progress() {
                   </b>
                 </p>
                 <div className="row learned">
-                  {ids.filter(find).map((id) =>
-                    words.some((w) => w.id === id) ? (
-                      <a key={id} href={"#/notebook/" + id}>
-                        {find(id).target}
+                  {ids.map((id) => {
+                    const unsure = !right.has(id),
+                      mark = unsure
+                        ? { className: "unsure", title: "Not right yet" }
+                        : {},
+                      label = (
+                        <>
+                          {find(id)?.target ?? "Unavailable word"}
+                          {unsure && (
+                            <span className="sr-only">, not right yet</span>
+                          )}
+                        </>
+                      );
+                    return words.some((w) => w.id === id) ? (
+                      <a key={id} href={"#/notebook/" + id} {...mark}>
+                        {label}
                       </a>
                     ) : (
                       // A removed word has no page to open.
-                      <span key={id}>{find(id).target}</span>
-                    ),
-                  )}
+                      <span key={id} {...mark}>
+                        {label}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             ))}
@@ -244,7 +253,7 @@ export function Progress() {
             <thead>
               <tr>
                 <th>Day</th>
-                <th>Learned</th>
+                <th>New</th>
                 <th>Reviewed</th>
               </tr>
             </thead>

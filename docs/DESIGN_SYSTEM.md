@@ -9,7 +9,7 @@ Direction pinned by the owner: the quilt-fort reading site in the Impeccable gal
 - **Learn:** Words and Conversations tabs, then search and a part-of-day dropdown, then one fabric patch per category.
 - **Conversation:** paper slips, theirs on the left and yours in marigold on the right. A Finished switch and a Sound button stay at the top while scrolling.
 - **Notebook:** a list of 25 rows a page with page numbers below; the column headings sort it, and each state has its own coloured chip.
-- **Progress:** summary boxes, then stacked bars of words learned and reviewed; a bar opens that day's words as pill links.
+- **Progress:** summary boxes, then stacked bars of new words and reviews; a bar opens that day's words as pill links.
 - Long names wrap inside their card.
 
 The sections below are the original proposal. Where they differ, the current look and the app win.

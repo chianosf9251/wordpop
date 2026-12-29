@@ -38,7 +38,7 @@ Sizes are relative: S, M, L. Each milestone ends with format check, type check, 
 - [x] Learn: Words and Conversations tabs, part-of-day filter, conversation search
 - [x] Notebook: pages of 25, sortable columns, state colours, bulk actions, date added
 - [x] Status and next review set by hand; daily targets for new words and reviews
-- [x] Progress: words learned and reviewed per day
+- [x] Progress: new words and reviews per day, counted as the daily targets are
 - [x] Original drawings in place of the two photographs
 - [x] New Supabase project, with a copy of every word in the word tables
 - [x] Drafted pronunciation for the words that had none

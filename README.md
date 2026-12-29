@@ -42,7 +42,7 @@ Everyday selects the original 100 and the 270 text entries; the latter carry an 
 
 ### Progress
 
-The boxes show today's new words and reviews against your targets, the day streak, words due and mastered, and recall figures. The chart shows words learned (the day you first got them right) and reviewed for each day; click a bar to list that day's words.
+The boxes show today's new words and reviews against your targets, the day streak, words due and mastered, and recall figures. The chart counts new words and reviews for each day the same way, right or wrong; click a bar to list that day's words, with a dashed outline on any not answered right yet.
 
 Dexie stores attempts, card projections, sessions, preferences (including local catalog overrides) and notebook records in IndexedDB. Reviews are scheduled with FSRS from the attempt log, aiming for 90% retention: a correct recall grows the interval, help grows it less, and a miss or skip comes back in ten minutes. A valid alternative does not change the memory estimate and is asked again. Cards saved by the old fixed intervals are recalculated on first load. Early, Saved and Retry rounds don't advance the schedule. The first eligible attempt per word and study day counts toward independent recall.
 
